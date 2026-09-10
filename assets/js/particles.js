@@ -1,14 +1,27 @@
 /* ============================================================
    MuoniumPlayer 官网 · 滚动粒子聚合
-   滚动时，粒子从弥散状态向当前区块的轮廓聚合：
+   滚动时粒子从弥散星尘向当前区块的轮廓聚合：
    区块离视口中心越近 → form 越接近 1 → 越贴合其形状。
 
-   做法（无依赖）：
+   形状与页面一一对应（首页改版后按区块重排）：
+     hero    两张等大唱片   —— 两个客户端，把音乐装进 Minecraft
+     pair    两个节点 + 双向连线 —— 同源、共用协议、无主次
+     twins   两张等宽卡片   —— 「两个客户端，各自的路」
+     nodes   三个节点成环   —— 一间房，三个项目
+     listen  两个人 + 声波   —— 一起听
+     lyrics  五行歌词条     —— 全屏歌词
+     island  胶囊 + 封面 + 均衡条 —— 灵动岛
+     themes  15 个色点围成一圈 —— 主题预设
+     lists   两列版本胶囊   —— 各支持哪些版本
+     privacy 盾             —— 隐私
+     cta     播放三角       —— 收尾
+
+   做法（零依赖）：
    1) 把「形状」画到一张离屏 canvas（900×560 归一化空间）
    2) getImageData 后按阈值挑出不透明像素，等距抽样成目标点
-   3) 目标点按极角排序 → 与粒子按当前极角排序后的顺序配对，形变才不会乱窜
-   4) 每帧只做一次的成本：弹簧位移 + 分色桶批量 fillRect（同色一个 path）
-   —— 参考了 Framer / three.js 粒子 morph 的通用范式，但用 2D canvas 实现，零依赖。
+   3) 目标点按极角排序 → 与粒子按当前极角排序后的顺序配对，形变不窜
+   4) 渲染用预生成的柔光贴图（drawImage），比硬方块更耐看；
+      整层亮度按区块「文字密度」下调（dim），避免跟正文抢对比度
    ============================================================ */
 (function () {
   "use strict";
@@ -35,74 +48,124 @@
   }
 
   var SHAPES = {
-    /* 黑胶唱片 + 唱臂 */
+    /* 两张等大的唱片：两个客户端并列，没有主次 */
     hero: {
-      colors: ["#ffb56b", "#d81e3a"],
+      colors: ["#ff7848", "#8e7cff"],
+      dim: 0.86,
       draw: function (g, w, h) {
-        var cx = w * 0.44, cy = h * 0.5, r = 172;
-        g.lineWidth = 7;
-        [r, r - 34, r - 68, r - 96].forEach(function (v) {
-          g.beginPath(); g.arc(cx, cy, v, 0, Math.PI * 2); g.stroke();
+        var cy = h * 0.5, r = 138;
+        g.lineWidth = 8;
+        [w * 0.33, w * 0.67].forEach(function (cx) {
+          [r, r - 40, r - 76].forEach(function (v) {
+            g.beginPath(); g.arc(cx, cy, v, 0, Math.PI * 2); g.stroke();
+          });
+          g.beginPath(); g.arc(cx, cy, 15, 0, Math.PI * 2); g.fill();
         });
-        g.beginPath(); g.arc(cx, cy, 15, 0, Math.PI * 2); g.fill();
-        g.lineWidth = 9;
-        g.beginPath(); g.moveTo(w * 0.79, h * 0.2); g.lineTo(cx + 30, cy - 20); g.stroke();
-        g.beginPath(); g.arc(w * 0.79, h * 0.2, 17, 0, Math.PI * 2); g.fill();
       }
     },
-    /* 六宫格：六个核心能力 */
-    core: {
-      colors: ["#d81e3a", "#8e7cff"],
+    /* 两个等权节点 + 双向连线：同源、共用同一套协议、互相平级 */
+    pair: {
+      colors: ["#5fd0e6", "#ff7848"],
+      dim: 0.72,
       draw: function (g, w, h) {
-        var cw = 190, ch = 132, gap = 40;
-        var cols = 3, rows = 2;
-        var tw = cols * cw + (cols - 1) * gap;
-        var th = rows * ch + (rows - 1) * gap;
-        var ox = (w - tw) / 2, oy = (h - th) / 2;
+        var cy = h / 2, r = 86;
+        var xs = [w * 0.28, w * 0.72];
         g.lineWidth = 7;
-        for (var i = 0; i < rows; i++) {
-          for (var j = 0; j < cols; j++) {
-            rr(g, ox + j * (cw + gap), oy + i * (ch + gap), cw, ch, 26);
-            g.stroke();
-          }
+        xs.forEach(function (x) {
+          g.beginPath(); g.arc(x, cy, r, 0, Math.PI * 2); g.stroke();
+          g.beginPath(); g.arc(x, cy, 24, 0, Math.PI * 2); g.fill();
+        });
+        var a = xs[0] + r + 26, b = xs[1] - r - 26;
+        g.beginPath(); g.moveTo(a + 18, cy); g.lineTo(b - 18, cy); g.stroke();
+        g.beginPath();
+        g.moveTo(a, cy); g.lineTo(a + 20, cy - 13); g.lineTo(a + 20, cy + 13);
+        g.closePath(); g.fill();
+        g.beginPath();
+        g.moveTo(b, cy); g.lineTo(b - 20, cy - 13); g.lineTo(b - 20, cy + 13);
+        g.closePath(); g.fill();
+      }
+    },
+    /* 两个等宽面板：两张卡片等权并列 —— 「两个客户端，各自的路」 */
+    twins: {
+      colors: ["#d81e3a", "#8e7cff"],
+      dim: 0.54,
+      draw: function (g, w, h) {
+        var pw = 196, ph = 272, gap = 46;
+        var ox = (w - (pw * 2 + gap)) / 2, oy = (h - ph) / 2;
+        g.lineWidth = 10;
+        for (var i = 0; i < 2; i++) {
+          var x = ox + i * (pw + gap);
+          rr(g, x, oy, pw, ph, 22); g.stroke();
+          g.beginPath();            // 头部标记
+          g.arc(x + 34, oy + 34, 11, 0, Math.PI * 2); g.fill();
+          g.beginPath();            // 头部分隔线
+          g.moveTo(x + 26, oy + 62); g.lineTo(x + pw - 26, oy + 62); g.stroke();
         }
       }
     },
-    /* 四宫格：版本矩阵 */
-    matrix: {
-      colors: ["#5fd0e6", "#8e7cff"],
+    /* 三个节点串成环：一间房，三个项目 */
+    nodes: {
+      colors: ["#d81e3a", "#5fd0e6"],
+      dim: 0.78,
       draw: function (g, w, h) {
-        var cw = 176, ch = 176, gap = 40;
-        var tw = 2 * cw + gap, th = 2 * ch + gap;
-        var ox = (w - tw) / 2, oy = (h - th) / 2;
+        var cx = w / 2, cy = h / 2;
+        var R = 172, r = 34;
+        var pts = [0, 1, 2].map(function (i) {
+          var a = (i / 3) * Math.PI * 2 - Math.PI / 2;
+          return [cx + Math.cos(a) * R, cy + Math.sin(a) * R];
+        });
         g.lineWidth = 7;
-        [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(function (p) {
-          rr(g, ox + p[0] * (cw + gap), oy + p[1] * (ch + gap), cw, ch, 28); g.stroke();
+        g.beginPath();
+        g.moveTo(pts[0][0], pts[0][1]);
+        pts.slice(1).forEach(function (p) { g.lineTo(p[0], p[1]); });
+        g.closePath();
+        g.stroke();
+        g.lineWidth = 8;
+        pts.forEach(function (p) {
+          g.beginPath(); g.arc(p[0], p[1], r, 0, Math.PI * 2); g.stroke();
         });
       }
     },
-    /* 五条歌词：中间行最长最亮 */
+    /* 一起听：两个人 + 声波 */
+    listen: {
+      colors: ["#d81e3a", "#ff6fae"],
+      dim: 0.82,
+      draw: function (g, w, h) {
+        var cy = h / 2;
+        g.lineWidth = 8;
+        [[w * 0.22, 50], [w * 0.78, 50]].forEach(function (p) {
+          g.beginPath(); g.arc(p[0], cy - 44, p[1], 0, Math.PI * 2); g.stroke();
+          g.beginPath(); g.arc(p[0], cy + 84, 84, Math.PI, Math.PI * 2); g.stroke();
+        });
+        for (var i = 0; i < 2; i++) {
+          g.beginPath();
+          g.arc(w * 0.5, cy, 72 + i * 52, -Math.PI * 0.44, Math.PI * 0.44);
+          g.stroke();
+        }
+      }
+    },
+    /* 全屏歌词：五行歌词，中间一行最长 */
     lyrics: {
       colors: ["#ff7848", "#ffd08a"],
+      dim: 0.5,
       draw: function (g, w, h) {
-        var rows = [0.42, 0.62, 0.86, 0.58, 0.34];
-        var bh = 22, gap = 34;
+        var rows = [0.44, 0.64, 0.9, 0.6, 0.36];
+        var bh = 20, gap = 34;
         var th = rows.length * bh + (rows.length - 1) * gap;
         var oy = (h - th) / 2;
         rows.forEach(function (rw, i) {
-          var bw = w * 0.42 * rw / 0.42 * 0.42;
-          bw = (w * 0.46) * rw;
-          var x = (w - bw) / 2;
-          g.globalAlpha = i === 2 ? 1 : 0.62;
-          rr(g, x, oy + i * (bh + gap), bw, bh, bh / 2);
+          var bw = w * 0.46 * rw;
+          g.globalAlpha = i === 2 ? 1 : 0.72;
+          rr(g, (w - bw) / 2, oy + i * (bh + gap), bw, bh, bh / 2);
           g.fill();
         });
         g.globalAlpha = 1;
       }
     },
-    /* 灵动岛胶囊 + 封面 + 均衡条 */
+    /* 灵动岛：胶囊 + 封面 + 均衡条 */
     island: {
       colors: ["#5fd0e6", "#d81e3a"],
+      dim: 0.78,
       draw: function (g, w, h) {
         var cw = 430, ch = 122;
         var x = (w - cw) / 2, y = (h - ch) / 2;
@@ -119,41 +182,44 @@
         });
       }
     },
-    /* 一起听：两个人 + 声波 */
-    listen: {
-      colors: ["#d81e3a", "#ff6fae"],
-      draw: function (g, w, h) {
-        var cy = h / 2;
-        g.lineWidth = 7;
-        [[w * 0.2, 52], [w * 0.8, 52]].forEach(function (p) {
-          g.beginPath(); g.arc(p[0], cy - 40, p[1], 0, Math.PI * 2); g.stroke();
-          g.beginPath(); g.arc(p[0], cy + 92, 92, Math.PI, Math.PI * 2); g.stroke();
-        });
-        for (var i = 0; i < 3; i++) {
-          g.beginPath();
-          g.arc(w * 0.5, cy, 60 + i * 46, -Math.PI * 0.42, Math.PI * 0.42);
-          g.stroke();
-        }
-      }
-    },
-    /* 主题：15 个色点围成一圈 */
+    /* 15 套主题：15 个色点围成一圈 */
     themes: {
       colors: ["#ffb56b", "#5fd0e6"],
+      dim: 0.5,
       draw: function (g, w, h) {
-        var cx = w / 2, cy = h / 2, r = 168;
+        var cx = w / 2, cy = h / 2, r = 156;
+        g.lineWidth = 6;              // 小色点用描边：粒子沿圆周排，才不会糊成一团
         for (var i = 0; i < 15; i++) {
           var a = (i / 15) * Math.PI * 2 - Math.PI / 2;
           g.beginPath();
-          g.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 17, 0, Math.PI * 2);
-          g.fill();
+          g.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 16, 0, Math.PI * 2);
+          g.stroke();
         }
-        g.lineWidth = 7;
-        g.beginPath(); g.arc(cx, cy, 58, 0, Math.PI * 2); g.stroke();
+        g.lineWidth = 8;
+        g.beginPath(); g.arc(cx, cy, 62, 0, Math.PI * 2); g.stroke();
+      }
+    },
+    /* 版本支持：两列并列的版本胶囊（4 × 2） */
+    lists: {
+      colors: ["#5fd0e6", "#8e7cff"],
+      dim: 0.54,
+      draw: function (g, w, h) {
+        var pw = 152, ph = 42, gx = 58, gy = 20;
+        var tw = pw * 2 + gx, th = ph * 4 + gy * 3;
+        var ox = (w - tw) / 2, oy = (h - th) / 2;
+        g.lineWidth = 8;
+        for (var i = 0; i < 2; i++) {
+          for (var j = 0; j < 4; j++) {
+            rr(g, ox + i * (pw + gx), oy + j * (ph + gy), pw, ph, 21);
+            g.stroke();
+          }
+        }
       }
     },
     /* 隐私：盾 */
     privacy: {
       colors: ["#7ee0c0", "#5fd0e6"],
+      dim: 0.84,
       draw: function (g, w, h) {
         var ww = 250, hh = 300;
         var x = (w - ww) / 2, y = (h - hh) / 2;
@@ -176,6 +242,7 @@
     /* 收尾：播放三角 */
     cta: {
       colors: ["#d81e3a", "#ff7848"],
+      dim: 0.92,
       draw: function (g, w, h) {
         var cx = w / 2, cy = h / 2, r = 168;
         g.lineWidth = 7;
@@ -187,48 +254,6 @@
         g.closePath();
         g.fill();
       }
-    },
-    /* 生态三件套：三个节点用连线串成一个三角 */
-    nodes: {
-      colors: ["#d81e3a", "#5fd0e6"],
-      draw: function (g, w, h) {
-        var cx = w / 2, cy = h / 2;
-        var R = 172, r = 34;
-        var pts = [0, 1, 2].map(function (i) {
-          var a = (i / 3) * Math.PI * 2 - Math.PI / 2;
-          return [cx + Math.cos(a) * R, cy + Math.sin(a) * R];
-        });
-        g.lineWidth = 7;
-        g.beginPath();
-        g.moveTo(pts[0][0], pts[0][1]);
-        g.lineTo(pts[1][0], pts[1][1]);
-        g.lineTo(pts[2][0], pts[2][1]);
-        g.closePath();
-        g.stroke();
-        pts.forEach(function (p) {
-          g.beginPath(); g.arc(p[0], p[1], r, 0, Math.PI * 2); g.fill();
-        });
-      }
-    },
-    /* Cadenza 词云：中心 hero 词 + 周围散点 */
-    cadenza: {
-      colors: ["#ffb56b", "#8e7cff"],
-      draw: function (g, w, h) {
-        var cx = w / 2, cy = h / 2;
-        // 中心大圆
-        g.beginPath(); g.arc(cx, cy, 56, 0, Math.PI * 2); g.fill();
-        // 周围 6 个小点（螺旋错位）
-        for (var i = 0; i < 6; i++) {
-          var a = (i / 6) * Math.PI * 2 + 0.3;
-          var rr = 150 + (i % 2) * 30;
-          g.beginPath();
-          g.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 20, 0, Math.PI * 2);
-          g.fill();
-        }
-        // 中心描边做高光感
-        g.lineWidth = 6;
-        g.beginPath(); g.arc(cx, cy, 86, 0, Math.PI * 2); g.stroke();
-      }
     }
   };
 
@@ -239,6 +264,8 @@
 
   function sample(name, count) {
     var def = SHAPES[name];
+    offCtx.setTransform(1, 0, 0, 1, 0, 0);
+    offCtx.globalAlpha = 1;
     offCtx.clearRect(0, 0, OFF_W, OFF_H);
     offCtx.fillStyle = "#fff";
     offCtx.strokeStyle = "#fff";
@@ -248,30 +275,32 @@
 
     var data = offCtx.getImageData(0, 0, OFF_W, OFF_H).data;
     var raw = [];
-    for (var y = 0; y < OFF_H; y += 2) {
-      for (var x = 0; x < OFF_W; x += 2) {
+    // 形状偏宽/偏高时，抽样步长跟着走，点数才不会被长边带偏
+    var step = Math.max(2, Math.round(Math.max(OFF_W, OFF_H) / 460));
+    for (var y = 0; y < OFF_H; y += step) {
+      for (var x = 0; x < OFF_W; x += step) {
         if (data[(y * OFF_W + x) * 4 + 3] > 120) raw.push([x, y]);
       }
     }
     if (!raw.length) raw.push([OFF_W / 2, OFF_H / 2]);
 
+    // 打散后再取前 count 个：等于在形状上做一次均匀随机撒点。
+    // （必须洗牌——等距抽样打在「栅格扫描序」上，填充区域会留下规则的摩尔纹）
+    for (var k = raw.length - 1; k > 0; k--) {
+      var j = (Math.random() * (k + 1)) | 0;
+      var tmp = raw[k]; raw[k] = raw[j]; raw[j] = tmp;
+    }
+    if (raw.length > count) raw = raw.slice(0, count);
+
     // 归一化坐标 → 视口坐标（等比缩放 + 居中）
     var scale = Math.min((W * 0.82) / OFF_W, (H * 0.72) / OFF_H);
     var cxv = W / 2, cyv = H / 2;
-    var pts = raw.map(function (p) {
+    return raw.map(function (p) {
       return {
         x: cxv + (p[0] - OFF_W / 2) * scale,
         y: cyv + (p[1] - OFF_H / 2) * scale
       };
     });
-
-    // 等距抽样到目标数量
-    if (pts.length > count) {
-      var step = pts.length / count, pick = [];
-      for (var i = 0; i < count; i++) pick.push(pts[Math.floor(i * step)]);
-      pts = pick;
-    }
-    return pts;
   }
 
   /* ---------- 颜色：形状两端色之间插值成 N 个桶 ---------- */
@@ -285,25 +314,44 @@
     var a = hexToRgb(c[0]), b = hexToRgb(c[1]), out = [];
     for (var i = 0; i < BUCKETS; i++) {
       var t = i / (BUCKETS - 1);
-      out.push("rgb(" +
-        Math.round(a[0] + (b[0] - a[0]) * t) + "," +
-        Math.round(a[1] + (b[1] - a[1]) * t) + "," +
-        Math.round(a[2] + (b[2] - a[2]) * t) + ")");
+      out.push([
+        Math.round(a[0] + (b[0] - a[0]) * t),
+        Math.round(a[1] + (b[1] - a[1]) * t),
+        Math.round(a[2] + (b[2] - a[2]) * t)
+      ]);
     }
     return out;
   }
 
+  /* ---------- 柔光贴图：一个颜色一张，绘制时按 size 缩放 ---------- */
+  var SPR = 36, SPR_R = SPR / 2, sprites = [];
+  function makeSprite(rgb) {
+    var c = document.createElement("canvas");
+    c.width = c.height = SPR;
+    var g = c.getContext("2d");
+    var head = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",";
+    var grad = g.createRadialGradient(SPR_R, SPR_R, 0, SPR_R, SPR_R, SPR_R);
+    grad.addColorStop(0, head + "1)");
+    grad.addColorStop(0.42, head + "1)");
+    grad.addColorStop(0.68, head + "0.28)");
+    grad.addColorStop(1, head + "0)");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, SPR, SPR);
+    return c;
+  }
+
   /* ---------- 粒子 ---------- */
-  var particles = [], current = null, targets = [], colors = [];
+  var particles = [], current = null, colors = [], curDim = 0.8;
   var COUNT = 0;
 
   function buildCount() {
+    // 形状笔画变粗后需要更多粒子才「连得起来」，整体比上一版提高约六成
     var area = W * H;
-    var n = Math.round(area / 2400);
+    var n = Math.round(area / 1500);
     var cores = navigator.hardwareConcurrency || 4;
-    if (W < 720) n = Math.round(n * 0.5);
-    if (cores <= 4) n = Math.round(n * 0.75);
-    return Math.max(240, Math.min(760, n));
+    if (W < 720) n = Math.round(n * 0.6);
+    if (cores <= 4) n = Math.round(n * 0.78);
+    return Math.max(340, Math.min(1000, n));
   }
 
   function initParticles() {
@@ -329,6 +377,8 @@
     if (!name || name === current) return;
     current = name;
     colors = palette(name);
+    sprites = colors.map(makeSprite);
+    curDim = SHAPES[name].dim == null ? 0.8 : SHAPES[name].dim;
     var pts = sample(name, COUNT);
 
     var cx = W / 2, cy = H / 2;
@@ -374,7 +424,7 @@
     }
   }
 
-  function active (vh, sy) {
+  function active(vh, sy) {
     var mid = sy + vh / 2, best = null, bd = 1e9;
     for (var i = 0; i < secs.length; i++) {
       var d = Math.abs(secs[i].top + secs[i].height / 2 - mid);
@@ -416,7 +466,6 @@
   }
 
   function step(dt, time) {
-    var cx = W / 2, cy = H / 2;
     var stiff = 0.012 + 0.075 * form;
     var damp = Math.pow(0.9, dt);
     var wanderAmp = (1 - form) * 26;
@@ -463,18 +512,21 @@
   function draw() {
     ctx.clearRect(0, 0, W, H);
     if (!ready) { ready = true; canvas.classList.add("ready"); }
+    if (!sprites.length) sprites = palette("hero").map(makeSprite);
+
+    // 整层亮度：聚合成形时更亮；文字密集的区块整体压暗（dim），别跟正文抢
     ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha = 0.22 + 0.62 * form;
+    ctx.globalAlpha = (0.24 + 0.5 * form) * curDim;
+    var base = 2.1 + form * 4.0;
+
     for (var b = 0; b < BUCKETS; b++) {
-      ctx.fillStyle = colors[b] || "#d81e3a";
-      ctx.beginPath();
+      var img = sprites[b];
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         if (p.bucket !== b) continue;
-        var s = p.size * (0.75 + form * 0.5);
-        ctx.rect(p.x, p.y, s, s);
+        var s = p.size * base;
+        ctx.drawImage(img, p.x - s / 2, p.y - s / 2, s, s);
       }
-      ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;

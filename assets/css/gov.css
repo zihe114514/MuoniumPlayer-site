@@ -119,8 +119,8 @@ html[data-gov="on"] .nav::after{display:none}
 
 html[data-gov="on"] .nav-in{
   display:grid;
-  grid-template-columns:1fr auto;
-  grid-template-areas:"brand search" "links links";
+  grid-template-columns:1fr;
+  grid-template-areas:"brand" "links";
   align-items:center;gap:0;
   max-width:none;padding:0;
   height:auto;
@@ -146,28 +146,6 @@ html[data-gov="on"] .brand em{
   border-radius:0;
 }
 html[data-gov="on"] .nav-toggle{display:none !important}
-
-/* ---- 站内搜索 ---- */
-.gov-search{
-  grid-area:search;
-  display:flex;align-items:center;
-  margin-right:14px;
-  border:1px solid #b7c3d0;
-  background:#fff;
-}
-.gov-search input{
-  width:190px;border:none;outline:none;
-  padding:0 10px;height:32px;
-  font-size:13px;font-family:inherit;color:#1f2328;
-  background:transparent;
-}
-.gov-search input::placeholder{color:#9aa6b3}
-.gov-search button{
-  height:32px;padding:0 16px;border:none;cursor:pointer;
-  background:linear-gradient(180deg,#1a6fbf,#0a5ca8);
-  color:#fff;font-size:13px;font-family:inherit;font-weight:700;
-}
-.gov-search button:hover{background:linear-gradient(180deg,#0a5ca8,#08497f)}
 
 /* ---- 主题切换入口 ----
    刻意做得很不显眼：藏在页脚最底部的一行极淡小字，
@@ -748,10 +726,8 @@ html[data-gov="on"] .foot-bottom{
 @media(max-width:1080px){
   html[data-gov="on"] .nav-in{
     grid-template-columns:1fr;
-    grid-template-areas:"brand" "search" "links";
+    grid-template-areas:"brand" "links";
   }
-  .gov-search{margin:0 24px 12px}
-  .gov-search input{flex:1;width:auto}
 }
 @media(max-width:820px){
   html[data-gov="on"] .brand{font-size:21px;padding:14px 16px;gap:8px}
