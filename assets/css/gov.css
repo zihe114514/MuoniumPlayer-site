@@ -94,7 +94,9 @@ html[data-gov="on"] .mono{
 .gov-topbar-tools a{color:#dbe9f7 !important;padding:0 6px}
 .gov-topbar-tools a:hover{color:#fff !important;text-decoration:underline}
 .gov-topbar-tools i{color:#4b83b8;font-style:normal}
-
+/* 退出通道：混在顶栏工具里，只比同排链接亮一点点 */
+.gov-topbar-tools a.gov-topbar-exit{color:#fff !important}
+.gov-topbar-tools a.gov-topbar-exit:hover{color:#ffd9d9 !important}
 /* ============================================================
    4. 头部（品牌行 + 搜索框 + 切换按钮）
    ============================================================ */
@@ -176,10 +178,10 @@ html[data-gov="on"] .nav-toggle{display:none !important}
   padding:3px 8px;
   border:0;background:none;
   color:var(--ink-3);
-  font-family:inherit;font-size:11px;font-weight:400;
+  font-family:inherit;font-size:12px;font-weight:400;
   line-height:1;letter-spacing:.1em;
   cursor:pointer;border-radius:0;white-space:nowrap;
-  opacity:.32;
+  opacity:.42;
   transition:opacity .18s ease,color .18s ease;
   -webkit-user-select:none;user-select:none;
 }
@@ -189,7 +191,7 @@ html[data-gov="on"] .nav-toggle{display:none !important}
 .gov-switch-txt{letter-spacing:.12em}
 html[data-gov="on"] .gov-switch{
   margin:18px auto 0;
-  color:#9aa6b3;opacity:.5;
+  color:#6b7885;opacity:.72;
 }
 html[data-gov="on"] .gov-switch:hover,
 html[data-gov="on"] .gov-switch:focus-visible{color:#c8161d;opacity:1}
@@ -756,7 +758,10 @@ html[data-gov="on"] .foot-bottom{
   html[data-gov="on"] .brand img{width:34px;height:34px}
   html[data-gov="on"] .nav-links a{padding:9px 14px;font-size:14px;border-right:none}
   .gov-topbar-in{padding:0 16px;gap:8px}
-  .gov-topbar-tools{display:none}
+  /* 窄屏工具区放不下，只保留「退出政务版」这条退路 */
+  .gov-topbar-welcome{display:none}
+  .gov-topbar-tools a:not(.gov-topbar-exit),
+  .gov-topbar-tools i{display:none}
   .gov-notice{padding:0 16px}
   .gov-notice-label{padding:0 10px;font-size:13px}
   html[data-gov="on"] .sec-head{padding-right:16px}

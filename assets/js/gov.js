@@ -43,7 +43,9 @@
           '<a href="#">加入收藏</a><i>|</i>' +
           '<a href="#">无障碍浏览</a><i>|</i>' +
           '<a href="#">长辈版</a><i>|</i>' +
-          '<a href="#">繁體</a>' +
+          '<a href="#">繁體</a><i class="i-exit">|</i>' +
+          /* 退出通道：混在顶栏工具里，样式与其它链接一致，不抢眼但找得到 */
+          '<a href="#" class="gov-topbar-exit" data-gov-act="exit">退出政务版</a>' +
         '</span>' +
       '</div>');
     document.body.insertBefore(d, document.body.firstChild);
