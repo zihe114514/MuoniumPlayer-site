@@ -475,6 +475,93 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--stroke);border-radius:14px
 .legal ul li::before{content:"";position:absolute;left:2px;top:.75em;width:6px;height:6px;border-radius:50%;
   background:var(--brand);opacity:.8}
 
+/* ---------------- 交流群 ---------------- */
+.comm{display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:stretch}
+
+.comm-main{
+  position:relative;overflow:hidden;
+  border:1px solid var(--stroke);border-radius:var(--r-lg);
+  background:
+    radial-gradient(120% 150% at 0% 0%,rgba(216,30,79,.17),transparent 60%),
+    radial-gradient(120% 150% at 100% 100%,rgba(142,124,255,.15),transparent 58%),
+    var(--panel);
+  padding:34px;
+}
+.comm-main::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 86%);
+  mask-image:linear-gradient(180deg,#000,transparent 86%);
+}
+.comm-main>*{position:relative;z-index:1}
+
+.comm-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  color:var(--brand-2);margin-bottom:16px;
+}
+.comm-kicker::before{content:"";width:22px;height:1px;background:var(--brand-2);opacity:.6}
+.comm-kicker i{font-style:normal;font-family:var(--mono);letter-spacing:.06em;color:var(--ink-3)}
+
+.comm-name{
+  font-family:var(--font-display);
+  font-size:clamp(21px,2.6vw,28px);line-height:1.4;letter-spacing:-.01em;
+  margin-bottom:12px;
+}
+.comm-name .q{color:var(--brand-2)}
+.comm-lead{color:var(--ink-2);font-size:15px;max-width:56ch}
+
+.comm-list{list-style:none;display:grid;gap:14px;margin:26px 0 28px}
+.comm-list li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.comm-list .dot{
+  width:26px;height:26px;border-radius:9px;flex:none;display:grid;place-items:center;
+  font-size:12px;font-weight:700;font-family:var(--mono);
+  background:var(--brand-soft);border:1px solid rgba(216,30,79,.34);color:#ffa587;
+  margin-top:1px;
+}
+.comm-list b{display:block;font-size:15px;color:var(--ink);margin-bottom:3px}
+.comm-list span{font-size:14px;color:var(--ink-2);line-height:1.62}
+
+.comm-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+.comm-qr{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  text-align:center;
+  border:1px solid var(--stroke);border-radius:var(--r-lg);
+  background:linear-gradient(150deg,rgba(216,30,79,.13),rgba(142,124,255,.09)),var(--bg-2);
+  padding:28px 24px;
+}
+.comm-qr-frame{
+  width:100%;max-width:212px;padding:10px;border-radius:20px;
+  background:var(--bg-2);border:1px solid var(--stroke-2);
+  box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.025);
+}
+.comm-qr-frame img{width:100%;height:auto;display:block;border-radius:12px}
+.comm-qr-info{display:grid;gap:6px}
+.comm-qr-cap{font-size:14.5px;color:var(--ink)}
+.comm-qr-no{font-size:13.5px;color:var(--ink-3)}
+.comm-qr-no b{font-family:var(--mono);font-size:15px;color:var(--ink);letter-spacing:.04em}
+.comm-qr-link{font-size:12.5px;color:var(--ink-3);border-bottom:1px solid transparent;transition:.2s}
+.comm-qr-link:hover{color:var(--brand-2);border-bottom-color:rgba(255,120,72,.5)}
+
+/* 紧凑版：内页底部一条 */
+.comm-strip{
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  border:1px solid var(--stroke);border-radius:var(--r-lg);
+  background:linear-gradient(120deg,rgba(216,30,79,.11),rgba(142,124,255,.07)),var(--panel);
+  padding:22px 26px;
+}
+.comm-strip .cs-qr{
+  width:86px;height:86px;flex:none;border-radius:16px;padding:5px;
+  background:var(--bg-2);border:1px solid var(--stroke-2);
+}
+.comm-strip .cs-qr img{width:100%;height:100%;display:block;border-radius:11px}
+.comm-strip .cs-text{flex:1;min-width:238px}
+.comm-strip h3{font-size:17px;margin-bottom:6px}
+.comm-strip .cs-act{display:flex;gap:10px;flex-wrap:wrap}
+.comm-strip .cs-no{font-family:var(--mono);color:var(--ink);letter-spacing:.04em}
+
 /* ---------------- 页脚 ---------------- */
 footer{border-top:1px solid var(--stroke);margin-top:60px;padding:56px 0 40px;
   background:rgba(0,0,0,.28);position:relative;z-index:1}
@@ -570,6 +657,10 @@ footer{border-top:1px solid var(--stroke);margin-top:60px;padding:56px 0 40px;
   .doc-layout{grid-template-columns:1fr;gap:28px}
   .doc-nav{position:static;max-height:none}
   .foot-grid{grid-template-columns:1fr 1fr}
+  .comm{grid-template-columns:1fr}
+  .comm-qr{flex-direction:row;align-items:center;text-align:left;gap:20px;justify-content:flex-start}
+  .comm-qr-frame{max-width:156px;flex:none}
+  .comm-qr-info{gap:5px}
 }
 @media(max-width:720px){
   section{padding:64px 0}
@@ -587,6 +678,12 @@ footer{border-top:1px solid var(--stroke);margin-top:60px;padding:56px 0 40px;
   .foot-grid{grid-template-columns:1fr}
   .mock-body{flex-direction:column}
   .cover{width:100%;height:150px}
+  .comm-main{padding:26px 22px}
+  .comm-qr{flex-direction:column;text-align:center;padding:24px 20px}
+  .comm-qr-frame{max-width:180px}
+  .comm-strip{padding:20px;gap:18px}
+  .comm-strip .cs-qr{width:74px;height:74px}
+  .comm-strip .cs-act{width:100%}
 }
 /* ---------------- Active Theory 风格 · GPU 液态层 ----------------
    #at-flow  内容之下（z0）：指针轨迹 + 滚动速度扭曲的品牌色极光
