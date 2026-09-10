@@ -117,8 +117,8 @@ html[data-gov="on"] .nav::after{display:none}
 
 html[data-gov="on"] .nav-in{
   display:grid;
-  grid-template-columns:1fr auto auto;
-  grid-template-areas:"brand search switch" "links links links";
+  grid-template-columns:1fr auto;
+  grid-template-areas:"brand search" "links links";
   align-items:center;gap:0;
   max-width:none;padding:0;
   height:auto;
@@ -167,25 +167,32 @@ html[data-gov="on"] .nav-toggle{display:none !important}
 }
 .gov-search button:hover{background:linear-gradient(180deg,#0a5ca8,#08497f)}
 
-/* ---- 主题切换按钮（两种模式下都显示） ---- */
+/* ---- 主题切换入口 ----
+   刻意做得很不显眼：藏在页脚最底部的一行极淡小字，
+   hover 才浮出来。两种模式下都显示（类名不带 data-gov 前缀）。 */
 .gov-switch{
-  display:inline-flex;align-items:center;gap:6px;
-  margin-left:18px;
-  height:32px;padding:0 13px;
-  border:1px solid #c8161d;background:#fff;
-  color:#c8161d;font-size:13px;font-weight:700;
-  font-family:inherit;cursor:pointer;
-  border-radius:0;white-space:nowrap;
-  flex:none;
+  display:block;
+  margin:30px auto 0;
+  padding:3px 8px;
+  border:0;background:none;
+  color:var(--ink-3);
+  font-family:inherit;font-size:11px;font-weight:400;
+  line-height:1;letter-spacing:.1em;
+  cursor:pointer;border-radius:0;white-space:nowrap;
+  opacity:.32;
+  transition:opacity .18s ease,color .18s ease;
+  -webkit-user-select:none;user-select:none;
 }
-.gov-switch:hover{background:#c8161d;color:#fff}
-.gov-switch-ico{font-style:normal;font-size:13px;line-height:1}
+.gov-switch:hover,
+.gov-switch:focus-visible{opacity:1;color:var(--brand);outline:none}
+.gov-switch-ico{font-style:normal;font-size:10px;margin-right:4px;vertical-align:1px}
+.gov-switch-txt{letter-spacing:.12em}
 html[data-gov="on"] .gov-switch{
-  grid-area:switch;
-  margin:0 24px 0 0;
-  height:34px;padding:0 15px;
+  margin:18px auto 0;
+  color:#9aa6b3;opacity:.5;
 }
-html[data-gov="on"] .gov-switch-txt{display:inline}
+html[data-gov="on"] .gov-switch:hover,
+html[data-gov="on"] .gov-switch:focus-visible{color:#c8161d;opacity:1}
 
 /* ---- 主导航条 ----
    注意：必须显式重置 position/flex-direction/align-items，
@@ -738,8 +745,8 @@ html[data-gov="on"] .foot-bottom{
    ============================================================ */
 @media(max-width:1080px){
   html[data-gov="on"] .nav-in{
-    grid-template-columns:1fr auto;
-    grid-template-areas:"brand switch" "search search" "links links";
+    grid-template-columns:1fr;
+    grid-template-areas:"brand" "search" "links";
   }
   .gov-search{margin:0 24px 12px}
   .gov-search input{flex:1;width:auto}

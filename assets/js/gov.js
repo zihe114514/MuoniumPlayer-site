@@ -101,7 +101,6 @@
       '<div class="gov-foot-tools">' +
         '<button type="button" data-gov-act="print">打印本页</button>' +
         '<button type="button" data-gov-act="top">返回顶部</button>' +
-        '<button type="button" data-gov-act="exit">退出政务版</button>' +
       '</div>');
     f.appendChild(d);
   }
@@ -144,19 +143,24 @@
     }
   });
 
-  /* ---------------- 切换按钮 ---------------- */
+  /* ---------------- 切换入口 ----------------
+     刻意不显眼：藏在页脚最底部的一行极淡小字（hover 才浮出来）。
+     两种模式下都显示，位置固定，切过去也找得回来。 */
   function mountSwitch() {
-    var navIn = document.querySelector(".nav-in");
-    if (!navIn || navIn.querySelector(".gov-switch")) return;
-    var b = el("button", "gov-switch",
-      '<span class="gov-switch-ico">★</span><span class="gov-switch-txt">政务版</span>');
-    b.type = "button";
-    b.setAttribute("aria-pressed", "false");
-    b.title = "切换政务服务网风格（整活，可随时切回）";
-    b.addEventListener("click", function () {
-      apply(root.getAttribute("data-gov") === "on" ? "normal" : GOV);
-    });
-    navIn.appendChild(b);
+    var f = document.querySelector("footer");
+    if (!f) return;
+    var b = f.querySelector(".gov-switch");
+    if (!b) {
+      b = el("button", "gov-switch",
+        '<span class="gov-switch-ico">★</span><span class="gov-switch-txt">政务版</span>');
+      b.type = "button";
+      b.setAttribute("aria-pressed", "false");
+      b.title = "切换政务服务网风格（整活，可随时切回）";
+      b.addEventListener("click", function () {
+        apply(root.getAttribute("data-gov") === "on" ? "normal" : GOV);
+      });
+    }
+    f.appendChild(b);            /* 始终压在页脚最末 */
   }
   function syncSwitch() {
     var b = document.querySelector(".gov-switch");
@@ -167,7 +171,10 @@
     if (txt) txt.textContent = on ? "标准版" : "政务版";
     if (ico) ico.textContent = on ? "◆" : "★";
     b.setAttribute("aria-pressed", on ? "true" : "false");
-    b.title = on ? "切回标准版" : "切换政务服务网风格（整活，可随时切回）";
+    b.title = on ? "退出政务服务网风格，回到标准版"
+                 : "切换政务服务网风格（整活，可随时切回）";
+    /* 政务模式下 mountFootExtra 会往页脚追加节点，这里把入口挪回最末 */
+    if (b.parentNode && b.parentNode.lastChild !== b) b.parentNode.appendChild(b);
   }
 
   /* ---------------- 模式应用 ---------------- */
@@ -196,13 +203,9 @@
 
   /* ---------------- 启动 ---------------- */
   function init() {
-    mountSwitch();
-    if (root.getAttribute("data-gov") === "on") {
-      mountAll();
-      syncSwitch();
-    } else {
-      syncSwitch();
-    }
+    if (root.getAttribute("data-gov") === "on") mountAll();
+    mountSwitch();               /* 排在 mountAll 之后，保证挂到页脚最末 */
+    syncSwitch();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
