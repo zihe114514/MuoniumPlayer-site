@@ -1200,3 +1200,79 @@ img[data-gl].aty-live{opacity:0}
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   html{scroll-behavior:auto}
 }
+
+/* ============================================================
+   首页 ·「两个客户端」双子展示
+   ------------------------------------------------------------
+   两个项目等权并列：同一套卡片结构、同一个字号与间距，
+   只靠顶部一段极细的强调线区分身份，不存在先后或主次。
+   ============================================================ */
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.twins>.twin:nth-child(1){--tw:var(--brand);--tw-soft:var(--brand-soft);--tw-line:rgba(216,30,79,.35)}
+.twins>.twin:nth-child(2){--tw:var(--violet);--tw-soft:rgba(142,124,255,.16);--tw-line:rgba(142,124,255,.35)}
+
+.twin{
+  position:relative;display:flex;flex-direction:column;
+  border:1px solid var(--stroke);border-radius:var(--r-lg);
+  background:var(--panel);padding:28px 26px 24px;transition:.25s;
+}
+/* 身份标记：一条等长的细线，两边长度完全一致 */
+.twin::before{
+  content:"";position:absolute;left:26px;top:-1px;width:64px;height:2px;
+  background:var(--tw);border-radius:2px;opacity:.85;
+}
+.twin:hover{border-color:var(--stroke-2);background:var(--panel-2);transform:translateY(-3px)}
+
+.twin-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.twin-mark{
+  width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;
+  font-size:19px;line-height:1;background:var(--tw-soft);border:1px solid var(--tw-line);color:var(--tw);
+}
+.twin-id{min-width:0}
+.twin-name{font-size:19px;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.twin-name em{font-style:normal;font-size:12px;font-weight:500;color:var(--ink-2);
+  border:1px solid var(--stroke);border-radius:999px;padding:2px 8px;letter-spacing:.02em}
+.twin-role{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.twin-lead{color:var(--ink-2);font-size:14.5px;margin-bottom:16px}
+
+.twin-list{list-style:none;display:grid;gap:0;margin-bottom:20px}
+.twin-list li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
+  padding:12px 0;border-top:1px dashed var(--stroke)}
+.twin-list li:first-child{border-top:none;padding-top:2px}
+.twin-ico{
+  width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;
+  margin-top:1px;font-size:12.5px;line-height:1;
+  background:var(--tw-soft);border:1px solid var(--tw-line);color:var(--tw);
+}
+.twin-list b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:3px}
+.twin-list span{font-size:13.5px;color:var(--ink-2);line-height:1.68}
+.twin-list code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:12px}
+
+.twin-foot{
+  display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;
+  padding-top:16px;border-top:1px solid var(--stroke);
+}
+.twin-foot .pill{font-size:12px;padding:3px 10px}
+.twin-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* 下载/版本支持：并列的版本清单 */
+.vlist{list-style:none;display:grid;gap:8px;margin-top:16px}
+.vlist li{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border:1px solid var(--stroke);border-radius:12px;background:rgba(255,255,255,.03);
+  padding:10px 14px;font-size:13.5px;transition:.2s;
+}
+.vlist li:hover{border-color:var(--stroke-2);background:var(--panel-2)}
+.vlist li b{font-size:15px;min-width:64px;letter-spacing:-.01em}
+.vlist li .lds{color:var(--ink-3);font-size:12.5px}
+.vlist li a{margin-left:auto;font-size:12.5px;color:var(--brand-2);font-weight:600}
+.vlist li a:hover{text-decoration:underline}
+
+@media(max-width:1000px){
+  .twins{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:720px){
+  .twin{padding:24px 20px 20px}
+  .twin::before{left:20px}
+  .vlist li a{margin-left:0}
+}

@@ -769,3 +769,39 @@ html[data-gov="on"] .foot-bottom{
   html[data-gov="on"] .foot-grid{grid-template-columns:1fr 1fr;gap:16px}
   .gov-a11y{display:none}
 }
+
+/* ============================================================
+   14. 首页「两个客户端」双子卡（等权并列）
+   ============================================================ */
+html[data-gov="on"] .twin{
+  background:#fff !important;
+  border:1px solid #d6dde5 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+html[data-gov="on"] .twin::before{background:#0a5ca8 !important;opacity:1;width:64px}
+html[data-gov="on"] .twin:hover{border-color:#0a5ca8 !important;box-shadow:0 2px 8px rgba(10,92,168,.12) !important}
+html[data-gov="on"] .twin-mark,
+html[data-gov="on"] .twin-ico{
+  background:#e9f2fb !important;border:1px solid #b7c3d0 !important;
+  color:#0a5ca8 !important;border-radius:0 !important;
+}
+html[data-gov="on"] .twin-name{color:#0a5ca8}
+html[data-gov="on"] .twin-name em{
+  border:1px solid #d6dde5;border-radius:0;color:#c8161d;background:#fff;
+}
+html[data-gov="on"] .twin-role{color:#7a8695}
+html[data-gov="on"] .twin-lead{color:#3c4a5a}
+html[data-gov="on"] .twin-list li{border-top:1px dashed #d6dde5}
+html[data-gov="on"] .twin-list b{color:#1f2328}
+html[data-gov="on"] .twin-list span{color:#4a5768}
+html[data-gov="on"] .twin-list code{
+  background:#f4f8fc;border:1px solid #d6dde5;color:#0a5ca8;border-radius:0;
+}
+html[data-gov="on"] .twin-foot{border-top:1px solid #d6dde5}
+html[data-gov="on"] .vlist li{
+  background:#fff;border:1px solid #d6dde5;border-radius:0;
+}
+html[data-gov="on"] .vlist li:hover{background:#eef5fd;border-color:#0a5ca8}
+html[data-gov="on"] .vlist li .lds{color:#7a8695}
+html[data-gov="on"] .vlist li a{color:#0a5ca8}
