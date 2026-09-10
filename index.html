@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="RqVjs99nLETYxkjpR26qjO">
+<head data-page-node-id="t11FfkZ0XCnLJBLEwoBppb">
+<meta charset="UTF-8" data-page-node-id="bPIbcf8kBoOxZCJEJbJHUH">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="Jhn4ATiJoq86TuAJ3dJyhN">
+<title>MuoniumPlayer — 在 Minecraft 里装一个真正的音乐播放器</title>
+<meta name="description" content="MuoniumPlayer 是 Minecraft 客户端音乐播放器 Mod：6 个内置音源、逐字歌词、灵动岛通知、Automix 无缝切歌、一起听房间、15 套主题。支持 1.20.1 / 1.21.1 / 1.21.11 / 26.2 的 Fabric 与 Forge / NeoForge。" data-page-node-id="83pyoS3p7eejg6sHUV0rAv">
+<meta name="keywords" content="Minecraft 音乐 mod,我的世界 网易云 mod,MC 音乐播放器 mod,Minecraft 一起听,我的世界 逐字歌词,MC 灵动岛 mod,MuoniumPlayer,mpsync,modernMP" data-page-node-id="lKGovydXEoCtdryu5hmWoR">
+<meta property="og:title" content="MuoniumPlayer — 在 Minecraft 里装一个真正的音乐播放器" data-page-node-id="sPACpawG7CcwABmnB5aucZ">
+<meta property="og:description" content="登录音乐账号、搜歌、翻歌单、逐字歌词、灵动岛通知、无缝切歌、一起听，全都在游戏界面里完成。" data-page-node-id="tAFolQbiaYq1LdhsaE6UAq">
+<meta property="og:type" content="website" data-page-node-id="3gCCUVQOCLuXMbSHNfWJqv">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" data-page-node-id="P1bVw7Brct8ACPOHbLxCzZ">
+<link rel="stylesheet" href="assets/css/style.css" data-page-node-id="9bWkSNjAQUOi312a0WIRJG">
+</head>
+<body data-page-node-id="PcXS5YDjhGDqtCQ4e8uYH4">
+
+<!-- 滚动粒子层：整页固定，不拦截点击 -->
+<canvas id="mp-particles" aria-hidden="true"></canvas>
+
+<!-- ============ 导航 ============ -->
+<header class="nav" data-page-node-id="uaCosSauuznxxOijEs71j1">
+  <div class="nav-in" data-page-node-id="E590B797zTmKEtQYDuD934">
+    <a class="brand" href="index.html" data-page-node-id="zKJvEGC29FkA6WcV54nzOy">
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="BSir4sokJPaO0QnxktCv3e">
+      MuoniumPlayer <em data-page-node-id="zAfuEjSeLfOTwQ2xW1xyCI">v1.4.8</em>
+    </a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false" data-page-node-id="Sy3D83e8joS3EIGHlrjJdm">☰</button>
+    <nav class="nav-links" data-page-node-id="3YjZNZHvw8R1Ac9vH09fMH">
+      <a href="index.html" data-page-node-id="sDbLuigFMS6l8PED4BCvo2">首页</a>
+      <a href="download.html" data-page-node-id="bktCApOGx7zvspk8hoDazC">下载</a>
+      <a href="docs.html" data-page-node-id="uC3VrgND778ZZaPpQjOvYR">文档</a>
+      <a href="melodify.html" data-page-node-id="qmNavMpIdx">Melodify</a>
+      <a href="gallery.html" data-page-node-id="yVmXUIF5HAz0QBPlEwCkKe">画廊</a>
+      <a href="about.html" data-page-node-id="1fpIqbQTgnOAvKs7NIarFe">关于</a>
+      <a href="developers.html" data-page-node-id="qmNavDevIdx">开发者</a>
+      <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener" data-page-node-id="QgPMz7TyHB4eQnTEfcwPwB">MC 百科 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero" data-shape="hero" data-page-node-id="BFCidISatZVye2aLSp3WQr">
+  <div class="wrap hero-grid" data-page-node-id="c57c7wNYJ8e33ZDDb8Ydl0">
+    <div data-page-node-id="117LLwFBM2PEn7lFjUCk2x">
+      <div class="eyebrow" data-page-node-id="brueEAPPtNP65tJsU9vHAH">Minecraft 客户端 Mod · v1.4.8</div>
+      <h1 data-page-node-id="N2nfkb23YSNYuj44cpuvwm">在 Minecraft 里<br data-page-node-id="og7kXWDFhvyLkbEeTfpcEe">装一个<span class="hl" data-page-node-id="nF5BuVHIAAiLvKt8j2CmVg">真正的</span><br data-page-node-id="HCoNzF8uawcUp9S2hlbvYz"><span class="rotor" id="rotor" data-page-node-id="qmRotor01"><span class="rotor-sizer" aria-hidden="true" data-page-node-id="qmRotor05">音乐播放器</span><span class="rotor-view" aria-hidden="true" data-page-node-id="qmRotor02"><span class="rotor-item is-cur" data-page-node-id="qmRotor03">音乐播放器</span></span><span class="sr-only" data-rotor-say data-page-node-id="qmRotor04">音乐播放器</span></span></h1>
+      <p class="lead" data-page-node-id="PUgC1P72DEuYQR6OFRrtuA">
+        登录你的音乐账号、搜歌、翻歌单、逐字歌词、桌面歌词、灵动岛通知、
+        无缝切歌、和服务器里的人一起听同一首歌 —— 全都在游戏界面里完成，不用切出去。
+      </p>
+      <div class="hero-cta" data-page-node-id="Rxz8EY8CWbxfDof327wACe">
+        <a class="btn btn-primary" href="download.html" data-page-node-id="qoRTlYMT31ajlyaMLIhcCK">下载 MuoniumPlayer <span class="ar" data-page-node-id="7HqEhmu51H8waPG05dX7SI">→</span></a>
+        <a class="btn btn-ghost" href="gallery.html" data-page-node-id="g4CcyRpyQDaetf2ebd6fkE">看看它长什么样</a>
+      </div>
+      <div class="hero-facts" data-page-node-id="nNiF1EA7ycF6WfK66fiW0W">
+        <div data-page-node-id="JxPneR6DuBo490lytOG2mf"><b data-count="6" data-page-node-id="buhSEJXEKxE8sW12VGhWdU">6</b><span data-page-node-id="kEgCPU00GTi69PTM0BPv8s">内置音源</span></div>
+        <div data-page-node-id="ap5fr3fIheBdvKvy9IccuV"><b data-count="10" data-page-node-id="BMBPUtYTofkRBbU0tdFqCU">10</b><span data-page-node-id="0SKQ5KqvEgFK5PZt1YSJHD">全屏歌词样式</span></div>
+        <div data-page-node-id="IhxbVQIUTi1aBhlS327nOU"><b data-count="15" data-page-node-id="rGDZ0MXN9TASDHBbE05qFq">15</b><span data-page-node-id="4uI0kRmdfFvEYJeDvPgsWR">主题预设</span></div>
+        <div data-page-node-id="pXiQCUWslt2hC7uIVOAkJO"><b data-count="4" data-page-node-id="jzBfrvftF5CF49qPNEU21a">4</b><span data-page-node-id="kbP36NQcpE1Hce4IiCGX1R">MC 版本</span></div>
+      </div>
+    </div>
+
+    <!-- 播放器主视觉示意 -->
+    <div class="mock" aria-hidden="false" data-page-node-id="K1XfLyT6LVOj0MOnfXukZC">
+      <div class="island" data-page-node-id="iEPZfu2335PqkU1SWBfCNH">
+        <div class="art" data-page-node-id="Gd6jA6NSgJShY5USR1lUy9"></div>
+        <div class="eq" data-page-node-id="doNsxXeTxbvvKwRopV4Sko"><i data-page-node-id="nT0aOVzP364fkIBYh7sFgm"></i><i data-page-node-id="8EIi3upLXde066y4hFUGcx"></i><i data-page-node-id="J5weuOLR9iOGrwYkzZTjdU"></i><i data-page-node-id="1d0H0uVK51V1VEx5XaYaIP"></i></div>
+        <div class="txt" data-page-node-id="HFfTy2q2CyQyCT2HdXMEtk">正在播放 · 起风了</div>
+        <div class="wave" data-page-node-id="ZaAVNGKHQSLWMRQzt9EmPw"><i data-page-node-id="evnsY7sgKInp3fQHRspcZB"></i></div>
+      </div>
+      <div class="mock-body" data-page-node-id="ccBo9RBm2DjMO2WtyvwicG">
+        <div class="cover" data-page-node-id="e9hgnfWCyettFyYWypEJA0"><span data-page-node-id="aE4cCRgFjzwqrTtM1r0sxL">HI-RES</span></div>
+        <div class="mock-meta" data-page-node-id="vq6D4R5jsiCnLGXnAEpqDw">
+          <h4 data-page-node-id="PXyBlccn9c3qqoGiMDSWYG">起风了</h4>
+          <div class="ar" data-page-node-id="auPbP2BLALfF88vhtvck06">买辣椒也用券 · 起风了</div>
+          <div class="pbar" data-page-node-id="zyJzjr5JxDS73DkFnaOtCN"><i data-page-node-id="W1JXxpsSVKW0EfghKdm0md"></i></div>
+          <div class="mock-foot" data-page-node-id="jHRSZ63QdOkEWvKM4dEvct"><span data-page-node-id="rbZ17RNRTX3OGgHA76LJDG">01:12</span><span data-page-node-id="qCUhclCxfgzZP2aF8YeyBd">05:26</span></div>
+          <div class="lyr" data-page-node-id="mbByB8MqCLKPqSb4Kbe1aD">
+            <p data-page-node-id="lmZefVgrRoBW4B3oX5isiH">这一路上走走停停</p>
+            <p class="on" data-page-node-id="F6fnFDyzkCx3bclblceZBG">顺着少年漂流的痕迹</p>
+            <p data-page-node-id="TBAVdf8ZD8PbHrAwF2csvD">迈出车站的前一刻</p>
+          </div>
+          <div class="mock-tags" data-page-node-id="sMDnDWkHisx6518l1weaqx">
+            <span class="pill brand" data-page-node-id="VZBRo8LuTBRuIEuUZolTHw">无损</span>
+            <span class="pill" data-page-node-id="0n9PfOOSagcJ26Uj8WQwgD">逐字</span>
+            <span class="pill" data-page-node-id="JwKLPCSaLRrKmoLdKOix3I">网易云</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 一句话定位 ============ -->
+<section style="padding-top:0" data-page-node-id="CqJC0KJc9RvOjmksuMcQ8Q">
+  <div class="wrap" data-page-node-id="ZRRWppmeDKcCeJdfteXXOK">
+    <div class="position" data-reveal data-page-node-id="9s31PDFEFlORVQZnTIcKBG">
+      不是「能放个背景音乐」的那种。它是纯客户端 Mod ——
+      <strong data-page-node-id="2wIFIFoFK3FRSFA2piSOth">单人、联机、别人的服务器上都能用，服主不需要装任何东西。</strong>
+      只有当你要用「服务器一起听房间」时，服主才需要在服务端装配套的 mpsync 组件。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 六个核心能力 ============ -->
+<section data-shape="core" data-page-node-id="oXBbN6z5Tyh62t3yvoMESD">
+  <div class="wrap" data-page-node-id="Qp8Cw3bEkZn4aC0inZwUiW">
+    <div class="sec-head" data-reveal data-page-node-id="4sh86m7kkue2wn6gkLFoRC">
+      <div class="eyebrow" data-page-node-id="z8HFhzF5Cdh2UDhP1gnYpa">Core</div>
+      <h2 class="sec-title" data-page-node-id="N2s0ENQbq94EEO4r0CeCg7">该有的都有，而且是认真做的</h2>
+      <p class="sec-desc" data-page-node-id="DIUDD4mzjgUP6qEE9R0OSd">六个核心能力，每一个都做到了能调参数的程度，而不是「有就行」。</p>
+    </div>
+    <div class="grid g3" data-page-node-id="nER8efSKPiAUaphGe3YQEB">
+      <div class="card feat" data-reveal data-page-node-id="pT5yOBDIG8imJOgFTzpoQs">
+        <div class="ico" data-page-node-id="yZgZgLBNhmbkjSx4tGhQzy">◎</div>
+        <h3 data-page-node-id="R8sq1lBbzD4f6ce1M4ONY3">多平台聚合音源</h3>
+        <p data-page-node-id="EeDFuudZVJ5iRbLJNQ9Dw1">网易云、QQ 音乐、酷狗、YouTube Music、哔哩哔哩、GD音乐台共 6 个内置音源，
+           还能导入 lx-music-desktop 的自定义源脚本。扫码登录、多账号切换、会员状态、听歌历史同步。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="chQRyUmkoRRqOoB95Sg5NL">
+        <div class="ico" data-page-node-id="ULJdhCVmLnVdyRYULPAnIc">𝄞</div>
+        <h3 data-page-node-id="Nk8utEH9fCxpbAsXKZ8IiS">逐字歌词</h3>
+        <p data-page-node-id="dP6dBwNpfCShh4xoXIMHhV">TTML / QRC / KRC / YRC / LRC 全格式，逐字上浮、逐字填涂、真高斯动态发光、
+           翻译与罗马音、对唱分行。全屏 10 种样式，桌面 2 种样式。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="8eVcHRX5XFUJDovjJHm6vE">
+        <div class="ico" data-page-node-id="PproSlhZ54KkNZN98jkUZ6">◐</div>
+        <h3 data-page-node-id="dXbDX6uAS6PqHg8XKxRCTJ">灵动岛通知层</h3>
+        <p data-page-node-id="dKprpBxssJjpeWO7zFBgfE">7 种样式承接 11 类事件：下载进度、切歌、音质、音量、错误、登录、一起听状态……
+           还有常驻岛显示帧率、延迟与当前播放。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="WTIGI1XjVG9X9HzkY9CmHk">
+        <div class="ico" data-page-node-id="Ur1aj2ETrt58ol7jobxW2V">∞</div>
+        <h3 data-page-node-id="7HnJhexdCqTNfpHC5tPwlk">Automix 无缝切歌</h3>
+        <p data-page-node-id="KhPsyNwptE7bfyQEwQ6Iun">前一首没结束就把下一首铺进来：重叠时长、小节对齐、低频交换、去人声淡入、
+           节奏锁定、音高跳跃全部可调。手动切歌时重叠自动缩短，不用干等。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="U8Kj4QuYcMbTsYAx3moq85">
+        <div class="ico" data-page-node-id="6i73ssUxeHWT1J3gaYaYPB">♫</div>
+        <h3 data-page-node-id="bySzis3DAIoI2xHcX1GHFc">一起听房间</h3>
+        <p data-page-node-id="SMAdBVOWzRyMyCSyBjBprN">网易云官方房间与服务器房间两条路。服务器房间支持点歌排队、投票切歌、
+           权限管理，并且可以和 modernMP 客户端混着用。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="a1vDcjznXIbk5UrMlaH3MP">
+        <div class="ico" data-page-node-id="8hLOnHdbFZq54WOBa59uug">✦</div>
+        <h3 data-page-node-id="AtbRTN7VzBz5K5YWF6KSN1">Skia 独立渲染层</h3>
+        <p data-page-node-id="liEpBEDTXzbwgO6DGFr5rR">不套 Minecraft 那套像素 UI，自带 Skija 渲染管线与 17 款内置字体。
+           15 套主题预设、逐项调色板覆盖、系统字体随便换。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 版本矩阵 ============ -->
+<section data-shape="matrix" data-page-node-id="eaHA1U2s6nUK7Mc64LYjbE">
+  <div class="wrap" data-page-node-id="bytFPaJgpBLQozJyEsONRj">
+    <div class="sec-head" data-reveal data-page-node-id="CB7xeHE88zTQpjJIUOCHeH">
+      <div class="eyebrow" data-page-node-id="05NZlqk9qbjdZHHG4Gc81j">Compatibility</div>
+      <h2 class="sec-title" data-page-node-id="KOgiN2ZeQVtovnayo7XGth">四个 MC 版本，八个构建</h2>
+      <p class="sec-desc" data-page-node-id="GFOBrOekBAg4eKuD9Xn7Bu">每个版本都有 Fabric 与 Forge / NeoForge 两个产物。点进去直接跳到对应的下载卡片。</p>
+    </div>
+    <div class="mtx" data-page-node-id="rpKq08IauTUrjXIohmIbnb">
+      <a class="v" href="download.html?v=1.20.1&amp;l=fabric" data-reveal data-page-node-id="SvrLqpHltGtG9iyvG8vnC1">
+        <b data-page-node-id="1TzzYDTLl3HRjthoG7ltNx">1.20.1</b>
+        <div class="ld" data-page-node-id="5NaitFUTNfzmZFoIavdnDw"><span data-page-node-id="NHKDW8HVObKKlWaYWZLhbc">Fabric</span><span data-page-node-id="vaXbhUQnNDWLVKbCKfzJuB">Forge</span><span data-page-node-id="SPFpkY14DQuA56rk42Qhqe">Java 17</span></div>
+        <p data-page-node-id="4CEE24Y9DEEOE9HDELoI36">Fabric API 0.92.11+ ／ Kotlin for Forge 4.3.0+<br data-page-node-id="uFgZ9YKdF4VG5Jhtlg5yz7">Forge 47.0.0+</p>
+        <div class="go" data-page-node-id="URbZxtaXQKLHrHY0hwK5hH">去下载 →</div>
+      </a>
+      <a class="v" href="download.html?v=1.21.1&amp;l=fabric" data-reveal data-page-node-id="xV1NCMInQ0yG48SR39Trtr">
+        <b data-page-node-id="x4I8MEA69adTZtlUjykyoZ">1.21.1</b>
+        <div class="ld" data-page-node-id="4NL0q4ZiD2HDTnLeFrzn7h"><span data-page-node-id="QWFoAKAEGlnJJS1CCG3eyV">Fabric</span><span data-page-node-id="ZVCYXCTcW9zRmCFxkR3477">NeoForge</span><span data-page-node-id="Ah7OjtwVLgBApxZRk0rlVD">Java 21</span></div>
+        <p data-page-node-id="AjrJ3s6iupM3CoBEWfnUBB">Fabric API 0.116.15+ ／ Kotlin for Forge 5.4.0+<br data-page-node-id="76q1rvXgBLDwhU9AUaEdJ6">NeoForge 21.1.0+</p>
+        <div class="go" data-page-node-id="d9mRvPk52RfuXNcZL3q21z">去下载 →</div>
+      </a>
+      <a class="v" href="download.html?v=1.21.11&amp;l=fabric" data-reveal data-page-node-id="6v8JcNNrQ9tnhg59VzntaU">
+        <b data-page-node-id="XYGa51hyYDnOS7i3yfxdka">1.21.11</b>
+        <div class="ld" data-page-node-id="nuM2ZICTqFhBe0YZeg8vUo"><span data-page-node-id="Ga5glX3slIc9AuXLm7uv7v">Fabric</span><span data-page-node-id="n8BmYfHUgIEfru0EPBVACq">NeoForge</span><span data-page-node-id="cTcxyoK5Cs3nnZD6ouVmU6">Java 21</span></div>
+        <p data-page-node-id="63Cj1djrW8fAE5ULRSpysA">Fabric API 0.141.6+ ／ Kotlin for Forge 6.0.0+<br data-page-node-id="odlyGIcjFCRCw5BBmwWPpv">NeoForge 21.11.0+</p>
+        <div class="go" data-page-node-id="QXNKavjF1hcgVnGlcX6A6N">去下载 →</div>
+      </a>
+      <a class="v" href="download.html?v=26.2&amp;l=neoforge" data-reveal data-page-node-id="3eV00SFGVDzeDRa3nkhjXK">
+        <b data-page-node-id="MjOJ9DRs5Pm7QfufsqTZ4i">26.2</b>
+        <div class="ld" data-page-node-id="R5rsPnQxH6ApNspk8PEEWh"><span data-page-node-id="wfhuaqdduZ7BuE4IdDiSOL">Fabric</span><span data-page-node-id="xTHGBW3EzFbkpwEBgUjXGw">NeoForge</span><span data-page-node-id="dFopQbdrIAGRAqVUB49bF2">Java 25</span></div>
+        <p data-page-node-id="mFaZZxEiQT5279XMMguTLc">Fabric API 0.158.0+ ／ Kotlin for Forge 6.3.0+<br data-page-node-id="1ABMI7AifoZV4QAMenRy0T">NeoForge 26.2.0+</p>
+        <div class="go" data-page-node-id="AurLipkm4htck01gWe42G2">去下载 →</div>
+      </a>
+    </div>
+    <div class="warn" style="margin-top:26px" data-reveal data-page-node-id="kbAA6VdnQq541rVwoDziWN">
+      <b data-page-node-id="uT3j2QIDrkYAQgGZRfdWci">只发布 Windows x64。</b>
+      发布包只内置了 Windows x64 的图形原生库 —— 这不是配置问题，macOS 与 Linux 下渲染层会整体停用，
+      表现为「游戏能进、界面出不来」。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 歌词 ============ -->
+<section data-shape="lyrics" data-page-node-id="KJqFSpl3vnVNWMG4xHTQ6b">
+  <div class="wrap" data-page-node-id="MZaxZWkwwcfikaWbmrDG0B">
+    <div class="sec-head" data-reveal data-page-node-id="BuKnx1lagIBPaYcVk194Bf">
+      <div class="eyebrow" data-page-node-id="EVHcGFm6QQZfD9dTb5KlD2">Lyrics</div>
+      <h2 class="sec-title" data-page-node-id="N9HWAFGDQUGJcHF50Viv0X">十种全屏歌词样式</h2>
+      <p class="sec-desc" data-page-node-id="Sj8u5azSGz7DPnfEw77ufQ">
+        按 <code data-page-node-id="xuEFFvWlUl3NtAcYKgijSY">AMLL TTML → QRC → KRC → YRC → LRC</code> 的优先级取词，
+        逐字上浮、填涂、真高斯发光、边缘淡出、翻译与音译都能单独调。每种样式还有自己的一套专属参数。
+      </p>
+    </div>
+    <div class="styles" data-page-node-id="9yyFB37kXDbE1IkTMIleZ8">
+      <div class="style-tile" data-reveal data-page-node-id="nNkIaaD5FRE2VK0ubQLCK5"><div class="mini" data-page-node-id="N7j2Kp57PpHQDQQ94yFIOk"><i class="a" data-page-node-id="0TvmTb3OdU8kvtgXLqU1CA"></i><i class="b" data-page-node-id="NgZ0xA9uuXyTQw4VVk2M4D"></i><i class="c" data-page-node-id="s8jFZQshNYX5jdxIVcp1FL"></i></div><div class="nm" data-page-node-id="h7wJslw2aWVMTFpz6Agw3o">逐行滚动</div><div class="sub" data-page-node-id="dchaZ0KZTr9RfemWSxxMv5">经典逐行，柔和滚动</div></div>
+      <div class="style-tile" data-reveal data-page-node-id="suDdgL30AxKGVtEOFF710d"><div class="mini dots" data-page-node-id="3O3I59ZPm2ZQ4iEOZGAEDw"><i data-page-node-id="2LHK8kUBCVMiuw6xQYPDIS"></i><i data-page-node-id="PvyMsdTbDtIlSwkEMOLGoI"></i><i data-page-node-id="Z1CHAuAYnB7p3Qjqk24lu7"></i><i data-page-node-id="pB2KYPehEz2g6nBw74HeuN"></i><i data-page-node-id="izuiAeB0n5IZ1jmzgN8oll"></i><i data-page-node-id="vKHLBTatpolykMEk6tBuzf"></i><i data-page-node-id="F0GgCMxR4TwND6FKmrxqac"></i><i data-page-node-id="2lxRXgwTe9cQWZi8Qqz6a9"></i></div><div class="nm" data-page-node-id="r3ua2DqgquLdCDDQRM6gzS">律动词云 · 心象</div><div class="sub" data-page-node-id="UFN24J8RXMOQevOH3JezW0">6 槽调色板 · 每色节拍数</div></div>
+      <div class="style-tile" data-reveal data-page-node-id="K8g2XdS1rxyEWRGS7ZkSbv"><div class="mini" data-page-node-id="MKvq9mFg3n0XS7PgkDZIk6"><i class="a" style="align-self:flex-start" data-page-node-id="qfX7Ylt4BtFQky7Sh12ctU"></i><i class="c" data-page-node-id="F14bZaqd5vJu2CC1QPVHUY"></i><i class="b" style="align-self:flex-end" data-page-node-id="kacOIGR8zN2y11RLeLemDr"></i></div><div class="nm" data-page-node-id="SkSCjaYEcFpzQs8fSs3Hba">浮名</div><div class="sub" data-page-node-id="J6b1FuUAiKX7K9MMWNouVB">歌名浮动展示</div></div>
+      <div class="style-tile" data-reveal data-page-node-id="2lsaTG9ua97A0Sv1bxLshy"><div class="mini" data-page-node-id="LO7aynGWkU0OjddusRUgMt"><i class="a" style="background:linear-gradient(90deg,transparent,#ff7848,#fff)" data-page-node-id="sIxALIIU2EsEzl6VmU81ew"></i><i class="b" data-page-node-id="GxXzIqCfGxWovonzeAM06W"></i><i class="c" data-page-node-id="R4JZHsgE16gZrk87QZRTM6"></i></div><div class="nm" data-page-node-id="DQ8plrUXTDwlKFkLquEnj8">流光</div><div class="sub" data-page-node-id="PUb5in3G7xlWxr7yLhVHyV">光带扫过当前行</div></div>
+      <div class="style-tile" data-reveal data-page-node-id="oYgsMQWzWQDXbWCl1EacDe"><div class="mini" style="justify-content:space-between" data-page-node-id="0tI3x1GBFO7TkumY9rdshw"><i class="c" style="margin-left:14px" data-page-node-id="i7uvhPCTDfh8CdEEPl1nP2"></i><i class="a" data-page-node-id="eL8NzfqHlxkmqZxrTZwIpD"></i><i class="b" style="margin-left:20px" data-page-node-id="K2NOfbTfYNeu1yyattZleD"></i></div><div class="nm" data-page-node-id="YRZxmhGRR5nrCoInNFA6CH">云阶</div><div class="sub" data-page-node-id="ghHjxWwWNR4VB6aCOXJauF">阶梯式递进排布</div></div>
+      <div class="style-tile" data-reveal data-page-node-id="MBMZGDZvzpWHwjpOo6z3Gu"><div class="mini bubble" data-page-node-id="XLIrPNqh5oeNDdkxSPSiR1"><i class="a" data-page-node-id="2t36KMDVMbLKIWRmXYyDHb"></i><i class="c" style="align-self:flex-end" data-page-node-id="ACdce1E7NZnw8yOpO2cH6R"></i><i class="b" data-page-node-id="43wkuOHykdstoVsnDWMXkq"></i></div><div class="nm" data-page-node-id="kMES93sUhsSaoE9KKkXN9O">群唱</div><div class="sub" data-page-node-id="kv6VGMBqWogeaCXbmnttQJ">合唱与和声分行</div></div>
+      <div class="style-tile" data-reveal data-page-node-id="Yhqy0UXEoM1CpEx5IIJZ9B"><div class="mini bubble" data-page-node-id="BkcLzwBPRddFyLCyFzwudx"><i class="b" style="width:60%;background:rgba(255,255,255,.2)" data-page-node-id="apa2uHGhBtA32OAtThniG5"></i><i class="a" style="width:70%;align-self:flex-end" data-page-node-id="rP8jZb1YjOFhatTSQBOAI7"></i></div><div class="nm" data-page-node-id="Clz6f3FpMHh12VAUP24Hai">倾诉</div><div class="sub" data-page-node-id="ygZO0WxeozzmALp9hfzUDt">气泡宽度 · 头像 · emoji</div></div>
+      <div class="style-tile" data-reveal data-page-node-id="W1fXjqv6L5lLzu12BTuEOA"><div class="mini mirror" data-page-node-id="6tVgNvo3HatJAAzOjbAwEO"><i data-page-node-id="p5QVfrNg836XsHOumbaDm5"></i><i class="a" data-page-node-id="P1OWmABT01Ru1cdvMGsXnH"></i><i data-page-node-id="LtOtDTmpwDkyG97U3MExFr"></i></div><div class="nm" data-page-node-id="Uj4AWXLdOYnWBRUoP4gYxa">镜台</div><div class="sub" data-page-node-id="tNA0qfiLGZi1QosRnLC2Ap">对称镜像排版</div></div>
+      <div class="style-tile" data-reveal data-page-node-id="AXERefaI3k9dSOB6I2lGEL"><div class="mini clock" data-page-node-id="pTv98dKqDm6a8Bkox3uYJ4"><i class="a" data-page-node-id="PizS1XuzE0NVRDeoJjvFDy"></i><i class="b" data-page-node-id="ckPfV1x1VEQ1BIeHv63A0c"></i><i class="c" data-page-node-id="HjAmoDtmD0cyOmSuiT9ZCt"></i></div><div class="nm" data-page-node-id="GMBcYqU8ljfmBTcnGEGGJH">时计</div><div class="sub" data-page-node-id="zmLFk9D3vZWQlpNiMmm9Rj">摆弧半径与角度</div></div>
+      <div class="style-tile" data-reveal data-page-node-id="6OPEdrSJBw8tSU0sY227c4"><div class="mini" style="align-items:center" data-page-node-id="Ceu14lCq39VzaABHs3q1fN"><i class="a" style="height:6px" data-page-node-id="OJD5zIbjV3VP4C5CnjELkB"></i><i class="c" style="height:3px;width:40%" data-page-node-id="4yxb1rGhIuT5co6QXztyyE"></i></div><div class="nm" data-page-node-id="ATnhU27xxWHjhPiRy2WLIb">苹果</div><div class="sub" data-page-node-id="KPFdyjUfrJhDyhy1hRnU2I">Apple Music 观感</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:26px" data-page-node-id="SoN7wO4NEZlrhJYli59Gux">
+      <div class="card" data-reveal data-page-node-id="S3lnHlowJAMLo15VWGohOs">
+        <h3 style="font-size:17px;margin-bottom:8px" data-page-node-id="06vqVtfmBtE39UIx9DbiDd">桌面歌词 OSD</h3>
+        <p class="muted small" data-page-node-id="cbuaXmaCbsRo5mgopu0rCw">经典 与 Blossom 两种。Blossom 是毛玻璃卡片：可见行数、模糊强度、面板底色、
+           踩点描边与强度，卡拉 OK 过渡的填涂宽度 / 脉冲 / 平滑 / 对唱展开度都可调。</p>
+      </div>
+      <div class="card" data-reveal data-page-node-id="l0T4GCPp8zHYx0G54VCAc3">
+        <h3 style="font-size:17px;margin-bottom:8px" data-page-node-id="JhFeOPigLRo3COPtGpj8y4">HUD 歌曲信息栏</h3>
+        <p class="muted small" data-page-node-id="w68fDGEhoLhnpzuAb6lgxj">按 <kbd data-page-node-id="eAHG8XPKAkZO1eUHl83l5k">H</kbd> 打开编辑器：拖动定位、滚轮缩放、一键恢复默认，
+           实时调歌词颜色、发光、缩放、间距、透明度与动画参数。显示封面、歌名、歌手、进度与播放状态。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 灵动岛 ============ -->
+<section data-shape="island" data-page-node-id="aUzocBM4JhyP09zUhoJOjY">
+  <div class="wrap" data-page-node-id="vi9T2SIgtnJpUoKLHtg8LY">
+    <div class="grid g2" style="gap:44px;align-items:center" data-page-node-id="7UsDGnGJJDbf2wUoYGb7Ab">
+      <div data-reveal data-page-node-id="7ODLPABFxwssozFKfacBH8">
+        <div class="eyebrow" data-page-node-id="ARdIVEeWiY8rEdfBH0vqEi">Dynamic Island</div>
+        <h2 class="sec-title" data-page-node-id="sZLimnBuPcx7C2prpDswrn">所有事情都从岛上告诉你</h2>
+        <p class="sec-desc" style="margin-bottom:22px" data-page-node-id="5xCppqg57v1mJJX5E6uSO6">
+          7 种样式：经典胶囊、通透玻璃、紧凑状态、浮层卡片、系统通知、音乐聚焦、液态玻璃。
+        </p>
+        <ul style="list-style:none;display:grid;gap:10px" data-page-node-id="eSwcVFuAfnbEdP9ODXe6qw">
+          <li style="position:relative;padding-left:20px" class="muted small" data-page-node-id="Y9pF0mhiEXSRfc4KHQkYRs">
+            <span style="position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--brand)" data-page-node-id="XUKF2tyfZVJ5bU52iRxv9H"></span>
+            承接 <b style="color:var(--ink)" data-page-node-id="qHXEEWwprrTRKqSqklonCJ">11 类事件</b>：下载进度与速度、播放状态、音质切换、主题与样式切换、音量变化、歌单操作结果、音频转码、播放与网络错误、账号登录、最近播放同步、一起听状态。
+          </li>
+          <li style="position:relative;padding-left:20px" class="muted small" data-page-node-id="GMTiyKjiJ4svmyKRsPRfv2">
+            <span style="position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--brand)" data-page-node-id="AcPvPsWl8ap9RpZQJMguOq"></span>
+            <b style="color:var(--ink)" data-page-node-id="5OXpVt7Bc9QpSkxLrM9OzW">常驻岛</b>：帧率、服务器延迟、系统时间、正在播放信息，状态页与播放页轮换（停留时长可调）。
+          </li>
+          <li style="position:relative;padding-left:20px" class="muted small" data-page-node-id="3HQsVk94KYLDDCnV4rH5aj">
+            <span style="position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--brand)" data-page-node-id="iWLI9KuzLel7pkAoWo54h6"></span>
+            <b style="color:var(--ink)" data-page-node-id="JzWJKFcDZpbyz0H7C7TTMW">播放器收起</b>时动画连续合并进灵动岛，带 Apple 式撞击反馈；低帧率下自动进 Balanced / Low / Minimal 档位。
+          </li>
+        </ul>
+      </div>
+      <div data-reveal data-page-node-id="ApJJWOttnEe5WhQsNSLPJs">
+        <img src="assets/img/island-artwork-spacing.png" alt="灵动岛封面与间距设置"
+             style="border-radius:var(--r-lg);border:1px solid var(--stroke)" data-gl data-zoom data-page-node-id="9WXWVRL7GQ818vS7kKFLus">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 一起听 ============ -->
+<section data-shape="listen" data-page-node-id="DHSmKxorNCjrPsEfMiv8NH">
+  <div class="wrap" data-page-node-id="OS07mV0MVZAdGwE0IbND7E">
+    <div class="sec-head" data-reveal data-page-node-id="ZHM2PnD9ybIGJaY73FAGRt">
+      <div class="eyebrow" data-page-node-id="r2qnrKe8zhRolChicigAZG">Listen Together</div>
+      <h2 class="sec-title" data-page-node-id="u6E7OEIyIkHNQxk14FTpM8">和服务器里的人听同一首歌</h2>
+      <p class="sec-desc" data-page-node-id="koIo4CsZrg4GxsgaLuGBe4">两条路，用途不一样。服务器房间那条路可以与 modernMP 客户端互通。</p>
+    </div>
+    <div class="vs" data-page-node-id="kB4EcxhHSM8AD7aOt9LZrj">
+      <div class="col" data-reveal data-page-node-id="VQYBGRDxenk5GXdIzdEoWw">
+        <h3 data-page-node-id="y17GCecDhtrluUUk5rg6gB">网易云官方一起听</h3>
+        <div class="sub" data-page-node-id="vPFME4rC1kmDXYDc1kQd9R">需要登录网易云账号，且当前是网易云源</div>
+        <ul data-page-node-id="ZZaw75TnfFfJBwR5NXHNod">
+          <li data-page-node-id="fnsF3ic2DJE6rCBMFRZFvK">任何网易云用户都能进，<b data-page-node-id="8nNxHx2noqTRNc5Binfavr">包括没装 Mod 的人</b></li>
+          <li data-page-node-id="xr0Ax7yZnYp1d7G8LsipH5">分享链接 / 邀请码 / <code data-page-node-id="nKZwXFlDnQn7IjnbO2gHM2">房间号#邀请人ID</code> 三种加入方式</li>
+          <li data-page-node-id="FHigUNg7Kk0qfQpOLDlnGh">房间页显示成员、曲目与进度</li>
+          <li data-page-node-id="yTXa3A6tbO1gJnhDIX0gtZ"><b data-page-node-id="4ZwNO0MAy5zww7qj00Fy9Y">不能自动跟随</b>主机暂停与切歌，要在房间页点「同步一次」</li>
+        </ul>
+      </div>
+      <div class="col best" data-reveal data-page-node-id="CPaDMhDWGHvY9llTPmBMvt">
+        <h3 data-page-node-id="AFXeIVfcdCYKjkM4W1av0a">服务器一起听房间 <span class="tag" data-page-node-id="rAxddt88970Pz1c9XqQ7Ll">推荐</span></h3>
+        <div class="sub" data-page-node-id="cZA0d3ZLCegaC9xLF2d0gK">需要服务器装 mpsync 组件 —— 主 Mod 仍是纯客户端</div>
+        <ul data-page-node-id="GB5P4IvNDb6gvH2wnDFmXW">
+          <li data-page-node-id="uZJg0RWB2vNAMjXkZCOqAy"><b data-page-node-id="0iskONMQ6DvUMEKyWkrAJ7">自动跟随</b>播放进度，点歌排队、投票切歌（&gt;50%）、投票踢人（&gt;80%）</li>
+          <li data-page-node-id="RKOFKCavy8rEDCYzepQxUf">创建 / 公开房间、服务器频道、直接邀请在线玩家</li>
+          <li data-page-node-id="P8WF17xe5a0tTEA00oIGw7">成员管理：授予管理员、转让房主、移出成员</li>
+          <li data-page-node-id="LjT7t5JZMNeyGUgzN51brV"><b data-page-node-id="fFPg6DGr0FuBVP9AA4g469">个人暂停</b>：只静音你自己，房间照放，别人不受影响</li>
+          <li data-page-node-id="OzOroDg1gqCyxnyURBPe81">缺会员曲可由服主配 Token，或由开启「贡献会员解析」的玩家在本机解析后上传临时直链 —— <b data-page-node-id="u8XN8oCzVWElTBKlXEGH54">Cookie 不上传</b></li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:22px;text-align:center" data-page-node-id="MChBOESPg2e6LmDm7WKpW6">
+      <a class="btn btn-ghost" href="docs.html#listen-together" data-page-node-id="orXdYPfepEUC3tlR0ITZ5e">完整说明与命令表 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 一起听生态（三件套） ============ -->
+<section data-shape="nodes" id="ecosystem" data-page-node-id="qmEco0001">
+  <div class="wrap" data-page-node-id="qmEco0002">
+    <div class="sec-head" data-reveal data-page-node-id="qmEco0003">
+      <div class="eyebrow" data-page-node-id="qmEco0004">Ecosystem</div>
+      <h2 class="sec-title" data-page-node-id="qmEco0005">一个房间，三个项目一起跑</h2>
+      <p class="sec-desc" data-page-node-id="qmEco0006">同一个服务器房间协议，客户端与服务端拆成三件，按需各装各的。</p>
+    </div>
+    <div class="grid g3" data-page-node-id="qmEco0007">
+      <div class="card feat" data-reveal data-page-node-id="qmEco0010">
+        <div class="ico" data-page-node-id="qmEco0011">◆</div>
+        <h3 data-page-node-id="qmEco0012">MuoniumPlayer <span class="tag" data-page-node-id="qmEco0013">客户端 · 本站</span></h3>
+        <p data-page-node-id="qmEco0014">v1.4.8 · 8 个构建（1.20.1 / 1.21.1 / 1.21.11 / 26.2 × Fabric / Forge·NeoForge）。
+            6 内置音源、逐字歌词、灵动岛、Automix、15 主题，是功能最全的那个客户端。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="qmEco0020">
+        <div class="ico" data-page-node-id="qmEco0021">♬</div>
+        <h3 data-page-node-id="qmEco0022">Melodify <span class="tag" data-page-node-id="qmEco0023">客户端</span></h3>
+        <p data-page-node-id="qmEco0024">mod_id <code data-page-node-id="qmEco0025">melodify</code> · v2.1（Fabric / Forge）。
+            与 MuoniumPlayer 共用同一套房间协议，能和上面两个进<b data-page-node-id="qmEco0026">同一个房间</b>混用。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="qmEco0030">
+        <div class="ico" data-page-node-id="qmEco0031">⇄</div>
+        <h3 data-page-node-id="qmEco0032">MusicParty <span class="tag" data-page-node-id="qmEco0033">服务端</span></h3>
+        <p data-page-node-id="qmEco0034">mod_id <code data-page-node-id="qmEco0035">mpsync</code> · v1.2.0 · 16 个构建（4 版本 × Fabric / Forge / NeoForge / Paper）。
+            托管房间与全房时钟，<b data-page-node-id="qmEco0036">从不访问任何音乐平台</b>，只校验并转发成员解析出的链接。</p>
+      </div>
+    </div>
+    <div class="note" data-reveal style="margin-top:22px" data-page-node-id="qmEco0040">
+      <b data-page-node-id="qmEco0041">房间是跨版本、跨客户端的。</b>
+      成员列表用两字角标区分来源（<code data-page-node-id="qmEco0042">MP</code> = Melodify、<code data-page-node-id="qmEco0043">Mu</code> = MuoniumPlayer），
+      服务器核心 1.21.1 时 1.20.1 客户端照进；老客户端仍能听、能点歌，只是看不到新界面。详见
+      <a href="docs.html#listen-together" data-page-node-id="qmEco0044">一起听使用指导 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Melodify / modernMP 介绍（另一个客户端，同房间协议） ============ -->
+<section data-shape="cadenza" id="melodify" data-page-node-id="qmMmp0001">
+  <div class="wrap" data-page-node-id="qmMmp0002">
+    <div class="sec-head" data-reveal data-page-node-id="qmMmp0003">
+      <div class="eyebrow" data-page-node-id="qmMmp0004">Melodify · modernMP</div>
+      <h2 class="sec-title" data-page-node-id="qmMmp0005">另一个客户端，另一种风格</h2>
+      <p class="sec-desc" data-page-node-id="qmMmp0006">
+        mod_id <code data-page-node-id="qmMmp0007">melodify</code> · v2.1 · 作者 心事抱抱、云杉、N0ne（共同开发）·
+        支持 1.20.1 与 1.21.11 的 Fabric / Forge。
+        与本站客户端共用同一套房间协议，<b data-page-node-id="qmMmp0008">同一个房间可以混用</b>，
+        但样式路线、适配版本与几样独有玩法不同。
+      </p>
+    </div>
+    <div class="grid g3" data-page-node-id="qmMmp0010">
+      <div class="card feat" data-reveal data-page-node-id="qmMmp0100">
+        <div class="ico" data-page-node-id="qmMmp0101">▶</div>
+        <h3 data-page-node-id="qmMmp0102">YouTube Music 内置源</h3>
+        <p data-page-node-id="qmMmp0103">无需登录即可搜索与播放，作为没有国内平台账号或要补海外曲库时的备用源。
+            源自同款实现的 <code data-page-node-id="qmMmp0104">YouTubeMusicService</code>，自实现签名时间戳，
+            只取 <code data-page-node-id="qmMmp0105">audio/mp4</code> 自适应流并优先选最高码率；Opus 流主动跳过避免拿到链接解不了。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="qmMmp0110">
+        <div class="ico" data-page-node-id="qmMmp0111">✦</div>
+        <h3 data-page-node-id="qmMmp0112">Cadenza 全屏歌词</h3>
+        <p data-page-node-id="qmMmp0113">词云样式：把当前句的词撒到屏幕中央做螺旋避让，hero 词居中、唱到的字描光晕、
+            唱完的词向外漂移并淡出。纯歌词 + 背景，ESC 或任意点击关闭 —— 是独立于本站 10 种全屏样式之外的设计。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="qmMmp0120">
+        <div class="ico" data-page-node-id="qmMmp0121">◌</div>
+        <h3 data-page-node-id="qmMmp0122">Ambient Mood 自动切歌</h3>
+        <p data-page-node-id="qmMmp0123">按游戏环境打标签：下界 / 水底 / 夜晚 / 建造 / 战斗 / 探索 / 田园 / 紧张 / 诡异 / 史诗。
+            决策树带强制优先级（敌对生物 > 维度 > 区块线索 > 物理环境 > 天气时间 > 兜底），返回的标签直接做歌曲筛选。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="qmMmp0130">
+        <div class="ico" data-page-node-id="qmMmp0131">𝆑</div>
+        <h3 data-page-node-id="qmMmp0132">Beat 分析 + EmbeatMLP</h3>
+        <p data-page-node-id="qmMmp0133">离线 BPM + 节拍相位估计（自相关 + 脉冲拟合），让 Automix crossfade 落到两首的 kick 上。
+            心灵感应（HeartSync）里还有纯 Java 前向的 EmbeatMLP 推理，让两端在节奏与情绪上靠得更近。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="qmMmp0140">
+        <div class="ico" data-page-node-id="qmMmp0141">⇄</div>
+        <h3 data-page-node-id="qmMmp0142">同房间互通</h3>
+        <p data-page-node-id="qmMmp0143">和 MuoniumPlayer 客户端共用房间协议（varint 分帧 + JSON 消息），Fabric / Forge / NeoForge
+            三个加载器产出的帧逐字节相同。混用时成员角标 <code data-page-node-id="qmMmp0144">MP</code> = Melodify、<code data-page-node-id="qmMmp0145">Mu</code> = MuoniumPlayer。</p>
+      </div>
+      <div class="card feat" data-reveal data-page-node-id="qmMmp0150">
+        <div class="ico" data-page-node-id="qmMmp0151">⚙</div>
+        <h3 data-page-node-id="qmMmp0152">构建 / 依赖</h3>
+        <p data-page-node-id="qmMmp0153">Maven group <code data-page-node-id="qmMmp0154">yun.shan</code>，
+            产物名 <code data-page-node-id="qmMmp0155">musicplayer-*-2.1.jar</code>。
+            1.20.1 与 1.21.11 各出一版（Fabric / Forge 两个加载器），共 4 个 jar。</p>
+      </div>
+    </div>
+    <div class="note" data-reveal style="margin-top:22px" data-page-node-id="qmMmp0200">
+      <b data-page-node-id="qmMmp0201">一句话选哪个：</b>
+      想要「最全的功能 + 最多 MC 版本 + 最多歌词样式」就装 <b data-page-node-id="qmMmp0202">MuoniumPlayer</b>；
+      想要「海外曲库 + 词云样式 + 按环境自动切歌 + 节拍同步 crossfade」就装 <b data-page-node-id="qmMmp0203">Melodify</b>。
+      两个都能进同一个房间。
+    </div>
+    <div class="hero-cta" data-reveal style="margin-top:18px" data-page-node-id="qmMmp0300">
+      <a class="btn btn-primary" href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener" data-cursor="跳到 Melodify 百科" data-page-node-id="qmMmp0301">下载 Melodify <span class="ar" data-page-node-id="qmMmp0302">→</span></a>
+      <a class="btn btn-ghost" href="melodify.html" data-page-node-id="qmMmp0303">查看 Melodify 文档 ↗</a>
+      <a class="btn btn-ghost" href="#vs-mp" data-page-node-id="qmMmp0304">和 MuoniumPlayer 对比表 ↘</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 主题 ============ -->
+<section data-shape="themes" data-page-node-id="ZvAzKS6gu6OyEj9Cv3QerB">
+  <div class="wrap" data-page-node-id="0UM7NiyCpFcmyqP8gLWz4K">
+    <div class="sec-head" data-reveal data-page-node-id="VfFxMnVgqAKBMThKKgw5mm">
+      <div class="eyebrow" data-page-node-id="vEjRRcfHemHqCRnxJy57PO">Appearance</div>
+      <h2 class="sec-title" data-page-node-id="CMiDew7Ygu8pVphnO2GgSp">15 套主题，字体随便换</h2>
+      <p class="sec-desc" data-page-node-id="jF3U4qFx4hyXlDmjMmTkmC">每套都能单独覆盖背景、文字、强调色、输入框、导航栏、边框，实时预览，随时恢复原色。</p>
+    </div>
+    <div class="themes" data-reveal data-page-node-id="22yoVjRowgP7dzVRopgL7p">
+      <span class="theme-chip" data-page-node-id="0iX7GacJ8XTejy0cml1jFx"><i class="sw" style="background:linear-gradient(135deg,#c0273c,#8e1b2c)" data-page-node-id="iWoXVXVZHzfAaOuoMj191L"></i>曜石红</span>
+      <span class="theme-chip" data-page-node-id="8lu1m7QKBDf6F8vkJ6mQxE"><i class="sw" style="background:linear-gradient(135deg,#1e6f8c,#0d3b4f)" data-page-node-id="j7VtF6pYItSzIx3aneKcF4"></i>极光海</span>
+      <span class="theme-chip" data-page-node-id="yBc346tXwhT7Acfp9G8FNU"><i class="sw" style="background:linear-gradient(135deg,#a8446a,#5c2440)" data-page-node-id="Cdn92yOtKpJ9TtqbSIKNiS"></i>丝绒玫瑰</span>
+      <span class="theme-chip" data-page-node-id="zAKGZkIXXnjYI48tUZDzdE"><i class="sw" style="background:linear-gradient(135deg,#f2efe9,#2b2b2b)" data-page-node-id="P2PWUiVQkICSToFsBqCHNb"></i>瓷白墨</span>
+      <span class="theme-chip" data-page-node-id="j3CW0GjxxumxFo4RznQDVD"><i class="sw" style="background:linear-gradient(135deg,#7fd4ff,#c9f0ff)" data-page-node-id="WXmDNK2MVs6Abb6xHh1FxI"></i>液态玻璃</span>
+      <span class="theme-chip" data-page-node-id="wfUfTvHsD6fnOsH8GZBU0d"><i class="sw" style="background:linear-gradient(135deg,#8ec5e8,#3a6b8c)" data-page-node-id="pEtHFsxFtDJymJMqFhtX90"></i>极光霜蓝</span>
+      <span class="theme-chip" data-page-node-id="mm0YGheV8hbH3khN7VmZ7X"><i class="sw" style="background:linear-gradient(135deg,#3a3f47,#14161a)" data-page-node-id="NZIR85mHM4EF3XmE9B3mQ7"></i>午夜石墨</span>
+      <span class="theme-chip" data-page-node-id="vWxiIiOmH8RUKVgpsqYiZm"><i class="sw" style="background:linear-gradient(135deg,#d99a3f,#7a4a12)" data-page-node-id="mSuZ3lMpvZdKIy88byiTji"></i>暮色琥珀</span>
+      <span class="theme-chip" data-page-node-id="RNEbPNkSmCx8m79G2aDSj4"><i class="sw" style="background:linear-gradient(135deg,#9fb5a3,#4f6357)" data-page-node-id="HqMoTILifxLArRQiXLlEG5"></i>鼠尾草雾</span>
+      <span class="theme-chip" data-page-node-id="Rp3PQJjEThxMn4aqfxYQYX"><i class="sw" style="background:linear-gradient(135deg,#f6e7d8,#c9a58a)" data-page-node-id="Z08dhxWwFMtdDOyfmNLh5v"></i>珍珠晨曦</span>
+      <span class="theme-chip" data-page-node-id="7kvbZWF7AovBhxl1QwRt9A"><i class="sw" style="background:linear-gradient(135deg,#e8d6a8,#a8894f)" data-page-node-id="BIBWEtKOJb5BwNNpfI7yrT"></i>缃云晴川</span>
+      <span class="theme-chip" data-page-node-id="6HOQhIZgLELq6O47wZ4iDg"><i class="sw" style="background:linear-gradient(135deg,#4f8f8b,#1d4340)" data-page-node-id="JRyACpnOqtCCRsz4AnX9HR"></i>沧溟玉釉</span>
+      <span class="theme-chip" data-page-node-id="gBYMY9q0LWKgrll8LjghE2"><i class="sw" style="background:linear-gradient(135deg,#e4ecef,#9fb0b8)" data-page-node-id="qYc4YGBOiDE8HUEk0WPAxe"></i>霜纨岫烟</span>
+      <span class="theme-chip" data-page-node-id="1rrBXwucF8f77989TvM9B2"><i class="sw" style="background:linear-gradient(135deg,#f3dfe4,#b87f8f)" data-page-node-id="leOPqV4VpBGFYJ1UVuhFFP"></i>玫瑰月白</span>
+      <span class="theme-chip" data-page-node-id="9VP4bwjWRvsezqbsw28mij"><i class="sw" style="background:linear-gradient(135deg,#a8c8d8,#5d7f93)" data-page-node-id="h2zfF6lkuxg71BnbHpKb3r"></i>青岚云脂</span>
+    </div>
+    <div class="grid g2" style="margin-top:26px" data-page-node-id="LRFsBcsHxl6a4SzZlXbjJ2">
+      <div class="card" data-reveal data-page-node-id="HIsAXSTh1auaQrjecLn7Vj">
+        <h3 style="font-size:17px;margin-bottom:8px" data-page-node-id="ixb5EFnc7p7qOrmVq9WY4T">界面字体</h3>
+        <p class="muted small" data-page-node-id="UPuD496H488bh3bVdxy0y8">内置字体（随 jar 附带 17 TTF + 2 OTF）、系统已安装字体、外部 TTF / OTF 文件、
+           或丢进 <code data-page-node-id="lcT5hz0ydyfz6gpG3iVfDq">config/muonium/fonts/</code>。点一行立刻生效，不用重启；行高锁住不会乱排版，
+           缺字由内置字体接住，不出豆腐块。</p>
+      </div>
+      <div class="card" data-reveal data-page-node-id="GvjGHRTsHjRpJ7RDWtaaBm">
+        <h3 style="font-size:17px;margin-bottom:8px" data-page-node-id="dD5tXDtizqWrAFIMIn2W9R">界面行为</h3>
+        <p class="muted small" data-page-node-id="m4geCbVPf1mD5wT2eC3K5s">缩放 70%~100%（5% 步进）+ 窗口自适应；开关栏目的淡入淡出与切换动画速度可调；
+           左侧导航 + 内容页滚动、全屏播放页、Coverflow 封面墙浏览。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 隐私 ============ -->
+<section data-shape="privacy" data-page-node-id="WgnnQM4JWFiqGCylvGdViB">
+  <div class="wrap" data-page-node-id="Ibypkwwiqsuq0zjZb4vicB">
+    <div class="sec-head" data-reveal data-page-node-id="KVlJKB07IsLEb7rFgkxwnZ">
+      <div class="eyebrow" data-page-node-id="s8FBULAH1HDqG8rBGtEYz4">Privacy</div>
+      <h2 class="sec-title" data-page-node-id="ex2kVNfvkpEnXf56Vo5JUV">你的账号凭据只留在你自己的电脑上</h2>
+    </div>
+    <div class="grid g3" data-page-node-id="D0UFp8CGxSKfzj206W8k98">
+      <div class="card" data-reveal data-page-node-id="D4KfUsgkZbEyRA3V3niNVj">
+        <h3 style="font-size:16px;margin-bottom:8px" data-page-node-id="5CCHoYkLAtBrIA3SJUiDhN">凭据不上云</h3>
+        <p class="muted small" data-page-node-id="yAXxYjqVGDbg4kfCgrmq5o">账号凭据存在 <code data-page-node-id="6vGfC7nUbGFBQk0AmpYcnh">.minecraft/config/muonium/</code>，界面不显示 Cookie 明文，
+           不会上传到任何第三方。</p>
+      </div>
+      <div class="card" data-reveal data-page-node-id="zcTgg042FSpHKplHyaXz5u">
+        <h3 style="font-size:16px;margin-bottom:8px" data-page-node-id="CnDpZmG6ImPPypSm2hyxtj">贡献会员解析只传直链</h3>
+        <p class="muted small" data-page-node-id="lo6g9qZ807yh35bwxmsvDu">默认关闭。开启后客户端在<b style="color:var(--ink)" data-page-node-id="8zxYTTlaWHAfF72CacndxR">本机</b>解析出播放链接，
+           只上传带签名、有时效的临时地址，Cookie 永不离开本机。</p>
+      </div>
+      <div class="card" data-reveal data-page-node-id="OAVKUKjSrkBERvZmUnEQNg">
+        <h3 style="font-size:16px;margin-bottom:8px" data-page-node-id="O6v9mvuzRIjpAvYSwYJRNR">不会自动替换 jar</h3>
+        <p class="muted small" data-page-node-id="GAVK0VS7FLKYv7TrBUUamw">更新检查最多 6 小时一次、只在主菜单提示一次，可关闭、可跳过版本。
+           <b style="color:var(--ink)" data-page-node-id="CKs3GZQhXnUQ0SP2gCDbbI">客户端永远不会自动下载或替换 jar</b>，下载页还有域名白名单。</p>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:26px" data-reveal data-page-node-id="cbNuFtkiyEFEj35QhgjzkS">
+      <b data-page-node-id="Vx3EldJMUqHeKYVyxbhFBo">自定义音源脚本没有沙箱。</b>
+      脚本在你本机的 JVM 里由 Rhino 直接执行，能发任意网络请求 —— 只导入你信得过的来源。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 收尾 CTA ============ -->
+<section data-shape="cta" data-page-node-id="Hd6zOpi5XFeoW3gr6oKGnE">
+  <div class="wrap" data-page-node-id="HbK5BMKSeP85ACYKg9FIh0">
+    <div class="card" style="text-align:center;padding:56px 32px;
+         background:linear-gradient(140deg,rgba(216,30,79,.16),rgba(142,124,255,.08))" data-reveal data-page-node-id="yPUaJsAwQnqHUVgDaawnVe">
+      <h2 style="font-size:clamp(24px,3.2vw,34px);margin-bottom:12px" data-page-node-id="gonnfooODTvvqapXzj9Dan">把播放器装进游戏里</h2>
+      <p class="muted" style="margin-bottom:26px" data-page-node-id="8W9bXbt3Lqg4JnRvUkcgPd">选好版本 → 装前置 → 把 jar 丢进 mods → 按右 Shift。</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap" data-page-node-id="SU5IQ3irB7HgL5KDZvV0sH">
+        <a class="btn btn-primary" href="download.html" data-page-node-id="VKxQ7Z06DrQvLfGPQWj39H">下载 MuoniumPlayer <span class="ar" data-page-node-id="1AKVULxkEqXq96q9UCIKUv">→</span></a>
+        <a class="btn btn-ghost" href="docs.html#getting-started" data-page-node-id="RRRzMAoe6neox0QBY0q1yu">安装与上手</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer data-page-node-id="mO7U6lM8sp3s4PEcaZzyov">
+  <div class="wrap" data-page-node-id="XOawiDg2X7lf1xMWFgqNRU">
+    <div class="foot-grid" data-page-node-id="EKqr7XjHXjSrdOEvmkTYxc">
+      <div data-page-node-id="8DSqtzQmX1DfRH5QKQlPxg">
+        <a class="brand" href="index.html" style="margin-bottom:12px" data-page-node-id="AKnIhws6c5fk1fIYdDvuCs">
+          <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="aCCA8lzwhrKL5F1XP55rwv"> MuoniumPlayer
+        </a>
+        <p class="muted small" style="margin-top:12px;max-width:320px" data-page-node-id="dkPQgbuVZAkm4x3aZE19oG">
+          在 Minecraft 里装一个真正的音乐播放器。<br data-page-node-id="h0WGE8Lb91qhN4VRjV4oMB">当前版本 v1.4.8。
+        </p>
+      </div>
+      <div data-page-node-id="rPqOwz3AT2eQ6wtlxIxtYQ">
+        <h4 data-page-node-id="PySg79fYDchCdL5jHDhBFX">产品</h4>
+        <ul data-page-node-id="dQjzAeiIXvfMq07d26EGHH">
+          <li data-page-node-id="FktWSJZjEaeDnwDQGBYSTd"><a href="download.html" data-page-node-id="hwIPxfTRZqPxKtdFZx1Bnl">下载</a></li>
+          <li data-page-node-id="sztivyOUmI8jhtjg7HCXGQ"><a href="docs.html" data-page-node-id="b2DZ4K2UUEHg6VsxN4cMvD">文档</a></li>
+          <li data-page-node-id="A8lelDmYAXJnCUNHul4Nls"><a href="gallery.html" data-page-node-id="r50f8AIliI5my0lOyWpPkD">画廊</a></li>
+          <li data-page-node-id="lp22VNvCklMT6NCmtp2BOm"><a href="docs.html#changelog" data-page-node-id="Y5F3jhlRhCCgbdvpGx9mAY">更新日志</a></li>
+        </ul>
+      </div>
+      <div data-page-node-id="oqZsN1BW5q43VL98qghGGC">
+        <h4 data-page-node-id="xbp5y5Z51BEAkXraVaHPLV">文档</h4>
+        <ul data-page-node-id="9tiMdf5Ugb0sbPdJqYpAuV">
+          <li data-page-node-id="LXmW4fsOLCBivXpt2h8XUE"><a href="docs.html#getting-started" data-page-node-id="Z1syjGed9IAYY6BHTPID1O">安装与上手</a></li>
+          <li data-page-node-id="1sDbLfBhJTBXiZLArn24zi"><a href="docs.html#sources" data-page-node-id="q7VnETjcoSnsD2ed8RTqSi">音源与账号</a></li>
+          <li data-page-node-id="t6xOE4bBssGXQkrq7HlDDG"><a href="docs.html#listen-together" data-page-node-id="Iph1QhunVTs49Y50cjSb5Z">一起听</a></li>
+          <li data-page-node-id="KR7FmuC4KwKyiajTVMfIaC"><a href="docs.html#faq" data-page-node-id="rhUoTb4j7276ITlniucGHl">常见问题</a></li>
+        </ul>
+      </div>
+      <div data-page-node-id="1ZcdiRTdepHvFXI8Mjd6D5">
+        <h4 data-page-node-id="Dpb8ZJJI8bkR4HkloJJmtE">相关</h4>
+        <ul data-page-node-id="3JKiKUjwwEuwP6yb8Bza06">
+          <li data-page-node-id="5qbLZBOJ3WxA0DtXitx8hE"><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener" data-page-node-id="YHpoAx5BxMb5EyCmEaxOfp">MC 百科页面 ↗</a></li>
+          <li data-page-node-id="tHJxgEpGZRYbd7aVLOotFU"><a href="docs.html#changelog" data-page-node-id="XWlUwIZ5s8zT3gtiYBUNBC">更新日志</a></li>
+          <li data-page-node-id="aHw64J4bdrAObHLOiXVAVG"><a href="about.html" data-page-node-id="vqZskhjTnMSBRGZA66vYY2">授权与致谢</a></li>
+          <li data-page-node-id="8K2QusfveAPA3ioXOXlkGr"><a href="about.html#disclaimer" data-page-node-id="U57MgbZyP84llg2RBdgsJP">免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom" data-page-node-id="sxAfeBR25wYo7ZWAP9zIZC">
+      <span data-page-node-id="sXGvHRne7z2Who0qVIJVIH">© 2026 MuoniumPlayer · 作者 心事抱抱、云杉、N0ne · Apache License 2.0</span>
+      <span data-page-node-id="My9wAHBd4i2RCvfRVrX1rK">Apache-2.0 开源 · 音频由各平台 CDN 直发</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/particles.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/at-cursor.js"></script>
+<script src="assets/js/at-fx.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

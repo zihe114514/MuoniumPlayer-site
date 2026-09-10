@@ -1,0 +1,361 @@
+/* ============================================================
+   MuoniumPlayer 官网 · 交互
+   纯原生，无构建步骤；直接双击 index.html 也能跑。
+   ============================================================ */
+(function () {
+  "use strict";
+
+  /* ---------- 滚动时导航阴影 ---------- */
+  (function () {
+    var nav = document.querySelector(".nav");
+    if (!nav) return;
+    function tick() {
+      nav.classList.toggle("nav--scrolled", (window.scrollY || 0) > 8);
+    }
+    window.addEventListener("scroll", tick, { passive: true });
+    tick();
+  })();
+
+  /* ---------- 移动端导航 ---------- */
+  var toggle = document.querySelector(".nav-toggle");
+  var links = document.querySelector(".nav-links");
+  if (toggle && links) {
+    toggle.addEventListener("click", function () {
+      links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", links.classList.contains("open"));
+    });
+    links.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") links.classList.remove("open");
+    });
+  }
+
+  /* ---------- 当前页高亮 ---------- */
+  var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  document.querySelectorAll(".nav-links a").forEach(function (a) {
+    var href = (a.getAttribute("href") || "").toLowerCase();
+    if (href === here || (here === "" && href === "index.html")) a.classList.add("active");
+  });
+
+  /* ---------- 滚动进场 ---------- */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    document.querySelectorAll("[data-reveal]").forEach(function (el) {
+      // 同一父级内按序交错 70ms，最多 6 档 —— 同时动的元素越少越顺
+      var parent = el.parentElement;
+      if (parent) {
+        // 老 Safari 不支持 :scope，取不到序号就退化成不交错（不影响显示）
+        try {
+          var idx = Array.prototype.indexOf.call(parent.querySelectorAll(":scope > [data-reveal]"), el);
+          if (idx > 0) el.style.setProperty("--d", Math.min(idx, 6) * 70 + "ms");
+        } catch (e) { /* 忽略 */ }
+      }
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll("[data-reveal]").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- 复制 ---------- */
+  function copy(text, btn) {
+    var done = function () {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = "已复制";
+      setTimeout(function () { btn.textContent = old; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else { fallback(text, done); }
+  }
+  function fallback(text, cb) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); cb(); } catch (e) { /* 忽略 */ }
+    document.body.removeChild(ta);
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    var sel = btn.getAttribute("data-copy");
+    var src = sel ? document.querySelector(sel) : null;
+    copy(src ? src.textContent.trim() : btn.getAttribute("data-copy-text") || "", btn);
+  });
+
+  /* ---------- 下载页：MC 版本 → 加载器 → 卡片 ---------- */
+  var D = window.MP_DATA;
+  var mcBox = document.getElementById("mcChips");
+  var ldBox = document.getElementById("loaderChips");
+  var card = document.getElementById("dlCard");
+  if (mcBox && ldBox && card && D) {
+    var qs = new URLSearchParams(location.search);
+    var state = {
+      mc: qs.get("v") && D.mcList.indexOf(qs.get("v")) >= 0 ? qs.get("v") : "1.21.1",
+      loader: qs.get("l") || "fabric"
+    };
+
+    function renderMc() {
+      mcBox.innerHTML = "";
+      D.mcList.forEach(function (mc) {
+        var el = document.createElement("button");
+        el.type = "button";
+        el.className = "chip" + (mc === state.mc ? " on" : "");
+        el.innerHTML = "Minecraft " + mc;
+        el.addEventListener("click", function () {
+          state.mc = mc;
+          var list = D.loadersOf(mc);
+          if (!list.some(function (x) { return x.loader === state.loader; })) {
+            state.loader = list[0].loader;
+          }
+          renderMc(); renderLoader(); renderCard();
+        });
+        mcBox.appendChild(el);
+      });
+    }
+
+    function renderLoader() {
+      ldBox.innerHTML = "";
+      D.loadersOf(state.mc).forEach(function (b) {
+        var el = document.createElement("button");
+        el.type = "button";
+        el.className = "chip" + (b.loader === state.loader ? " on" : "");
+        el.innerHTML = b.loaderName + '<small>Java ' + b.java + '</small>';
+        el.addEventListener("click", function () {
+          state.loader = b.loader; renderLoader(); renderCard();
+        });
+        ldBox.appendChild(el);
+      });
+    }
+
+    function renderCard() {
+      var b = D.get(state.mc, state.loader);
+      if (!b) { card.innerHTML = ""; return; }
+      var req = b.requires.map(function (r) {
+        return '<li><div class="n"><span>' + r.name + '</span><em>&ge; ' + r.min + '</em></div>' +
+          (r.url ? '<a href="' + r.url + '" target="_blank" rel="noopener">下载 / 说明 &rarr;</a>' : '') +
+          '</li>';
+      }).join("");
+
+      card.innerHTML =
+        '<div class="dl-top">' +
+          '<div>' +
+            '<h3>MuoniumPlayer ' + D.version + '</h3>' +
+            '<div class="file" id="dlFile">' + b.file + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+            '<button class="copy-btn" data-copy="#dlFile">复制文件名</button>' +
+            '<a class="btn btn-primary" href="' + b.url + '" target="_blank" rel="noopener">' +
+              '前往 mcmod 下载 ' + b.mc + ' <span class="ar">&rarr;</span></a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dl-body">' +
+          '<div class="kv">' +
+            '<div><span>Minecraft</span><b>' + b.mc + '</b></div>' +
+            '<div><span>加载器</span><b>' + b.loaderName + '</b></div>' +
+            '<div><span>需要 Java</span><b>' + b.java + '</b></div>' +
+            '<div><span>文件大小</span><b>' + b.size + '</b></div>' +
+            '<div><span>平台</span><b>Windows x64</b></div>' +
+            '<div><span>发布形式</span><b>mcmod 下载页</b></div>' +
+          '</div>' +
+          '<div class="req">' +
+            '<h4>必需前置（缺一个就启动失败）</h4>' +
+            '<ul>' + req + '</ul>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dl-note"><b>认准文件名里的 MC 版本号。</b> ' +
+          '1.21.1 与 1.21.11 只差一个字符，装错不会工作。' +
+          '在 <a href="' + b.url + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">mcmod 下载页</a>' +
+          '取对应文件后放进 <code>.minecraft/mods/</code> 即可 —— 主 Mod 是纯客户端的，服务器不用装。' +
+        '</div>';
+    }
+
+    renderMc(); renderLoader(); renderCard();
+  }
+
+  /* ---------- 文档页：目录高亮 ---------- */
+  var docNav = document.querySelector(".doc-nav");
+  if (docNav) {
+    var items = Array.prototype.slice.call(docNav.querySelectorAll("a[href^='#']"));
+    var targets = items.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+    if ("IntersectionObserver" in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          items.forEach(function (a, i) {
+            a.classList.toggle("on", targets[i] === en.target);
+          });
+        });
+      }, { rootMargin: "-20% 0px -70% 0px" });
+      targets.forEach(function (t) { if (t) spy.observe(t); });
+    }
+    docNav.addEventListener("click", function (e) {
+      if (e.target.tagName !== "A") return;
+      items.forEach(function (a) { a.classList.remove("on"); });
+      e.target.classList.add("on");
+    });
+  }
+
+  /* ---------- 减少动效偏好 ---------- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Hero：拆解入场（90ms 交错） ---------- */
+  (function () {
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    var items = hero.querySelectorAll(".eyebrow, h1, p.lead, .hero-cta, .hero-facts, .mock");
+    if (reduceMotion) return;
+    items.forEach(function (el, i) {
+      el.style.setProperty("--d", (i * 90) + "ms");
+      el.classList.add("hero-in");
+    });
+    var mock = hero.querySelector(".mock");
+    if (mock) {
+      setTimeout(function () {
+        mock.classList.remove("hero-in");   // 交给 floaty 接管，避免 animation 属性打架
+        mock.classList.add("floaty");
+      }, 720 + items.length * 90);
+    }
+  })();
+
+  /* ---------- 数字滚动 ---------- */
+  (function () {
+    var nums = document.querySelectorAll("[data-count]");
+    if (!nums.length) return;
+    function run(el) {
+      var target = parseFloat(el.getAttribute("data-count"));
+      if (isNaN(target)) return;
+      if (reduceMotion) { el.textContent = target; return; }
+      var t0 = performance.now(), dur = 1100;
+      (function tick(now) {
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * e);
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+      }, { threshold: 0.4 });
+      nums.forEach(function (n) { io.observe(n); });
+    } else { nums.forEach(run); }
+  })();
+
+  /* ---------- 指针光晕（rAF 节流，只写 CSS 变量） ---------- */
+  (function () {
+    if (reduceMotion || !window.matchMedia("(hover:hover)").matches) return;
+    var sel = ".card, .mtx .v, .style-tile, .shot";
+    var queued = false, el = null, mx = 0, my = 0;
+    document.addEventListener("pointermove", function (e) {
+      var hit = e.target && e.target.closest ? e.target.closest(sel) : null;
+      if (!hit) return;
+      el = hit; mx = e.clientX; my = e.clientY;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (((mx - r.left) / r.width) * 100).toFixed(1) + "%");
+        el.style.setProperty("--my", (((my - r.top) / r.height) * 100).toFixed(1) + "%");
+      });
+    }, { passive: true });
+  })();
+
+  /* ---------- 导航滚动进度 ---------- */
+  (function () {
+    var nav = document.querySelector(".nav");
+    if (!nav) return;
+    var ticking = false;
+    function upd() {
+      ticking = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var p = max > 0 ? (window.scrollY / max) * 100 : 0;
+      nav.style.setProperty("--sp", p.toFixed(2) + "%");
+    }
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(upd);
+    }, { passive: true });
+    upd();
+  })();
+
+  /* ---------- Hero 滚动字轮换 ---------- */
+  var rotor = document.getElementById("rotor");
+  if (rotor) {
+    var ROTOR_WORDS = ["音乐播放器", "逐字歌词引擎", "灵动岛通知", "一起听房间", "桌面歌词"];
+    var rotorView = rotor.querySelector(".rotor-view");
+    var rotorSizer = rotor.querySelector(".rotor-sizer");
+    var rotorSay = rotor.querySelector("[data-rotor-say]");
+    var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var ri = 0, rotorTimer = null, rotorWidths = null;
+
+    function currentItem() { return rotorView.querySelector(".is-cur"); }
+
+    // 量尺统一量一遍每个词的宽度，宽度缓动靠显式 px 值驱动
+    function measureAll() {
+      rotorWidths = ROTOR_WORDS.map(function (w) {
+        rotorSizer.textContent = w;
+        return rotorSizer.offsetWidth;
+      });
+    }
+
+    function showWord(next, animate) {
+      var text = ROTOR_WORDS[next];
+      rotorSizer.textContent = text;
+      if (rotorSay) rotorSay.textContent = text;
+      if (!reduceMotion && rotorWidths) rotor.style.width = rotorWidths[next] + "px";
+
+      var cur = currentItem();
+      if (reduceMotion || !animate || !cur) {
+        if (cur) cur.textContent = text;      // 纯换字，不移动
+        return;
+      }
+      cur.classList.remove("is-cur");
+      cur.classList.add("is-out");            // 旧字上滑出
+      var nw = document.createElement("span");
+      nw.className = "rotor-item is-in";      // 新字上滑入
+      nw.textContent = text;
+      rotorView.appendChild(nw);
+      setTimeout(function () {
+        if (cur.parentNode) cur.parentNode.removeChild(cur);
+        nw.classList.remove("is-in");
+        nw.classList.add("is-cur");
+      }, 640);
+    }
+
+    function tick() { ri = (ri + 1) % ROTOR_WORDS.length; showWord(ri, true); }
+    function start() { if (!rotorTimer) rotorTimer = setInterval(tick, 2800); }
+    function stop() { if (rotorTimer) { clearInterval(rotorTimer); rotorTimer = null; } }
+
+    measureAll();
+    if (!reduceMotion) {
+      rotorSizer.textContent = ROTOR_WORDS[0];
+      rotor.style.width = rotorWidths[0] + "px";
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else start();
+    });
+    start();
+  }
+
+  /* ---------- 画廊：轻灯箱 ---------- */
+  var lightbox = document.createElement("div");
+  lightbox.className = "lightbox hidden";
+  lightbox.innerHTML = '<img alt="">';
+  document.body.appendChild(lightbox);
+  lightbox.addEventListener("click", function () { lightbox.classList.add("hidden"); });
+  document.querySelectorAll("[data-zoom]").forEach(function (img) {
+    img.style.cursor = "zoom-in";
+    img.addEventListener("click", function () {
+      lightbox.querySelector("img").src = img.src;
+      lightbox.classList.remove("hidden");
+    });
+  });
+})();

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melodify (modernMP) · 在 Minecraft 里装一个会感知环境的播放器</title>
+<meta name="description" content="Melodify（modernMP）是与 MuoniumPlayer 共用同一套房间协议的另一个客户端——多了 YouTube Music 源、Cadenza 全屏词云、按环境自动切歌的 Ambient Mood、节拍感知的 Beat、与 EmbeatMLP。Apache-2.0。">
+<meta name="keywords" content="Melodify,modernMP,Cadenza,Ambient Mood,Beat,YouTube Music,MC 音乐 mod,Melodify 下载,Melodify 文档">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer <em>v1.4.8</em>
+    </a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="docs.html">文档</a>
+      <a class="is-cur" href="melodify.html" aria-current="page">Melodify</a>
+      <a href="gallery.html">画廊</a>
+      <a href="about.html">关于</a>
+      <a href="developers.html">开发者</a>
+      <a href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener" data-cursor="MP 下载 ↗">Melodify 百科 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 副 Hero ============ -->
+<section class="sub-hero">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Client · v2.1</div>
+    <h1 data-reveal>Melodify<span class="rotor-rot" data-page-node-id="qmMPNameRotor"> / modernMP</span></h1>
+    <p class="lead" data-reveal>在 Minecraft 里装一个会感知环境的播放器。
+       你在战斗、在水底、在夜晚、在建造——它会自己切到对应的歌，
+       还在全屏歌词上把当前这个词放大做光晕。Apache-2.0，由 心事抱抱、云杉、N0ne 共同开发。</p>
+    <div class="hero-cta" data-reveal>
+      <a class="btn btn-primary" href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener" data-cursor="跳到 MC 百科"><span data-page-node-id="qmMPHeroBtnA">下载 Melodify</span> <span class="ar" data-page-node-id="qmMPHeroBtnB">→</span></a>
+      <a class="btn btn-ghost" href="#install" data-page-node-id="qmMPHeroBtnC">查看安装</a>
+      <a class="btn btn-ghost" href="index.html#melodify" data-page-node-id="qmMPHeroBtnD">回首页对比表 ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="doc-layout">
+
+    <!-- ============ 侧边目录 ============ -->
+    <aside class="doc-nav">
+      <div class="grp">项目</div>
+      <ul>
+        <li><a href="#about" data-page-node-id="qmMPNavA01">这是什么</a></li>
+        <li><a href="#features" data-page-node-id="qmMPNavA02">能力一览</a></li>
+        <li><a href="#vs" data-page-node-id="qmMPNavA03">vs MuoniumPlayer</a></li>
+      </ul>
+      <div class="grp">上手</div>
+      <ul>
+        <li><a href="#install" data-page-node-id="qmMPNavB01">安装与前置</a></li>
+        <li><a href="#sources" data-page-node-id="qmMPNavB02">音源与账号</a></li>
+        <li><a href="#first-launch" data-page-node-id="qmMPNavB03">首次启动</a></li>
+      </ul>
+      <div class="grp">功能</div>
+      <ul>
+        <li><a href="#cadenza" data-page-node-id="qmMPNavC01">Cadenza 全屏歌词</a></li>
+        <li><a href="#ambient" data-page-node-id="qmMPNavC02">Ambient · Mood 切歌</a></li>
+        <li><a href="#beat" data-page-node-id="qmMPNavC03">Beat + EmbeatMLP</a></li>
+        <li><a href="#room" data-page-node-id="qmMPNavC04">房间协议</a></li>
+      </ul>
+      <div class="grp">参考</div>
+      <ul>
+        <li><a href="#build" data-page-node-id="qmMPNavD01">构建产物</a></li>
+        <li><a href="#config" data-page-node-id="qmMPNavD02">配置文件</a></li>
+        <li><a href="#faq" data-page-node-id="qmMPNavD03">常见问题</a></li>
+      </ul>
+    </aside>
+
+    <!-- ============ 正文 ============ -->
+    <main class="doc-main">
+
+      <!-- 这是什么 -->
+      <article class="doc-page" id="about" data-reveal>
+        <h2>这是什么</h2>
+        <p class="lead-in">Melodify 是另一份 Minecraft 音乐播放器 Mod，与本站的 MuoniumPlayer 同源同协议。</p>
+        <p><code>modernMP</code> 是它在 Git仓库 上的名字（仓库沿用旧名）；用户面前的 mod 名是 <code>Melodify</code>，
+           mod_id 也是 <code>melodify</code>。两边指同一个项目。</p>
+        <p>和 MuoniumPlayer 的差别一句话讲完：</p>
+        <ul>
+          <li><b>MuoniumPlayer</b>——做<b>国内曲库 + 全功能 + 多版本</b>。客户端主力。</li>
+          <li><b>Melodify</b>——在 MuoniumPlayer 基础上加了<b>海外曲库 + 词云 + 环境感知切歌 + 节拍同步</b>。视觉党与"听感党"。</li>
+        </ul>
+        <p>三者（MuoniumPlayer / Melodify / <a href="docs.html#listen-together">MusicParty (mpsync)</a>）由 心事抱抱、云杉、N0ne 共同开发，
+           房间协议互通——你可以和朋友一个用 MuoniumPlayer、一个用 Melodify 进同一个房间。</p>
+
+        <div class="note">
+          <b>选哪个？</b>
+          要全功能 + 多版本（1.20.1 → 26.2）→ MuoniumPlayer；
+          要海外曲库 + Cadenza 词云 + 自动切歌 + 节拍同步 → Melodify。
+          房间互通协议一致，所以两个都装也无所谓。
+        </div>
+      </article>
+
+      <!-- 能力一览 -->
+      <article class="doc-page" id="features" data-reveal>
+        <h2>能力一览</h2>
+        <p class="lead-in">Melodify 在 MuoniumPlayer 的全套能力之上，多了四样东西。</p>
+
+        <div class="feat-grid">
+          <div class="feat">
+            <h3>YouTube Music 源 <span class="tag tag--brand" data-page-node-id="qmMPFeatTag1">独有</span></h3>
+            <p>内置 <code>YouTubeMusicService</code>。签名时间戳在本机生成、不上传第三方；
+               只取 <code>audio/mp4</code> 自适应流，主动跳过 Opus；和站内平台一样本地缓存，不连远端解析服务。</p>
+            <ul>
+              <li>无 API key、无 OAuth；登录走浏览器扫码/输入 cookie</li>
+              <li>下载到本地时落盘 <code>.mp4</code>，播放器内统一转码</li>
+              <li>搜索、播放列表、收藏夹可用；推荐/电台不可用（API 不暴露）</li>
+            </ul>
+          </div>
+
+          <div class="feat">
+            <h3>Cadenza 全屏歌词 <span class="tag tag--brand" data-page-node-id="qmMPFeatTag2">独有</span></h3>
+            <p>词云样式（hero 词居中、唱到的字描光晕、唱完的词向外漂移），独立于 MuoniumPlayer 的 10 种全屏样式。
+               风格见 <code>CadenzaLyricsView</code>。</p>
+            <ul>
+              <li>每行的"hero 词"由服务端按重要度选，不一定是首词</li>
+              <li>当前字的光晕颜色取自主题色的二级亮度</li>
+              <li>不支持逐字时退化成普通整行高亮</li>
+            </ul>
+          </div>
+
+          <div class="feat">
+            <h3>Ambient · Mood 自动切歌 <span class="tag tag--brand" data-page-node-id="qmMPFeatTag3">独有</span></h3>
+            <p>按游戏状态打 13 个标签（<code>mood</code>），由决策树强制优先级选下一首。
+               标签体系见 <code>Mood.java</code>，决策树见 <code>MoodDecider.java</code>。</p>
+            <ul>
+              <li>标签示例：<code>combat</code> · <code>nether</code> · <code>underwater</code> · <code>night</code> · <code>building</code> · <code>mining</code> · <code>peace</code> · <code>victory</code></li>
+              <li>决策规则：战斗 &gt; 下界 &gt; 水底 &gt; 夜晚 &gt; 建造 &gt; 探险 &gt; 自由</li>
+              <li>可以一键关掉，回到手动/随机/列表模式</li>
+            </ul>
+          </div>
+
+          <div class="feat">
+            <h3>Beat + EmbeatMLP <span class="tag tag--brand" data-page-node-id="qmMPFeatTag4">独有</span></h3>
+            <p><code>BeatAnalyzer</code> 离线估计 BPM + 相位，让 crossfade 落在 kick 上；
+               <code>EmbeatMLP</code> 纯 Java 前向传播做"心灵感应"——下一首歌的节拍能接到上一首尾巴上。</p>
+            <ul>
+              <li>本地计算，不联网、不上传播放历史</li>
+              <li>仅在跨歌曲过渡生效，单曲内不重排</li>
+              <li>对纯人声/电子混合曲目效果最稳；纯钢琴/古典不强制</li>
+            </ul>
+          </div>
+
+          <div class="feat">
+            <h3>房间互通 <span class="tag tag-mu">与 MuoniumPlayer 共享</span></h3>
+            <p>用同一套 varint+JSON 协议，三个加载器产出的帧逐字节相同。
+               见 <a href="docs.html#listen-together">文档 · 一起听</a>。</p>
+          </div>
+
+          <div class="feat">
+            <h3>构建 / 依赖 <span class="tag tag-mu">与 MuoniumPlayer 共享</span></h3>
+            <p>Maven 包 <code>yun.shan:musicplayer</code>；1.20.1 + 1.21.11 两套源码分支，
+               每个版本各自产 Fabric / Forge = 4 个 jar。<b>NeoForge 与 26.2 不在维护范围</b>。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- vs MuoniumPlayer -->
+      <article class="doc-page" id="vs" data-reveal>
+        <h2>vs MuoniumPlayer</h2>
+        <p class="lead-in">功能差异表表。房间协议相同，安装时可并存。</p>
+
+        <div class="table-wrap">
+          <table class="diff">
+            <thead><tr><th>能力</th><th>MuoniumPlayer</th><th>Melodify</th></tr></thead>
+            <tbody>
+              <tr><td>国内平台（网易云/QQ/汽水/B站）</td><td>内置</td><td>—</td></tr>
+              <tr><td>YouTube Music</td><td>—</td><td>内置</td></tr>
+              <tr><td>10 种全屏歌词样式</td><td>✓</td><td>✓</td></tr>
+              <tr><td>Cadenza 词云</td><td>—</td><td>✓</td></tr>
+              <tr><td>环境感知切歌 (Mood)</td><td>—</td><td>✓</td></tr>
+              <tr><td>节拍同步 (Beat)</td><td>—</td><td>✓</td></tr>
+              <tr><td>一起听房间（与对方互通）</td><td>✓</td><td>✓</td></tr>
+              <tr><td>HUD / 灵动岛 / 桌面歌词</td><td>✓</td><td>✓</td></tr>
+              <tr><td>15 套主题</td><td>✓</td><td>✓（同款预设）</td></tr>
+              <tr><td>支持版本</td><td>1.20.1 / 1.21.1 / 1.21.11 / 26.2</td><td>1.20.1 / 1.21.11</td></tr>
+              <tr><td>加载器</td><td>Fabric / Forge / NeoForge</td><td>Fabric / Forge</td></tr>
+              <tr><td>作者</td><td>心事抱抱、云杉、N0ne</td><td>同上（共同开发）</td></tr>
+              <tr><td>协议</td><td>Apache-2.0</td><td>Apache-2.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top:14px">一句话：<b>Melodify = MuoniumPlayer + 海外曲库 + 词云 + 环境感知 + 节拍感知</b>。少了国内平台和 26.2 / NeoForge 支持。</p>
+      </article>
+
+      <!-- 安装与前置 -->
+      <article class="doc-page" id="install" data-reveal>
+        <h2>安装与前置</h2>
+        <p class="lead-in">四步装好。Melodify 不发布 26.2 与 NeoForge。</p>
+        <ol class="step" style="padding:0">
+          <li>装好对应版本的 <b>Fabric 或 Forge</b>（1.20.1 两种都行；1.21.11 两种都行）。</li>
+          <li>装前置 —— Fabric 侧是 <b>Fabric API + Fabric Language Kotlin</b>，Forge 侧是 <b>Kotlin for Forge</b>。</li>
+          <li>从 <a href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener">MC 百科 Melodify 页面</a> 下载 jar，放进 <code>.minecraft/mods/</code>。</li>
+          <li>启动游戏 → 首次启动进设置向导（选默认音源、登录账号、调界面外观）→ 进游戏按 <kbd>右 Shift</kbd> 打开播放器。</li>
+        </ol>
+
+        <h3>前置清单（详细）</h3>
+        <div class="table-wrap">
+          <table class="diff">
+            <thead><tr><th>MC 版本</th><th>加载器</th><th>前置</th></tr></thead>
+            <tbody>
+              <tr><td>1.20.1</td><td>Fabric</td><td>Fabric Loader 0.18.2+ · Fabric API 0.92.11+1.20.1 · Fabric Language Kotlin 1.13.12+kotlin.2.4.0</td></tr>
+              <tr><td>1.20.1</td><td>Forge</td><td>Forge 1.20.1-47.0.0+ · Kotlin for Forge 4.3.0+</td></tr>
+              <tr><td>1.21.11</td><td>Fabric</td><td>Fabric Loader 0.17.3+ · Fabric API 0.141.6+1.21.11 · Fabric Language Kotlin</td></tr>
+              <tr><td>1.21.11</td><td>Forge</td><td>NeoForge/Forge 21.11.x · Kotlin for Forge 6.0.0+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>如果和 MuoniumPlayer 同版本共存，需要确保两份 mod 的 Kotlin 前置版本一致（都吃 Fabric Language Kotlin 同一份就行）。</p>
+      </article>
+
+      <!-- 音源与账号 -->
+      <article class="doc-page" id="sources" data-reveal>
+        <h2>音源与账号</h2>
+        <p class="lead-in">Melodify 自带 YouTube Music。其他平台需要装 MuoniumPlayer。</p>
+        <ul>
+          <li><b>YouTube Music</b>（内置）——设置向导里点"添加账号"，会打开浏览器走 OAuth/扫码/cookie 任一方式。账号仅存本机。</li>
+          <li><b>本地文件</b>——<code>.minecraft/config/melodify/local/</code> 目录里丢 mp3/flac/mp4，播放器自动扫描。</li>
+          <li><b>URL 直链</b>——粘贴可访问的 mp3/mp4 链接，可作为临时播放源（不在缓存里留）。</li>
+          <li><b>自定义脚本</b>——参考 <a href="docs.html#custom-source">文档 · 自定义音源脚本</a>，写 <code>.js</code> 注册成新源。Melodify 与 MuoniumPlayer 共用脚本接口。</li>
+        </ul>
+        <div class="note">
+          <b>凭据仅本机</b>。Melodify 把 YouTube Music 的登录态写到 <code>config/melodify/credentials/</code>，加密存储；
+          你可以从设置向导里"导出"或"擦除"，不会上传到任何服务器——这是和官方客户端一样的做法。
+        </div>
+      </article>
+
+      <!-- 首次启动 -->
+      <article class="doc-page" id="first-launch" data-reveal>
+        <h2>首次启动</h2>
+        <ol class="step" style="padding:0">
+          <li>启动游戏 → 看见 <b>设置向导</b>。</li>
+          <li>选音源（默认 YouTube Music，可留到以后再加）。</li>
+          <li>登录（浏览器跳走，回来后向导继续）。</li>
+          <li>选主题（15 套之一，预选 Muonium Default）。</li>
+          <li>选歌词样式（默认 / Cadenza / 其他 9 套中任意）。</li>
+          <li>选 HUD 模式（默认 / 灵动岛 / 全屏 / 关）。</li>
+          <li>Ambient Mood 默认开，会弹一条提示告诉你怎么关。</li>
+        </ol>
+        <p>所有选项都可在游戏内 <code>设置 → Melodify</code> 里随时改。</p>
+      </article>
+
+      <!-- Cadenza 详解 -->
+      <article class="doc-page" id="cadenza" data-reveal>
+        <h2>Cadenza 全屏歌词</h2>
+        <p>Melodify 独有的全屏样式，代号 Cadenza。视觉特征：</p>
+        <ul>
+          <li><b>hero 词</b>：每行有一个最重要的词（不一定首词），居中放大。决定方式见服务端 <code>CadenzaToken</code>。</li>
+          <li><b>唱到的字描光晕</b>：当前字的边缘加一道同色高光，颜色取自主题色二级亮度。</li>
+          <li><b>唱完漂移</b>：唱完的字向上、向左或向右小距离飘出，给下一行腾地方。</li>
+          <li><b>不支持逐字时</b>：整行高亮，不做漂移。</li>
+        </ul>
+        <p>切换：游戏内按 <kbd>F7</kbd> 循环切全屏样式；或在 <code>设置 → 外观 → 全屏歌词样式</code> 里挑。</p>
+        <div class="note">
+          Cadenza 在低帧率场景会自动降级——关掉漂移、保留高亮；不卡顿优先。
+        </div>
+      </article>
+
+      <!-- Ambient Mood -->
+      <article class="doc-page" id="ambient" data-reveal>
+        <h2>Ambient · Mood 自动切歌</h2>
+        <p class="lead-in">13 个 mood 标签 + 决策树。强制优先级，组合不冲突。</p>
+
+        <h3>标签清单</h3>
+        <div class="table-wrap">
+          <table class="diff">
+            <thead><tr><th>标签</th><th>触发条件</th></tr></thead>
+            <tbody>
+              <tr><td><code>combat</code></td><td>正在攻击/被攻击/视野里有敌对生物</td></tr>
+              <tr><td><code>nether</code></td><td>在下界（含下界要塞/堡垒/熔岩地带）</td></tr>
+              <tr><td><code>underwater</code></td><td>完全浸没水中 ≥3 秒</td></tr>
+              <tr><td><code>night</code></td><td>主世界时间 ≥12000 + 没有敌对生物</td></tr>
+              <tr><td><code>victory</code></td><td>击杀凋灵/末影龙</td></tr>
+              <tr><td><code>building</code></td><td>连续放置 ≥10 个方块</td></tr>
+              <tr><td><code>mining</code></td><td>连续挖掘 ≥10 个方块</td></tr>
+              <tr><td><code>explore</code></td><td>奔跑 ≥20 秒且不在以上场景</td></tr>
+              <tr><td><code>peace</code></td><td>闲置 ≥30 秒</td></tr>
+              <tr><td><code>creative</code></td><td>创造模式下默认</td></tr>
+              <tr><td><code>death</code></td><td>刚死亡 30 秒内</td></tr>
+              <tr><td><code>rain</code></td><td>下雨/下雪</td></tr>
+              <tr><td><code>spawn</code></td><td>刚重生 / 切换世界 30 秒内</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>决策树</h3>
+        <p>优先级：<code>victory &gt; death &gt; combat &gt; nether &gt; underwater &gt; night &gt; rain &gt; mining &gt; building &gt; explore &gt; peace &gt; spawn &gt; creative</code>。
+           同一时间多个标签命中时，取优先级最高的。</p>
+
+        <p>关掉：<code>设置 → Ambient → 自动切歌 → 关</code>。关掉后回到列表/随机/单曲循环。</p>
+      </article>
+
+      <!-- Beat -->
+      <article class="doc-page" id="beat" data-reveal>
+        <h2>Beat + EmbeatMLP</h2>
+        <p class="lead-in">离线算 BPM + 相位，跨歌过渡落在 kick 上。</p>
+
+        <h3>BeatAnalyzer</h3>
+        <p>首次播放时本地算 BPM 与每个小节的相位，缓存 7 天；纯人声/纯钢琴曲目会被识别成"无 kick"，跳到 fallback 渐弱过渡。</p>
+
+        <h3>EmbeatMLP</h3>
+        <p>"心灵感应"——预测下一首歌的开头是否能接到当前曲尾；纯 Java 前向传播，不联网、不依赖 ONNX 运行时，jar 体积不增加。</p>
+
+        <h3>怎么开关</h3>
+        <ul>
+          <li>游戏内：<code>设置 → 播放 → 节拍同步</code>，默认开。</li>
+          <li>房间内：服从房主设置，成员无法独立关闭（避免错位）。</li>
+        </ul>
+      </article>
+
+      <!-- 房间协议 -->
+      <article class="doc-page" id="room" data-reveal>
+        <h2>房间协议</h2>
+        <p class="lead-in">Melodify 和 MuoniumPlayer 共用一套协议——同一个房间可混用。</p>
+        <ul>
+          <li>帧格式：<code>varint length + JSON payload</code>。详细说明见 <a href="docs.html#listen-together">文档 · 一起听</a>。</li>
+          <li>消息类型：加入/退出/播放/暂停/seek/队列/聊天/投票跳过</li>
+          <li>客户端识别：MuoniumPlayer 发 <code>"mu"</code>、Melodify 发 <code>"mp"</code>、老客户端发空。</li>
+          <li>服务端：<a href="docs.html#server-setup">MusicParty (mpsync)</a>，由 心事抱抱、云杉、N0ne 共同开发。</li>
+        </ul>
+      </article>
+
+      <!-- 构建产物 -->
+      <article class="doc-page" id="build" data-reveal>
+        <h2>构建产物</h2>
+        <p class="lead-in">每版发 4 个 jar。两个版本 × 两个加载器。</p>
+        <div class="table-wrap">
+          <table class="diff">
+            <thead><tr><th>文件名</th><th>MC 版本</th><th>加载器</th></tr></thead>
+            <tbody>
+              <tr><td><code>musicplayer-1.20.1-fabric-2.1.jar</code></td><td>1.20.1</td><td>Fabric</td></tr>
+              <tr><td><code>musicplayer-1.20.1-forge-2.1.jar</code></td><td>1.20.1</td><td>Forge</td></tr>
+              <tr><td><code>musicplayer-1.21.11-fabric-2.1.jar</code></td><td>1.21.11</td><td>Fabric</td></tr>
+              <tr><td><code>musicplayer-1.21.11-forge-2.1.jar</code></td><td>1.21.11</td><td>Forge</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Maven 包坐标：<code>yun.shan:musicplayer:2.1</code>。本地源码路径：<code>src/main/java/yun/shan/musicplayer/</code>。</p>
+      </article>
+
+      <!-- 配置参考 -->
+      <article class="doc-page" id="config" data-reveal>
+        <h2>配置文件</h2>
+        <p class="lead-in">配置文件路径 <code>.minecraft/config/melodify/</code>。</p>
+
+        <h3>目录结构</h3>
+        <pre><code>config/melodify/
+├── melodify.json           # 主配置
+├── credentials/            # 账号凭据（AES 加密）
+├── cache/                  # 解码后的音频缓存
+├── lyrics/                 # 下载的歌词文件
+├── scripts/                # 自定义音源脚本
+└── themes/                 # 自定义主题 JSON</code></pre>
+
+        <h3>关键字段（melodify.json）</h3>
+        <div class="table-wrap">
+          <table class="diff">
+            <thead><tr><th>字段</th><th>默认值</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td><code>version</code></td><td>2</td><td>配置格式版本</td></tr>
+              <tr><td><code>theme</code></td><td><code>muonium-default</code></td><td>主题 id</td></tr>
+              <tr><td><code>hudMode</code></td><td><code>island</code></td><td><code>off / text / hud / island</code></td></tr>
+              <tr><td><code>lyricsStyle</code></td><td><code>cadenza</code></td><td>全屏歌词样式（Melodify 默认 Cadenza）</td></tr>
+              <tr><td><code>ambient.enabled</code></td><td><code>true</code></td><td>Ambient Mood 自动切歌</td></tr>
+              <tr><td><code>ambient.mood</code></td><td><code>auto</code></td><td>手动指定某时</td></tr>
+              <tr><td><code>beat.enabled</code></td><td><code>true</code></td><td>节拍同步</td></tr>
+              <tr><td><code>room.id</code></td><td><code>""</code></td><td>进入的房间 id（来自房主口令）</td></tr>
+              <tr><td><code>room.url</code></td><td><code>""</code></td><td>房间服务器地址（mpsync）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>和 MuoniumPlayer 的字段大部分通用，主题 id / 歌词样式 id 完全相同。</p>
+      </article>
+
+      <!-- FAQ -->
+      <article class="doc-page" id="faq" data-reveal>
+        <h2>常见问题</h2>
+
+        <h3>能和 MuoniumPlayer 同时装吗？</h3>
+        <p>可以。两者共用同一份 Kotlin 前置，且房间协议相同。功能有重叠（同一曲两个 mod 都尝试播放），
+           实务上建议二选一，或者把一个的音源清空只留另一个。</p>
+
+        <h3>为什么没有 26.2 / NeoForge？</h3>
+        <p>Melodify 只维护 1.20.1 + 1.21.11 两套；NeoForge 不在维护范围。需要 26.2 / NeoForge 就用 MuoniumPlayer。</p>
+
+        <h3>Cadenza 词云在哪里切换？</h3>
+        <p><code>设置 → 外观 → 全屏歌词样式</code>，或按 <kbd>F7</kbd> 循环切。</p>
+
+        <h3>Ambient 怎么关掉？</h3>
+        <p><code>设置 → Ambient → 自动切歌 → 关</code>。关掉后回到列表/随机/单曲循环。</p>
+
+        <h3>房间和 MuoniumPlayer 互通吗？</h3>
+        <p>互通。同一个 mpsync 服务器，MuoniumPlayer 客户端和 Melodify 客户端都能进。
+           客户端识别 tag 是 <code>mu / mp</code>，参见 <a href="docs.html#listen-together">文档 · 一起听</a>。</p>
+
+        <h3>没找到我想要的功能怎么办？</h3>
+        <p>先看 MuoniumPlayer 大概率有。两个 mod 由同一批人开发，功能会在两边同步出现。
+           没同步的话，看一下 <a href="about.html#disclaimer">关于 · 免责声明</a>，Melodify 的功能取舍以"环境感知 + 视觉党"为主。</p>
+      </article>
+
+      <!-- CTA -->
+      <article class="doc-page" id="cta" data-reveal>
+        <h2>开始使用</h2>
+        <p>下载与发布说明统一在 MC 百科提供——这是最稳定的链接，每次发版时链接地址不变。</p>
+        <div class="hero-cta" style="margin-top:8px">
+          <a class="btn btn-primary" href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener">下载 Melodify <span class="ar">→</span></a>
+          <a class="btn btn-ghost" href="index.html">回首页</a>
+          <a class="btn btn-ghost" href="docs.html">MuoniumPlayer 文档</a>
+          <a class="btn btn-ghost" href="about.html">关于与授权</a>
+        </div>
+      </article>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer
+        </a>
+        <p class="muted small" style="margin-top:12px;max-width:320px">在 Minecraft 里装一个真正的音乐播放器。</p>
+      </div>
+      <div><h4>产品</h4><ul>
+        <li><a href="download.html">下载（MuoniumPlayer）</a></li>
+        <li><a href="melodify.html">Melodify</a></li>
+        <li><a href="docs.html">MuoniumPlayer 文档</a></li>
+        <li><a href="gallery.html">画廊</a></li>
+      </ul></div>
+      <div><h4>Melodify</h4><ul>
+        <li><a href="#install">安装与前置</a></li>
+        <li><a href="#cadenza">Cadenza 词云</a></li>
+        <li><a href="#ambient">Ambient Mood</a></li>
+        <li><a href="#beat">Beat + EmbeatMLP</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul></div>
+      <div><h4>相关</h4><ul>
+        <li><a href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener">Melodify 百科 ↗</a></li>
+        <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MuoniumPlayer 百科 ↗</a></li>
+        <li><a href="docs.html#listen-together">一起听</a></li>
+        <li><a href="about.html">授权与致谢</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Melodify / MuoniumPlayer · 作者 心事抱抱、云杉、N0ne · Apache License 2.0</span>
+      <span>Apache-2.0 开源 · 音频由各平台 CDN 直发</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/at-cursor.js"></script>
+<script src="assets/js/at-fx.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

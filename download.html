@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载 MuoniumPlayer 1.4.8 · Minecraft 音乐播放器 Mod</title>
+<meta name="description" content="下载 MuoniumPlayer：支持 Minecraft 1.20.1 / 1.21.1 / 1.21.11 / 26.2 的 Fabric 与 Forge / NeoForge，含完整前置清单与文件名对照。">
+<meta name="keywords" content="MuoniumPlayer 下载,Minecraft 音乐 mod 下载,我的世界 网易云 mod,MC 1.21.11 音乐 mod,MC 1.20.1 音乐 mod">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer <em>v1.4.8</em>
+    </a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="docs.html">文档</a>
+      <a href="melodify.html">Melodify</a>
+      <a href="gallery.html">画廊</a>
+      <a href="about.html">关于</a>
+      <a href="developers.html">开发者</a>
+      <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section style="padding:64px 0 40px">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:0">
+      <div class="eyebrow">Download</div>
+      <h1 style="font-size:clamp(30px,4.4vw,46px);margin-bottom:14px">下载 MuoniumPlayer 1.4.8</h1>
+      <p class="sec-desc">选 Minecraft 版本 → 选加载器 → 拿到文件名与前置清单。八个构建都是同一个 Mod 版本。</p>
+      <p class="muted small" style="margin-top:12px">
+        jar、版本更新与发布说明都在
+        <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener" style="color:var(--brand-2)">mcmod 页面</a>
+        统一提供（直链每次发版都会失效，页面链接稳定）。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sel" data-reveal>
+      <div class="sel-row">
+        <div class="lb">1 · 你的 Minecraft 版本</div>
+        <div class="chips" id="mcChips"></div>
+      </div>
+      <div class="sel-row">
+        <div class="lb">2 · 你的加载器</div>
+        <div class="chips" id="loaderChips"></div>
+      </div>
+      <div class="sel-row">
+        <div class="lb">3 · 你的构建</div>
+        <div class="dl-card" id="dlCard"></div>
+      </div>
+    </div>
+
+    <div class="warn" style="margin-top:26px" data-reveal>
+      <b>最容易翻车的一步是前置。</b>
+      Kotlin 不再随 Mod 打包 —— 缺了 <b>Fabric Language Kotlin</b> 或 <b>Kotlin for Forge</b>
+      的表现是游戏直接启动失败。Fabric 侧还需要 Fabric API。
+    </div>
+  </div>
+</section>
+
+<!-- 完整矩阵 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="eyebrow">Matrix</div>
+      <h2 class="sec-title">八个构建一览</h2>
+      <p class="sec-desc">名字里带 MC 版本号是必要的：四个版本是四份独立构建，不带版本号 1.21.1 与 1.21.11 的产物会同名互相覆盖。</p>
+    </div>
+    <div class="table-wrap" data-reveal>
+      <table>
+        <thead>
+          <tr><th>Minecraft</th><th>加载器</th><th>文件名</th><th>Java</th><th>关键前置</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1.20.1</strong></td><td>Fabric</td><td><code>MuoniumPlayer-1.20.1-fabric-1.4.8.jar</code></td><td>17</td><td>Fabric API 0.92.11+ · FLK 1.13.12+</td></tr>
+          <tr><td><strong>1.20.1</strong></td><td>Forge</td><td><code>MuoniumPlayer-1.20.1-forge-1.4.8.jar</code></td><td>17</td><td>Forge 47.0.0+ · Kotlin for Forge 4.3.0+</td></tr>
+          <tr><td><strong>1.21.1</strong></td><td>Fabric</td><td><code>MuoniumPlayer-1.21.1-fabric-1.4.8.jar</code></td><td>21</td><td>Fabric API 0.116.15+ · FLK 1.13.12+</td></tr>
+          <tr><td><strong>1.21.1</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-1.21.1-neoforge-1.4.8.jar</code></td><td>21</td><td>NeoForge 21.1.0+ · Kotlin for Forge 5.4.0+</td></tr>
+          <tr><td><strong>1.21.11</strong></td><td>Fabric</td><td><code>MuoniumPlayer-1.21.11-fabric-1.4.8.jar</code></td><td>21</td><td>Fabric API 0.141.6+ · FLK 1.13.12+</td></tr>
+          <tr><td><strong>1.21.11</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-1.21.11-neoforge-1.4.8.jar</code></td><td>21</td><td>NeoForge 21.11.0+ · Kotlin for Forge 6.0.0+</td></tr>
+          <tr><td><strong>26.2</strong></td><td>Fabric</td><td><code>MuoniumPlayer-26.2-fabric-1.4.8.jar</code></td><td>25</td><td>Fabric API 0.158.0+ · FLK 1.13.12+</td></tr>
+          <tr><td><strong>26.2</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-26.2-neoforge-1.4.8.jar</code></td><td>25</td><td>NeoForge 26.2.0+ · Kotlin for Forge 6.3.0+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small" style="margin-top:14px">
+      Fabric Loader 下限：0.18.2（1.20.1）/ 0.15.11（1.21.1）/ 0.17.3（1.21.11）/ 0.18.4（26.2）。
+      Fabric Language Kotlin 需 <code>1.13.12+kotlin.2.4.0</code> 或更新。
+    </p>
+  </div>
+</section>
+
+<!-- Melodify 下载 -->
+<section id="melodify-dl" data-reveal style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-page-node-id="qmDlMpEb01">Melodify · modernMP</div>
+      <h2 class="sec-title" data-page-node-id="qmDlMpT01">想装另一个客户端？</h2>
+      <p class="sec-desc" data-page-node-id="qmDlMpD01">
+        Melodify 是与 MuoniumPlayer 同一批人开发的姊妹项目——多一份海外曲库（YouTube Music）+ 词云样式（Cadenza）+
+        环境感知切歌（Ambient Mood）+ 节拍同步（Beat），房间协议与本项目互通。
+        <b data-page-node-id="qmDlMpD02">不在维护 26.2 与 NeoForge</b>，需要这两条路线就用上面的 MuoniumPlayer。
+      </p>
+    </div>
+
+    <div class="grid g2" data-page-node-id="qmDlMpG01">
+      <div class="card" data-reveal data-page-node-id="qmDlMpC01">
+        <div class="tag tag--brand" data-page-node-id="qmDlMpC02">客户端 · v2.1</div>
+        <h3 data-page-node-id="qmDlMpC03">下载 Melodify</h3>
+        <p data-page-node-id="qmDlMpC04">
+          jar 在 <a href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener" style="color:var(--brand-2)">MC 百科 Melodify 页面</a> 统一提供——
+          1.20.1 / 1.21.11 × Fabric / Forge 共 4 个 jar，文件名形如 <code data-page-node-id="qmDlMpC05">musicplayer-1.20.1-fabric-2.1.jar</code>。
+        </p>
+        <div class="hero-cta" style="margin-top:14px">
+          <a class="btn btn-primary" href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener" data-page-node-id="qmDlMpC06">跳到 MC 百科 <span class="ar" data-page-node-id="qmDlMpC07">→</span></a>
+          <a class="btn btn-ghost" href="melodify.html" data-page-node-id="qmDlMpC08">查看 Melodify 完整文档</a>
+        </div>
+      </div>
+      <div class="card" data-reveal data-page-node-id="qmDlMpC11">
+        <div class="tag tag-mu" data-page-node-id="qmDlMpC12">v2.1 · 4 个 jar</div>
+        <h3 data-page-node-id="qmDlMpC13">构建清单</h3>
+        <div class="table-wrap" style="border:none;background:transparent">
+          <table style="min-width:0;font-size:13.5px">
+            <thead><tr><th>MC</th><th>加载器</th><th>文件名</th></tr></thead>
+            <tbody>
+              <tr><td><b>1.20.1</b></td><td>Fabric</td><td><code>musicplayer-1.20.1-fabric-2.1.jar</code></td></tr>
+              <tr><td><b>1.20.1</b></td><td>Forge</td><td><code>musicplayer-1.20.1-forge-2.1.jar</code></td></tr>
+              <tr><td><b>1.21.11</b></td><td>Fabric</td><td><code>musicplayer-1.21.11-fabric-2.1.jar</code></td></tr>
+              <tr><td><b>1.21.11</b></td><td>Forge</td><td><code>musicplayer-1.21.11-forge-2.1.jar</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small" style="margin-top:14px" data-page-node-id="qmDlMpC14">
+          共用同一份 Kotlin 前置。详细前置与安装步骤见 <a href="melodify.html#install" data-page-node-id="qmDlMpC15">Melodify 文档 · 安装</a>。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 安装步骤 -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="grid g2">
+      <div class="card" data-reveal>
+        <h3 style="font-size:19px;margin-bottom:16px">四步装好</h3>
+        <ol class="step" style="list-style:none;padding:0">
+          <li>装好对应版本的 Fabric / Forge / NeoForge。</li>
+          <li>装前置 —— Kotlin 前置缺了会直接加载失败。</li>
+          <li>把对应的 jar 丢进 <code>.minecraft/mods/</code>。</li>
+          <li>启动游戏，首次启动会进设置向导；进游戏按 <kbd>右 Shift</kbd> 打开播放器。</li>
+        </ol>
+        <p class="muted small" style="margin-top:16px">向导里选的东西之后都能在游戏内改，不用担心选错。</p>
+      </div>
+      <div class="card" data-reveal>
+        <h3 style="font-size:19px;margin-bottom:16px">两个可选组件</h3>
+        <div class="table-wrap" style="border:none;background:transparent">
+          <table style="min-width:0">
+            <tbody>
+              <tr>
+                <td style="padding-left:0"><strong>FFmpeg</strong><br><span class="muted small">动态封面、特殊音频容器、哔哩哔哩音频解析。放系统 PATH 或 <code>config/muonium/bin/</code></span></td>
+              </tr>
+              <tr>
+                <td style="padding-left:0"><strong>OneConfig</strong><br><span class="muted small">HUD 设置可以在 OneConfig 里调（v1 集成，面向 Fabric 1.21.1 / 1.21.11 / 26.2）。不装就用内置编辑器，功能一样</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">单 jar 约 55~57 MB —— 里面装着独立的图形渲染引擎、界面字体与音频解码器，这个体积是正常的。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:12px">
+          <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer
+        </a>
+        <p class="muted small" style="margin-top:12px;max-width:320px">在 Minecraft 里装一个真正的音乐播放器。</p>
+      </div>
+      <div><h4>产品</h4><ul>
+        <li><a href="download.html">下载</a></li><li><a href="docs.html">文档</a></li>
+        <li><a href="gallery.html">画廊</a></li><li><a href="docs.html#changelog">更新日志</a></li>
+      </ul></div>
+      <div><h4>文档</h4><ul>
+        <li><a href="docs.html#getting-started">安装与上手</a></li>
+        <li><a href="docs.html#sources">音源与账号</a></li>
+        <li><a href="docs.html#listen-together">一起听</a></li>
+        <li><a href="docs.html#faq">常见问题</a></li>
+      </ul></div>
+      <div><h4>相关</h4><ul>
+        <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科页面 ↗</a></li>
+        <li><a href="docs.html#changelog">更新日志</a></li>
+        <li><a href="about.html">授权与致谢</a></li>
+        <li><a href="about.html#disclaimer">免责声明</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 MuoniumPlayer · 作者 心事抱抱、云杉、N0ne · Apache License 2.0</span>
+      <span>只发布 Windows x64 · 主 Mod 纯客户端，服务器不用装</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/at-cursor.js"></script>
+<script src="assets/js/at-fx.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

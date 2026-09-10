@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档 · MuoniumPlayer</title>
+<meta name="description" content="MuoniumPlayer 使用文档：安装与上手、音源与账号、歌词、外观、HUD 与灵动岛、一起听、服主配置、配置文件参考与常见问题。">
+<meta name="keywords" content="MuoniumPlayer 文档,MC 音乐 mod 按键,mpsync 配置,一起听 命令,MuoniumPlayer 配置文件">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer <em>v1.4.8</em>
+    </a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="docs.html">文档</a>
+      <a href="melodify.html">Melodify</a>
+      <a href="gallery.html">画廊</a>
+      <a href="about.html">关于</a>
+      <a href="developers.html">开发者</a>
+      <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section style="padding:56px 0 8px">
+  <div class="wrap">
+    <div class="eyebrow">Documentation</div>
+    <h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:10px">使用文档</h1>
+    <p class="muted">一份就够：从安装到排错。所有内容对照 v1.4.8。</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="doc-layout">
+
+    <!-- 侧边目录 -->
+    <aside class="doc-nav">
+      <div class="grp">开始</div>
+      <ul>
+        <li><a href="#getting-started">安装与上手</a></li>
+        <li><a href="#keys">默认按键</a></li>
+      </ul>
+      <div class="grp">功能</div>
+      <ul>
+        <li><a href="#sources">音源与账号</a></li>
+        <li><a href="#custom-source">自定义音源脚本</a></li>
+        <li><a href="#discover">搜索 · 发现 · 歌单</a></li>
+        <li><a href="#playback">播放 · 音质 · Automix</a></li>
+        <li><a href="#cache">缓存与下载</a></li>
+        <li><a href="#lyrics">歌词系统</a></li>
+        <li><a href="#appearance">主题 · 字体 · HUD · 灵动岛</a></li>
+      </ul>
+      <div class="grp">一起听</div>
+      <ul>
+        <li><a href="#listen-together">玩家向</a></li>
+        <li><a href="#server-setup">服主向 · mpsync</a></li>
+      </ul>
+      <div class="grp">参考</div>
+      <ul>
+        <li><a href="#config">配置文件参考</a></li>
+        <li><a href="#limits">已知限制</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#changelog">更新日志</a></li>
+      </ul>
+    </aside>
+
+    <!-- 正文 -->
+    <main class="doc-main">
+
+      <!-- 安装 -->
+      <article class="doc-page" id="getting-started">
+        <h2>安装与上手</h2>
+        <p class="lead-in">四步装好，第一次启动会进设置向导。</p>
+        <ol class="step" style="padding:0">
+          <li>装好对应版本的 <b>Fabric / Forge / NeoForge</b>。注意 1.20.1 用的是 <b>Forge</b> 而不是 NeoForge。</li>
+          <li>装前置 —— Fabric 侧是 <b>Fabric API + Fabric Language Kotlin</b>，Forge / NeoForge 侧是 <b>Kotlin for Forge</b>。不同版本的下限不同，见<a href="download.html">下载页</a>的清单。</li>
+          <li>把对应的 jar 丢进 <code>.minecraft/mods/</code>。</li>
+          <li>启动游戏 → 首次启动进设置向导（选默认音源、登录账号、调界面外观）→ 进游戏按 <kbd>右 Shift</kbd> 打开播放器。</li>
+        </ol>
+        <p>向导里选的东西之后都能在游戏内改，不用担心选错。</p>
+
+        <h3>可选组件</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>组件</th><th>装了能干什么</th><th>不装会怎样</th></tr></thead>
+            <tbody>
+              <tr><td><strong>FFmpeg</strong></td><td>动态封面、部分特殊音频容器、哔哩哔哩音频解析</td><td>普通播放与静态封面不受影响，上述三项不可用</td></tr>
+              <tr><td><strong>OneConfig</strong><br><span class="muted small">Fabric 1.21.1 / 1.21.11 / 26.2</span></td><td>HUD 设置可以在 OneConfig 的界面里调</td><td>用内置 HUD 编辑器，功能一样</td></tr>
+              <tr><td><strong>mpsync</strong><br><span class="muted small">服务端</span></td><td>启用「服务器一起听房间」</td><td>房间功能整体空转，其余功能不受影响</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">FFmpeg 放进系统 PATH，或直接丢进 <code>.minecraft/config/muonium/bin/</code>。</p>
+
+        <div class="note"><b>只发布 Windows x64。</b>发布包只内置 Windows x64 的图形原生库；其他系统下渲染层会整体停用，表现为「游戏能进、界面出不来」，且日志里不一定有异常。</div>
+      </article>
+
+      <!-- 按键 -->
+      <article class="doc-page" id="keys">
+        <h2>默认按键</h2>
+        <p class="lead-in">全部可以在游戏的「选项 → 控制」里改，都在 MuoniumPlayer 分组下。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>操作</th><th>默认键</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>打开音乐界面</td><td><kbd>右 Shift</kbd></td><td>仅在未打开 GUI 时响应</td></tr>
+              <tr><td>编辑 HUD 位置</td><td><kbd>H</kbd></td><td>内置编辑器 / OneConfig 页面</td></tr>
+              <tr><td>上一曲</td><td><kbd>Page Up</kbd></td><td>与播放器按钮同一条路径</td></tr>
+              <tr><td>下一曲</td><td><kbd>Page Down</kbd></td><td>同上</td></tr>
+              <tr><td>音量 + / −</td><td><kbd>小键盘 +</kbd> / <kbd>小键盘 −</kbd></td><td>每次 5%，持久化</td></tr>
+              <tr><td>暂停 / 继续</td><td><kbd>小键盘 *</kbd></td><td>与界面空格共用入口</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">键位沿用 LWJGL2 的码值（构造时转换为 GLFW），与 1.8.9 老版本一致；检测用上升沿触发，长按不会连续切歌。</p>
+      </article>
+
+      <!-- 音源 -->
+      <article class="doc-page" id="sources">
+        <h2>音源与账号</h2>
+        <p class="lead-in">6 个内置平台，外加自定义音源脚本。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>平台</th><th>登录方式</th><th>能力</th></tr></thead>
+            <tbody>
+              <tr><td><strong>网易云音乐</strong></td><td>扫码 / Cookie</td><td>本地多账号切换、会员状态、听歌历史同步、私人 FM、排行榜、实时热搜、数字专辑、音乐盘识别</td></tr>
+              <tr><td><strong>QQ 音乐</strong></td><td>扫码（手机 QQ / 微信两条链路）</td><td>账号歌单、QRC 逐字歌词</td></tr>
+              <tr><td><strong>酷狗音乐</strong></td><td>扫码</td><td>账号歌单、榜单、公开歌单搜索、KRC 逐字歌词</td></tr>
+              <tr><td><strong>YouTube Music</strong></td><td>免登录</td><td>补海外曲库；无排行榜与账号歌单</td></tr>
+              <tr><td><strong>哔哩哔哩</strong></td><td>免登录</td><td>粘贴 BV 号或视频链接，支持分 P；音频解析依赖 FFmpeg</td></tr>
+              <tr><td><strong>GD音乐台</strong></td><td>—</td><td>聚合音源，子页面选具体平台，显示平台状态与请求额度</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>账号凭据只存在本机</b> <code>config/muonium/</code> 下，界面不显示 Cookie 明文。</p>
+
+        <h3>灰色歌曲处理</h3>
+        <p>「音乐来源」菜单里有个开关。开启后，官方链路取不到音频时会按歌名与歌手尝试其他解析链路；关闭则只保留官方结果。</p>
+      </article>
+
+      <!-- 自定义音源 -->
+      <article class="doc-page" id="custom-source">
+        <h2>自定义音源脚本（1.4.6+）</h2>
+        <p class="lead-in">支持导入 lx-music-desktop 的 <code>.js</code> 音源脚本。</p>
+        <ul>
+          <li>从<b>文件</b>导入，或从<b>剪贴板</b>导入（是脚本正文就直接用，是下载链接就自动下载）</li>
+          <li>单个脚本可启用 / 关闭、删除、重新加载</li>
+          <li>可单独控制是否显示作者更新提示</li>
+          <li>运行状态卡显示：声明的平台、是否经过转译、脚本输出的日志</li>
+        </ul>
+        <p><b>失败自动回退</b>：自定义音源排在所有内置链路最前面，取不到链接时安静退回网易云 / QQ / 酷狗 / YouTube / GD —— 一份坏脚本不会让你没歌听。播出来的歌会带一枚源徽标，标着脚本自己声明的名字。</p>
+        <div class="note"><b>脚本没有沙箱。</b>自定义脚本在你本机的 JVM 里由 Rhino 直接执行，能发任意网络请求 —— 只导入你信得过的来源。</div>
+        <h3>已知限制</h3>
+        <ul>
+          <li>不支持 <code>#私有字段</code> 语法</li>
+          <li>没有单独的代理设置</li>
+          <li>个别返回 GBK 的老接口会乱码</li>
+          <li>自定义源目前只接管取流，歌词与封面仍走内置链路</li>
+        </ul>
+      </article>
+
+      <!-- 搜索发现 -->
+      <article class="doc-page" id="discover">
+        <h2>搜索 · 发现 · 歌单</h2>
+        <h3>搜索与发现</h3>
+        <ul>
+          <li>歌曲搜索 + 搜索联想</li>
+          <li>歌单搜索（网易云 / 酷狗）</li>
+          <li>网易云实时热搜、排行榜、最近播放、我的数字专辑</li>
+          <li>私人 FM：运动 / 专注 / 夜间三种场景，可刷新推荐</li>
+        </ul>
+        <h3>歌单</h3>
+        <ul>
+          <li>我的歌单、收藏歌单、QQ 与酷狗账号歌单</li>
+          <li>歌单详情播放、收藏 / 取消收藏</li>
+          <li>Coverflow 封面墙浏览、把歌加入歌单</li>
+          <li>网易云音乐盘歌曲识别与标识</li>
+        </ul>
+      </article>
+
+      <!-- 播放 -->
+      <article class="doc-page" id="playback">
+        <h2>播放 · 音质 · Automix</h2>
+        <p class="lead-in">内置解码器支持 MP3 / AAC / M4A / FLAC。</p>
+        <h3>八档音质</h3>
+        <p>标准、高品质、极高、无损、Hi-Res、高清环绕、沉浸音质、母带。
+           实际拿到什么音质会如实显示在歌曲行和全屏播放页的徽标上，<b>不会虚标</b>。</p>
+        <h3>元数据徽标</h3>
+        <p>歌曲行与全屏播放页可显示：音源、实际音质、歌词类型、VIP、专辑、网盘、全景声、伴奏、解灰来源。全屏页徽标语言支持中英切换。</p>
+        <h3>播放队列</h3>
+        <ul>
+          <li>加入「下一首播放」、拖动排序、删除单曲、清空队列、显示队列数量</li>
+          <li>临时队列播完会自动回到进入队列前的那个歌单继续放</li>
+        </ul>
+        <h3>Automix 无缝切歌</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>可调项</th><th>作用</th><th>范围 / 说明</th></tr></thead>
+            <tbody>
+              <tr><td>总开关</td><td>启用无缝过渡</td><td>关闭即普通切歌</td></tr>
+              <tr><td>重叠时长</td><td>两首交叠时间</td><td>1.5 s ~ 10 s，默认 4 s；手动切歌自动缩短</td></tr>
+              <tr><td>跳过前奏</td><td>直接进入主歌</td><td>—</td></tr>
+              <tr><td>小节对齐</td><td>按节拍网格对齐切点</td><td>—</td></tr>
+              <tr><td>低频交换</td><td>交叠期低频互换</td><td>200 Hz 以下，−18 dB / −12 dB</td></tr>
+              <tr><td>去人声淡入</td><td>淡入期压低人声</td><td>下压深度 0.62</td></tr>
+              <tr><td>节奏锁定</td><td>微调速率对齐 BPM</td><td>0.94× ~ 1.06×</td></tr>
+              <tr><td>音高跳跃</td><td>按半音比例匹配调性</td><td>半音比 1.0594630…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 缓存 -->
+      <article class="doc-page" id="cache">
+        <h2>缓存与下载</h2>
+        <ul>
+          <li>上限可选：不限制 / 2 / 4 / 8 / 16 / 32 / 64 GB（<b>默认 16 GB</b>）</li>
+          <li>超限后从<b>最久未播放</b>的开始清理；<b>正在播放与预备播放</b>的曲目永不清理</li>
+          <li>手动「立即清理」会同时删除中断的下载与转码残留</li>
+          <li>下载时显示进度与速度（灵动岛 + 下载岛）</li>
+        </ul>
+      </article>
+
+      <!-- 歌词 -->
+      <article class="doc-page" id="lyrics">
+        <h2>歌词系统</h2>
+        <p class="lead-in">解析优先级：<code>AMLL TTML → QRC（QQ） → KRC（酷狗） → YRC（网易云） → LRC（行级兜底）</code>。</p>
+        <h3>能力</h3>
+        <ul>
+          <li>结构：行级、逐字、翻译、音译 / 罗马音、对唱分行、和声标识</li>
+          <li>动效：首字强调、逐字上浮（亚像素平滑）、逐字填涂、动态发光（真高斯）、边缘淡出、滚动柔和度</li>
+          <li>可调：译文 / 音译行透明度、当前行与普通行的缩放与透明度、行间距、发光强度与扩散</li>
+        </ul>
+        <h3>全屏歌词 10 种样式</h3>
+        <p>逐行滚动、律动词云 · 心象、浮名、流光、云阶、群唱、倾诉、镜台、时计、苹果。
+           每种有专属参数 —— 例如「心象」有 6 槽调色板与每色节拍数，「倾诉」有气泡宽度 / 头像来源 / emoji 概率，「时计」有摆弧半径与角度。</p>
+        <h3>桌面歌词 OSD</h3>
+        <p><b>经典</b> 与 <b>Blossom</b>。Blossom 是毛玻璃卡片，支持可见行数、模糊强度、面板底色、踩点描边与强度；
+           卡拉 OK 过渡的填涂宽度 / 脉冲 / 平滑 / 对唱展开度均可调。</p>
+        <img src="assets/img/lyric-glow-before-after.png" alt="歌词发光前后对比"
+             style="border-radius:var(--r);border:1px solid var(--stroke);margin-top:16px" data-zoom>
+        <p class="muted small" style="margin-top:10px">逐字歌词的动态发光采用真高斯实现，非叠加模糊近似。</p>
+      </article>
+
+      <!-- 外观 -->
+      <article class="doc-page" id="appearance">
+        <h2>主题 · 字体 · HUD · 灵动岛</h2>
+        <h3>15 套主题预设</h3>
+        <p>曜石红、极光海、丝绒玫瑰、瓷白墨、液态玻璃、极光霜蓝、午夜石墨、暮色琥珀、鼠尾草雾、
+           珍珠晨曦、缃云晴川、沧溟玉釉、霜纨岫烟、玫瑰月白、青岚云脂。
+           调色板支持实时预览与逐项覆盖（背景 / 文字 / 强调色 / 输入框 / 导航栏 / 边框），可一键恢复原色。</p>
+        <h3>界面字体</h3>
+        <p>可选内置字体（随 jar 附带 17 TTF + 2 OTF）、系统已安装字体、外部 TTF / OTF 文件，
+           或丢进 <code>config/muonium/fonts/</code>。点一行立刻生效，不用重启；行高锁住不会乱排版，
+           缺字由内置字体接住，不会出现豆腐块。一起听、灵动岛、桌面歌词、HUD 的文字都跟着一起换。</p>
+        <h3>界面行为</h3>
+        <ul>
+          <li>缩放 70%~100%（5% 步进）+ 窗口自适应</li>
+          <li>打开关闭淡入淡出（速度可调）、栏目切换动画</li>
+          <li>左侧导航 + 内容页滚动、全屏播放页、Coverflow 封面浏览</li>
+          <li>播放器收起时动画连续合并进灵动岛，带 Apple 式撞击反馈</li>
+        </ul>
+        <h3>HUD 编辑器</h3>
+        <p>按 <kbd>H</kbd> 打开：开关歌曲信息栏与桌面歌词；拖动定位、滚轮缩放、一键恢复默认；
+           实时调整歌词颜色、发光、缩放、间距、透明度与动画参数。编辑器有经典与 Pro 两套界面。
+           歌曲信息栏显示封面、歌名、歌手、进度与播放状态。</p>
+        <h3>灵动岛 7 种样式</h3>
+        <p>经典胶囊、通透玻璃、紧凑状态、浮层卡片、系统通知、音乐聚焦、液态玻璃。</p>
+        <p><b>承接 11 类事件</b>：下载进度与速度、播放状态、音质切换、主题与样式切换、音量变化、
+           歌单操作结果、音频转码状态、播放与网络错误、账号登录状态、最近播放同步、一起听状态。</p>
+        <p><b>常驻岛</b>：帧率、服务器延迟、系统时间、正在播放信息；状态页与播放页轮换（停留时长可调）。
+           动画参数：整体大小、字体大小、基础宽度、进度条粗细、展开速度、收起速度、内容切换速度、
+           入场时长、回弹幅度、转子速度。</p>
+        <img src="assets/img/island-artwork-spacing.png" alt="灵动岛封面与间距"
+             style="border-radius:var(--r);border:1px solid var(--stroke);margin-top:16px" data-zoom>
+        <div class="note"><b>转场性能档位（1.4.7+）</b>：按帧率自动进入 Balanced / Low / Minimal，
+           低配时降载扫光、液态玻璃、歌词装饰与舞台渲染；转场曲线预采样为 513 点查找表。</div>
+        <h3>OneConfig 集成</h3>
+        <p>未安装 → 用内置 HUD 编辑器；已安装 → 可在内置编辑器中切换，之后按 <kbd>H</kbd> 直接进入
+           MuoniumPlayer 页面；不可用时自动回退。<b>配置仍由 MuoniumPlayer 保存，不会生成第二份 HUD 配置</b>。
+           当前 v1 集成面向 Fabric 1.21.1 / 1.21.11 / 26.2。</p>
+        <img src="assets/img/hud-glow-sliders.png" alt="HUD 歌词发光滑杆"
+             style="border-radius:var(--r);border:1px solid var(--stroke);margin-top:16px" data-zoom>
+      </article>
+
+      <!-- 一起听 · 玩家 -->
+      <article class="doc-page" id="listen-together">
+        <h2>一起听 · 玩家向</h2>
+        <p class="lead-in">两条路，用途不一样。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>网易云官方一起听</th><th>服务器一起听房间</th></tr></thead>
+            <tbody>
+              <tr><td><strong>需要什么</strong></td><td>登录网易云账号，且当前是网易云源</td><td>服务器装了 mpsync 组件</td></tr>
+              <tr><td><strong>谁能进</strong></td><td>任何网易云用户（含没装 Mod 的）</td><td>同服玩家</td></tr>
+              <tr><td><strong>跟随暂停 / 切歌</strong></td><td>不能自动跟随，要手动同步一次</td><td>自动跟随</td></tr>
+              <tr><td><strong>点歌 / 排队</strong></td><td>—</td><td>有，还有投票切歌、投票踢人</td></tr>
+              <tr><td><strong>加入方式</strong></td><td>分享链接、邀请码、<code>房间号#邀请人ID</code></td><td>邀请码、公开房间、服务器频道、直接邀请在线玩家</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>网易云官方一起听</h3>
+        <p>创建房间生成分享链接 / 邀请码；可通过链接、邀请码或「房间号#邀请人ID」加入；
+           房间页显示成员、曲目与进度；可复制链接与邀请码、退出房间。</p>
+        <div class="note">受官方接口限制，<b>加入方无法自动跟随主机的暂停与切歌</b>，
+           需在房间页点「同步一次」手动对齐。</div>
+
+        <h3>服务器房间能干什么</h3>
+        <ul>
+          <li><b>房间与成员</b>：创建房间、邀请码加入、发送与处理邀请、公开房间、服务器频道、查看在线玩家直接邀请、成员列表与状态、授予 / 撤销管理员、转让房主、移出成员</li>
+          <li><b>播放控制</b>：链接点歌、点歌排队、投票切歌（&gt;50%）、投票踢人（&gt;80%）、个人暂停、手动同步、退出房间、房主与房管控制</li>
+        </ul>
+        <p>界面在 <b>播放器 → 一起听 → 一起听 · 服务器房间</b>，顶部六个页签：房间 / 歌单 / 成员 / 在线 / 发现 / 邀请。</p>
+        <p><b>个人暂停</b>是「我临时离开一下」的正确用法：只有你静音，房间照放，别人不受影响；
+           再按一次会直接跳到全房当前位置。不要用房间暂停，那会把所有人一起停掉。</p>
+
+        <h3>与现代 MP 客户端互通</h3>
+        <p>服务器房间可以和 <b>modernMP</b> 客户端混着用，同一个房间里两种客户端互通。
+           成员列表里 <code>Mu</code> 是 MuoniumPlayer，<code>MP</code> 是 modernMP，<code>??</code> 是没上报身份的老版本客户端。</p>
+
+        <h3>房间里没人有会员怎么办</h3>
+        <p>两条路，服主可以都开：</p>
+        <ul>
+          <li><b>服主自己配 Token</b> —— 服务端自己解析，玩家侧完全无感</li>
+          <li><b>让玩家「贡献会员解析能力」</b> —— 玩家自己在设置里打开（默认关）。开启后房间缺链接时服务端优先问这些人，
+              他们的客户端在<b>本机</b>解析出直链再上传。<b>账号 Cookie 永远不离开自己的电脑</b>，
+              上传的只是一条带签名、有时效的临时地址，也不占贡献者的上行带宽</li>
+        </ul>
+        <p>两条都没有的话，会员曲会被跳过。</p>
+
+        <h3>常用命令</h3>
+        <pre>/mp create [房名]      创建房间          /mp join &lt;邀请码&gt;    加入
+/mp channel            加入服务器频道     /mp public [on|off]  公开 / 私密
+/mp invite &lt;玩家&gt;      邀请              /mp leave            离开
+/mp info | queue | who 房间信息 | 歌单 | 在线在听
+/mp vote skip | /mp vote kick &lt;玩家&gt;     发起投票
+/mp agree | /mp deny                     对投票表态</pre>
+        <p class="muted small">点歌在播放器界面里做，命令行不提供搜索点歌。</p>
+      </article>
+
+      <!-- 服主 -->
+      <article class="doc-page" id="server-setup">
+        <h2>一起听 · 服主向（mpsync）</h2>
+        <p class="lead-in">主 Mod 是纯客户端的，服务器不需要装。只有要用「服务器一起听房间」时，服主才需要装配套的 <b>mpsync</b> 组件。</p>
+        <h3>要装什么</h3>
+        <ul>
+          <li>服务端安装 <b>mpsync 1.2.0 以上</b>（同步阈值由服务端统一下发，旧版阈值行为与新客户端不一致）</li>
+          <li>玩家侧不需要任何服务端适配；Fabric / Forge / NeoForge 三个加载器的通道协议逐字节一致</li>
+        </ul>
+        <h3>会员曲怎么解决</h3>
+        <ul>
+          <li><b>服务端 Token</b>：服主自己配，服务端解析，玩家无感</li>
+          <li><b>贡献会员解析</b>：由开启该功能的成员在本机解析后上传临时直链，Cookie 不上传</li>
+        </ul>
+        <h3>进度来回跳怎么办</h3>
+        <p>先确认 mpsync 是 1.2.0 以上，再按需调整同步阈值（详见《一起听 v2 使用指导》第 6.3 节）。</p>
+        <div class="note">房间功能在<b>没有 mpsync</b> 时会整体空转，其余功能不受影响 —— 也就是说，
+           不装 mpsync 的服务器上，玩家仍然可以正常使用播放器本体。</div>
+      </article>
+
+      <!-- 配置 -->
+      <article class="doc-page" id="config">
+        <h2>配置文件参考</h2>
+        <p class="lead-in">统一在 <code>.minecraft/config/muonium/</code> 下。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>文件 / 目录</th><th>内容</th></tr></thead>
+            <tbody>
+              <tr><td><code>hud.json</code></td><td>HUD 位置、缩放、歌词外观、灵动岛等全部显示参数</td></tr>
+              <tr><td><code>player.json</code></td><td>播放器缩放、音质、默认音源、缓存上限、标签语言</td></tr>
+              <tr><td><code>theme.json</code></td><td>主题预设与自定义调色板覆盖</td></tr>
+              <tr><td><code>ui_font.json</code> / <code>fonts/</code></td><td>界面字体选择与自备字体目录</td></tr>
+              <tr><td><code>music_auth.json</code><br><code>netease_accounts.json</code><br><code>netease_cookie.txt</code></td><td>账号凭据</td></tr>
+              <tr><td><code>kugou_auth.json</code> / <code>gd_source.json</code></td><td>酷狗凭据、GD音乐台平台选择</td></tr>
+              <tr><td><code>listen_together.json</code></td><td>一起听设置</td></tr>
+              <tr><td><code>automix.json</code></td><td>Automix 开关与参数</td></tr>
+              <tr><td><code>netease_unblock.json</code></td><td>灰色歌曲解灰开关</td></tr>
+              <tr><td><code>lx_sources.json</code></td><td>自定义音源脚本清单</td></tr>
+              <tr><td><code>update_notice.json</code></td><td>更新检查开关、跳过版本、清单缓存</td></tr>
+              <tr><td><code>ffmpeg_notice.json</code></td><td>FFmpeg 提示的「不再显示」状态</td></tr>
+              <tr><td><code>onboarding.json</code></td><td>首次启动向导状态</td></tr>
+              <tr><td><code>cache/music/</code> · <code>bin/</code> · <code>native/skija/</code></td><td>音频缓存、FFmpeg 目录、Skija 原生库</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>更新检查</h3>
+        <p>拉取公开更新清单（三个来源互为备份），缓存 6 小时，主菜单弹一次提示；
+           支持关闭检查、跳过版本、打开发布页。<b>客户端永不自动下载或替换 jar</b>，下载页有域名白名单。</p>
+      </article>
+
+      <!-- 已知限制 -->
+      <article class="doc-page" id="limits">
+        <h2>已知限制</h2>
+        <ul>
+          <li>只发布 <b>Windows x64</b></li>
+          <li>网易云官方一起听受官方接口限制，加入方无法自动跟随主机的暂停与切歌，需要手动同步一次</li>
+          <li>自定义音源脚本无沙箱、不支持 <code>#私有字段</code>、没有单独的代理设置，个别返回 GBK 的老接口会乱码；自定义源只接管取流，歌词与封面仍走内置链路</li>
+          <li>YouTube 给的是有时效的高码率 AAC 流，<b>不代表无损</b>；直播与无可用音频流的结果会被跳过</li>
+          <li>OneConfig 集成目前面向 Fabric 1.21.1 / 1.21.11 / 26.2</li>
+          <li>音频解码支持 MP3 / AAC / M4A / FLAC，不支持 WebM / Opus 容器</li>
+        </ul>
+      </article>
+
+      <!-- FAQ -->
+      <article class="doc-page" id="faq">
+        <h2>常见问题</h2>
+        <div class="faq">
+          <details open>
+            <summary>装了没反应 / 游戏启动就崩</summary>
+            <div class="ans">先确认 Kotlin 前置装了 —— Fabric 侧要 <b>Fabric Language Kotlin</b>，
+              Forge / NeoForge 侧要 <b>Kotlin for Forge</b>，版本不低于下载页清单的要求。
+              Kotlin 不再随 Mod 打包，这是最常见的原因。Fabric 侧还需要 Fabric API。</div>
+          </details>
+          <details>
+            <summary>游戏能进，但按右 Shift 什么都不出来</summary>
+            <div class="ans">当前发布包只带 Windows x64 的图形原生库。非 Windows 系统下渲染层会整体停用，
+              而且日志里不一定有异常。也顺手确认一下 jar 文件名里的 MC 版本与加载器和你的实际环境一致。</div>
+          </details>
+          <details>
+            <summary>某首歌放不出来</summary>
+            <div class="ans">可能是会员曲、地区限制、平台风控，或者是 YouTube / 哔哩哔哩上被版权方限制的内容。
+              开着「灰色歌曲处理」可以多一层兜底。服务器房间里还可以走服务端 Token 或贡献会员解析。</div>
+          </details>
+          <details>
+            <summary>封面不会动 / 某个格式放不了</summary>
+            <div class="ans">装 FFmpeg，放系统 PATH 或 <code>.minecraft/config/muonium/bin/</code>。</div>
+          </details>
+          <details>
+            <summary>一起听里进度来回跳</summary>
+            <div class="ans">先确认服务端 mpsync 是 1.2.0 以上（同步阈值是服务端统一下发的），
+              再让服主按《一起听 v2 使用指导》第 6.3 节调阈值。</div>
+          </details>
+          <details>
+            <summary>我在成员列表里显示成 <code>??</code></summary>
+            <div class="ans">用的是不上报身份的老版本客户端。功能不受影响。</div>
+          </details>
+          <details>
+            <summary>点了「下一首」没切歌</summary>
+            <div class="ans">你在服务器频道里且不是服务器管理员，这会触发投票 —— 需要超过 50% 同意，30 秒出结果。</div>
+          </details>
+          <details>
+            <summary>能装在服务器上吗？</summary>
+            <div class="ans">主 Mod 是纯客户端的，服务器不需要装。只有要用「服务器一起听房间」时，
+              服主才需要装 mpsync 服务端组件。</div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 更新日志 -->
+      <article class="doc-page" id="changelog">
+        <h2>更新日志</h2>
+        <p class="lead-in">近期版本的小史，完整发布说明见 MC 百科页面。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>版本</th><th>重点</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1.4.8</strong></td><td>播放器与全屏歌词的低帧率表现优化（查表转场曲线 + 自动性能档位）；窗口自适应缩放，修正居中与视觉大小一致性；配置、缓存与凭据统一收进 <code>config/muonium/</code></td></tr>
+              <tr><td><strong>1.4.7</strong></td><td>收起动画连续合并进灵动岛；灵动岛撞击反馈；转场性能档位；布局预热</td></tr>
+              <tr><td><strong>1.4.6 / 1.4.5</strong></td><td>HUD 设置整改、歌词发光高斯重写、桌面歌词 Blossom 样式、灵动岛封面与间距、自定义音源脚本支持</td></tr>
+              <tr><td><strong>1.4.4</strong></td><td>全屏播放页曲目信息块、逐行滚动歌词动效</td></tr>
+              <tr><td><strong>1.4.2</strong></td><td>音源与账号界面重做</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:18px"><a class="btn btn-ghost btn-sm" href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">前往 MC 百科查看更新 ↗</a></p>
+      </article>
+
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:12px">
+          <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer
+        </a>
+        <p class="muted small" style="margin-top:12px;max-width:320px">在 Minecraft 里装一个真正的音乐播放器。</p>
+      </div>
+      <div><h4>产品</h4><ul>
+        <li><a href="download.html">下载</a></li><li><a href="docs.html">文档</a></li>
+        <li><a href="gallery.html">画廊</a></li><li><a href="#changelog">更新日志</a></li>
+      </ul></div>
+      <div><h4>文档</h4><ul>
+        <li><a href="#getting-started">安装与上手</a></li>
+        <li><a href="#sources">音源与账号</a></li>
+        <li><a href="#listen-together">一起听</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul></div>
+      <div><h4>相关</h4><ul>
+        <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科页面 ↗</a></li>
+        <li><a href="docs.html#changelog">更新日志</a></li>
+        <li><a href="about.html">授权与致谢</a></li>
+        <li><a href="about.html#disclaimer">免责声明</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 MuoniumPlayer · 作者 心事抱抱、云杉、N0ne · Apache License 2.0</span>
+      <span>Apache-2.0 开源 · 音频由各平台 CDN 直发</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/at-cursor.js"></script>
+<script src="assets/js/at-fx.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

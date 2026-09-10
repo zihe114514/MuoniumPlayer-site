@@ -1,0 +1,53 @@
+MuoniumPlayer
+Copyright 2026 心事抱抱, 云杉 N0ne (YunShan)
+
+本作品以 Apache License 2.0 授权，完整文本见同目录 LICENSE 文件。
+
+-------------------------------------------------------------------
+第三方软件与许可声明（Third-Party Notices）
+-------------------------------------------------------------------
+
+以下组件在 MuoniumPlayer 中作为参考、依赖或运行时组件使用，各自保留其原有
+许可。按 Apache-2.0 §4(d)，本 NOTICE 记录相关署名。清单并非穷尽，具体以
+各项目仓库中的许可文件为准。
+
+- Skija / Skia
+  界面渲染后端。
+  许可：BSD-3-Clause（Skia）与 Skija 自身许可。
+
+- lx-music-desktop
+  自定义音源脚本协议（globalThis.lx）。
+  许可：Apache License 2.0。
+
+- Closure Compiler 与 Rhino
+  脚本转译与执行。
+  许可：Apache License 2.0（Closure Compiler）；MPL-2.0（Rhino）。
+
+- Concerto（GregTaoo/Concerto，GPL-3.0）
+  酷狗公开歌单搜索与哔哩哔哩相关实现参考。
+  许可：GNU General Public License v3.0。
+  说明：MuoniumPlayer 的 BilibiliMusicService 借鉴了 Concerto（commit 3d94d1c）
+  中 BilibiliApiClient 与 BilibiliMusic 的视频元数据与 DASH 音频解析思路
+  （/x/web-interface/view 解析 BVID、选集 CID、标题、时长与封面；
+  /x/player/playurl?fnval=80 请求 DASH 音频），并在此基础上自行实现了带签名的
+  WBI 视频搜索，适配到自身播放器链路。Concerto 保持其 GPL-3.0 许可。
+
+- ytmusicapi
+  YouTube Music 链路的协议实现参考。
+  许可：MIT。
+
+- AMLL TTML
+  歌词格式支持。
+  许可：视上游仓库许可。
+
+- OneConfig
+  HUD 设置的可选集成。
+  许可：视上游仓库许可。
+
+- modernMP / Melodify（yun.shan，mod_id melodify）
+  服务器一起听房间互通（同一房间协议，客户端可混用）。
+  作者：YunShan。
+
+- MusicParty / mpsync（yun.shan，mod_id mpsync）
+  服务端托管的一起听房间，与本客户端通过同一套协议互通。
+  作者：YunShan。

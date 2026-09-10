@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="mpg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2374f"/>
+      <stop offset="1" stop-color="#ff8a5b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#mpg)"/>
+  <!-- 音符：符杠是方块世界的直角，符头是圆的 -->
+  <path d="M26 43V22.4l16-2.6v12.4" fill="none" stroke="#fff" stroke-width="4.2"
+        stroke-linecap="round" stroke-linejoin="miter" stroke-opacity=".96"/>
+  <circle cx="22.4" cy="43" r="5" fill="#fff"/>
+  <circle cx="38.4" cy="33" r="5" fill="#fff" fill-opacity=".88"/>
+  <rect x="13" y="13" width="5" height="5" rx="1.2" fill="#fff" fill-opacity=".38"/>
+  <rect x="46" y="45" width="5" height="5" rx="1.2" fill="#fff" fill-opacity=".28"/>
+</svg>

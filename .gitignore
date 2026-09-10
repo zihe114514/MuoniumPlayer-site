@@ -1,0 +1,14 @@
+# OS / Editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# 构建产物 / 临时文件
+*.log
+_*.log
+_*.json
+_tmp/

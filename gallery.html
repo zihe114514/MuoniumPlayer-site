@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画廊 · MuoniumPlayer</title>
+<meta name="description" content="MuoniumPlayer 界面画廊：10 种全屏歌词样式、7 种灵动岛样式、15 套主题预设与桌面歌词 Blossom 样式。">
+<meta name="keywords" content="MuoniumPlayer 截图,全屏歌词样式,灵动岛样式,桌面歌词 Blossom,Minecraft 音乐 mod 界面">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer <em>v1.4.8</em>
+    </a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="docs.html">文档</a>
+      <a href="melodify.html">Melodify</a>
+      <a href="gallery.html">画廊</a>
+      <a href="about.html">关于</a>
+      <a href="developers.html">开发者</a>
+      <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section style="padding:64px 0 8px">
+  <div class="wrap">
+    <div class="eyebrow">Gallery</div>
+    <h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:10px">界面画廊</h1>
+    <p class="muted">实际截图 + 样式示意。点击图片可放大。</p>
+  </div>
+</section>
+
+<!-- 实际截图 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="sec-title">实际截图</h2>
+      <p class="sec-desc">游戏内实拍，1920×1080。前三张对应歌词与 HUD 的发光系统，第四张是灵动岛。</p>
+    </div>
+    <div class="shots">
+      <figure class="shot" data-reveal style="margin:0">
+        <img src="assets/img/lyric-glow-before-after.png" alt="逐字歌词动态发光：重写前后对比" data-gl data-zoom>
+        <figcaption class="cap">
+          <h3>歌词动态发光 · 重写前后</h3>
+          <p>发光由叠加模糊改为真高斯卷积，支持强度与扩散单独调整、边缘淡出。</p>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-reveal style="margin:0">
+        <img src="assets/img/hud-glow-sliders.png" alt="HUD 歌词发光参数滑杆" data-gl data-zoom>
+        <figcaption class="cap">
+          <h3>HUD 歌词发光参数</h3>
+          <p>颜色、发光强度与扩散、缩放、行距、透明度与动画参数，全部实时可见。</p>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-reveal style="margin:0">
+        <img src="assets/img/osd-blossom.png" alt="桌面歌词 Blossom 毛玻璃样式" data-gl data-zoom>
+        <figcaption class="cap">
+          <h3>桌面歌词 · Blossom</h3>
+          <p>毛玻璃卡片，可调可见行数、模糊强度、面板底色、踩点描边与卡拉 OK 过渡。</p>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-reveal style="margin:0">
+        <img src="assets/img/island-artwork-spacing.png" alt="灵动岛封面与间距设置" data-gl data-zoom>
+        <figcaption class="cap">
+          <h3>灵动岛 · 封面与间距</h3>
+          <p>7 种样式共享的封面圆角、内边距与展开宽度体系，逐项可调。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 全屏歌词样式 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="eyebrow">Fullscreen Lyrics</div>
+      <h2 class="sec-title">10 种全屏歌词样式</h2>
+      <p class="sec-desc">下面是排版示意，动效（逐字填涂、上浮、发光）以游戏内实际效果为准。</p>
+    </div>
+    <div class="styles">
+      <div class="style-tile" data-reveal><div class="mini"><i class="a"></i><i class="b"></i><i class="c"></i></div><div class="nm">逐行滚动</div><div class="sub">经典逐行 · 柔和滚动</div></div>
+      <div class="style-tile" data-reveal><div class="mini dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="nm">律动词云 · 心象</div><div class="sub">6 槽调色板 · 每色节拍数</div></div>
+      <div class="style-tile" data-reveal><div class="mini"><i class="a" style="align-self:flex-start"></i><i class="c"></i><i class="b" style="align-self:flex-end"></i></div><div class="nm">浮名</div><div class="sub">歌名浮动展示</div></div>
+      <div class="style-tile" data-reveal><div class="mini"><i class="a" style="background:linear-gradient(90deg,transparent,#ff7848,#fff)"></i><i class="b"></i><i class="c"></i></div><div class="nm">流光</div><div class="sub">光带扫过当前行</div></div>
+      <div class="style-tile" data-reveal><div class="mini" style="justify-content:space-between"><i class="c" style="margin-left:14px"></i><i class="a"></i><i class="b" style="margin-left:20px"></i></div><div class="nm">云阶</div><div class="sub">阶梯式递进排布</div></div>
+      <div class="style-tile" data-reveal><div class="mini bubble"><i class="a"></i><i class="c" style="align-self:flex-end"></i><i class="b"></i></div><div class="nm">群唱</div><div class="sub">合唱与和声分行</div></div>
+      <div class="style-tile" data-reveal><div class="mini bubble"><i class="b" style="width:60%;background:rgba(255,255,255,.2)"></i><i class="a" style="width:70%;align-self:flex-end"></i></div><div class="nm">倾诉</div><div class="sub">气泡宽度 · 头像 · emoji</div></div>
+      <div class="style-tile" data-reveal><div class="mini mirror"><i></i><i class="a"></i><i></i></div><div class="nm">镜台</div><div class="sub">对称镜像排版</div></div>
+      <div class="style-tile" data-reveal><div class="mini clock"><i class="a"></i><i class="b"></i><i class="c"></i></div><div class="nm">时计</div><div class="sub">摆弧半径与角度</div></div>
+      <div class="style-tile" data-reveal><div class="mini" style="align-items:center"><i class="a" style="height:6px"></i><i class="c" style="height:3px;width:40%"></i></div><div class="nm">苹果</div><div class="sub">Apple Music 观感</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 灵动岛样式 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="eyebrow">Dynamic Island</div>
+      <h2 class="sec-title">7 种灵动岛样式</h2>
+      <p class="sec-desc">收起态与展开态的形状、模糊、留白各不相同，但共用一套封面 / 进度 / 文案元件。</p>
+    </div>
+    <div class="grid g4">
+      <div class="card" data-reveal style="text-align:center">
+        <div class="island" style="width:100%;margin-bottom:12px"><div class="art"></div><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+        <b>经典胶囊</b><p class="muted small" style="margin-top:6px">标准圆角胶囊</p>
+      </div>
+      <div class="card" data-reveal style="text-align:center">
+        <div class="island" style="width:100%;margin-bottom:12px;background:rgba(255,255,255,.10);backdrop-filter:blur(16px)"><div class="art"></div><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+        <b>通透玻璃</b><p class="muted small" style="margin-top:6px">半透明 + 背景模糊</p>
+      </div>
+      <div class="card" data-reveal style="text-align:center">
+        <div class="island" style="width:56%;margin:0 auto 12px;padding:6px 10px"><div class="art" style="width:18px;height:18px"></div><div class="eq" style="height:12px"><i></i><i></i><i></i></div></div>
+        <b>紧凑状态</b><p class="muted small" style="margin-top:6px">极简，只留封面与律动</p>
+      </div>
+      <div class="card" data-reveal style="text-align:center">
+        <div class="island" style="width:100%;margin-bottom:12px;border-radius:18px;padding:12px 14px"><div class="art"></div><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+        <b>浮层卡片</b><p class="muted small" style="margin-top:6px">大圆角浮层</p>
+      </div>
+      <div class="card" data-reveal style="text-align:center">
+        <div class="island" style="width:100%;margin-bottom:12px;border-radius:14px;align-items:flex-start;flex-direction:column;gap:6px"><div class="art" style="width:100%;height:34px;border-radius:8px"></div><div class="eq" style="height:10px"><i></i><i></i><i></i></div></div>
+        <b>系统通知</b><p class="muted small" style="margin-top:6px">类原生通知的外观</p>
+      </div>
+      <div class="card" data-reveal style="text-align:center">
+        <div class="island" style="width:100%;margin-bottom:12px;background:linear-gradient(120deg,rgba(216,30,79,.35),rgba(142,124,255,.25))"><div class="art"></div><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+        <b>音乐聚焦</b><p class="muted small" style="margin-top:6px">强调封面与曲目</p>
+      </div>
+      <div class="card" data-reveal style="text-align:center">
+        <div class="island" style="width:100%;margin-bottom:12px;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)"><div class="art"></div><div class="eq"><i></i><i></i><i></i><i></i></div></div>
+        <b>液态玻璃</b><p class="muted small" style="margin-top:6px">高光描边 + 折射感</p>
+      </div>
+      <div class="card" data-reveal style="text-align:center;border-style:dashed">
+        <div style="height:74px;display:grid;place-items:center;color:var(--ink-3);font-size:13px">事件示意</div>
+        <b>下载 · 音量 · 错误</b><p class="muted small" style="margin-top:6px">11 类事件共用的展开态</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 主题 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="eyebrow">Themes</div>
+      <h2 class="sec-title">15 套主题预设</h2>
+      <p class="sec-desc">每一套都能逐项覆盖背景、文字、强调色、输入框、导航栏与边框，并一键恢复原色。</p>
+    </div>
+    <div class="themes" data-reveal>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#c0273c,#8e1b2c)"></i>曜石红</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#1e6f8c,#0d3b4f)"></i>极光海</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#a8446a,#5c2440)"></i>丝绒玫瑰</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#f2efe9,#2b2b2b)"></i>瓷白墨</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#7fd4ff,#c9f0ff)"></i>液态玻璃</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#8ec5e8,#3a6b8c)"></i>极光霜蓝</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#3a3f47,#14161a)"></i>午夜石墨</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#d99a3f,#7a4a12)"></i>暮色琥珀</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#9fb5a3,#4f6357)"></i>鼠尾草雾</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#f6e7d8,#c9a58a)"></i>珍珠晨曦</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#e8d6a8,#a8894f)"></i>缃云晴川</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#4f8f8b,#1d4340)"></i>沧溟玉釉</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#e4ecef,#9fb0b8)"></i>霜纨岫烟</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#f3dfe4,#b87f8f)"></i>玫瑰月白</span>
+      <span class="theme-chip"><i class="sw" style="background:linear-gradient(135deg,#a8c8d8,#5d7f93)"></i>青岚云脂</span>
+    </div>
+    <div class="note" style="margin-top:26px">以上为<b>配色近似还原</b>，用于快速挑一套；游戏内的实际效果还包含模糊、圆角、分隔线与文字层级。</div>
+  </div>
+</section>
+
+<!-- 还缺什么 -->
+<section>
+  <div class="wrap">
+    <div class="warn" data-reveal>
+      <b>素材还在补。</b>目前缺：播放器主界面主视觉、Automix 无缝切歌演示（要能听到过渡）、
+      收起合并进灵动岛的转场、逐字歌词填涂与上浮的实际录屏、一起听多人房间页、15 套主题的同一界面拼图。
+      <span class="muted small">这些补齐后会替换掉上面的样式示意卡。</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:12px">
+          <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer
+        </a>
+        <p class="muted small" style="margin-top:12px;max-width:320px">在 Minecraft 里装一个真正的音乐播放器。</p>
+      </div>
+      <div><h4>产品</h4><ul>
+        <li><a href="download.html">下载</a></li><li><a href="docs.html">文档</a></li>
+        <li><a href="gallery.html">画廊</a></li><li><a href="docs.html#changelog">更新日志</a></li>
+      </ul></div>
+      <div><h4>文档</h4><ul>
+        <li><a href="docs.html#getting-started">安装与上手</a></li>
+        <li><a href="docs.html#lyrics">歌词系统</a></li>
+        <li><a href="docs.html#appearance">HUD 与灵动岛</a></li>
+        <li><a href="docs.html#faq">常见问题</a></li>
+      </ul></div>
+      <div><h4>相关</h4><ul>
+        <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科页面 ↗</a></li>
+        <li><a href="docs.html#changelog">更新日志</a></li>
+        <li><a href="about.html">授权与致谢</a></li>
+        <li><a href="about.html#disclaimer">免责声明</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 MuoniumPlayer · 作者 心事抱抱、云杉、N0ne · Apache License 2.0</span>
+      <span>截图统一 1920×1080 · 配色为近似还原，以游戏内实际效果为准</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/at-cursor.js"></script>
+<script src="assets/js/at-fx.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
