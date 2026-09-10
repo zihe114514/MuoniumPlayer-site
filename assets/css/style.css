@@ -133,6 +133,7 @@ code,kbd,.mono{font-family:var(--mono);font-size:.88em}
 
 /* ---------------- 通用区块 ---------------- */
 section{padding:88px 0;position:relative;z-index:1}
+section[id]{scroll-margin-top:var(--nav-h)}
 .sec-head{max-width:720px;margin-bottom:44px}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;
@@ -648,7 +649,18 @@ footer{border-top:1px solid var(--stroke);margin-top:60px;padding:56px 0 40px;
 @keyframes hue{to{filter:hue-rotate(26deg)}}
 
 /* ---------------- 响应式 ---------------- */
+@media(max-width:1180px){
+  .nav-links a{padding:8px 12px;font-size:14px}
+}
 @media(max-width:1000px){
+  .nav-links{
+    display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;
+    align-items:stretch;gap:2px;padding:14px;background:rgba(8,9,13,.97);
+    border-bottom:1px solid var(--stroke);backdrop-filter:blur(18px);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 14px;border-radius:12px;font-size:14.5px}
+  .nav-toggle{display:grid;place-items:center}
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .g4{grid-template-columns:repeat(2,1fr)}
   .g3{grid-template-columns:repeat(2,1fr)}
@@ -664,14 +676,6 @@ footer{border-top:1px solid var(--stroke);margin-top:60px;padding:56px 0 40px;
 }
 @media(max-width:720px){
   section{padding:64px 0}
-  .nav-links{
-    display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;
-    align-items:stretch;gap:2px;padding:14px;background:rgba(8,9,13,.97);
-    border-bottom:1px solid var(--stroke);backdrop-filter:blur(18px);
-  }
-  .nav-links.open{display:flex}
-  .nav-links a{padding:12px 14px;border-radius:12px}
-  .nav-toggle{display:grid;place-items:center}
   .g2,.g3,.g4,.vs,.mtx,.dl-body,.shots,.styles{grid-template-columns:1fr}
   .styles{grid-template-columns:repeat(2,1fr)}
   .position{padding:26px 22px;font-size:16px}
