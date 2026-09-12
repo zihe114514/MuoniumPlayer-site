@@ -16,7 +16,7 @@
 <header class="nav" data-page-node-id="fCYFJ0zsOcMK0FJwbNQENZ">
   <div class="nav-in" data-page-node-id="2Itz753s5AhSwojM4NGa9S">
     <a class="brand" href="index.html" data-page-node-id="coIYGXKBiHVqOTk8k7Glgi">
-      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="yBJjhIt0tMR8KnMhAd9Jie"> MuoniumPlayer <em data-page-node-id="s6vgNpr4oJXEOg5N1S3PwE">v1.4.8</em>
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="yBJjhIt0tMR8KnMhAd9Jie"> MuoniumPlayer <em data-page-node-id="s6vgNpr4oJXEOg5N1S3PwE">v1.4.9</em>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false" data-page-node-id="Zyb10yhIr2fpRQuJEr0kOo">☰</button>
     <nav class="nav-links" data-page-node-id="BLdcViM234FZpiSFt0uNuB">
@@ -37,7 +37,7 @@
   <div class="wrap" data-page-node-id="0swwZel38U1yuQxVNNeKlc">
     <div class="eyebrow" data-page-node-id="XVCfwJdYH7D6Y2oLdnK6nx">Documentation</div>
     <h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:10px" data-page-node-id="a7JY07KNRJRX3lRpeuInIG">使用文档</h1>
-    <p class="muted" data-page-node-id="4ExjFeUCopE92taNdRVPtW">一份就够：从安装到排错。所有内容对照 v1.4.8。</p>
+    <p class="muted" data-page-node-id="4ExjFeUCopE92taNdRVPtW">一份就够：从安装到排错。所有内容对照 v1.4.9。</p>
   </div>
 </section>
 
@@ -219,6 +219,30 @@
             </tbody>
           </table>
         </div>
+        <h3 data-page-node-id="qmAmxEng000">处理方案：原版淡化 / Folia Automix（1.4.9+）</h3>
+        <p data-page-node-id="qmAmxEng001">HUD 的「无缝切换 → 过渡模式 → 处理方案」可以在两套引擎之间切换，两个引擎共用上面的可调项。</p>
+        <ul data-page-node-id="qmAmxEng002">
+          <li data-page-node-id="qmAmxEng003"><b data-page-node-id="qmAmxEng004">原版智能淡化</b>：等功率淡化 + 节拍 / 调性分析 + 低架处理。旧配置没有 <code data-page-node-id="qmAmxEng005">engine</code> 字段时会自动迁移到这一档，不会静默切换到 Folia。</li>
+          <li data-page-node-id="qmAmxEng006"><b data-page-node-id="qmAmxEng007">Folia Automix</b>：用证据分析挑 <code data-page-node-id="qmAmxEng008">beatCut</code> / <code data-page-node-id="qmAmxEng009">bassSwap</code> / <code data-page-node-id="qmAmxEng010">tailRide</code> / <code data-page-node-id="qmAmxEng011">plainBlend</code> 四类过渡，重叠时长按拍、小节或乐句量化，并在空闲 Deck 上提前预滚，避免关闭播放器和解码造成的空档。</li>
+        </ul>
+        <h3 data-page-node-id="qmAmxMod000">可选分析模型</h3>
+        <p data-page-node-id="qmAmxMod001">Folia 优先使用下列模型，任一模型不可用都会自动回退到内置确定性分析，<b data-page-node-id="qmAmxMod002">分析失败不会阻断播放</b>。</p>
+        <div class="table-wrap" data-page-node-id="qmAmxMod003">
+          <table data-page-node-id="qmAmxMod004">
+            <thead data-page-node-id="qmAmxMod005"><tr data-page-node-id="qmAmxMod006"><th data-page-node-id="qmAmxMod007">模型</th><th data-page-node-id="qmAmxMod008">用途</th><th data-page-node-id="qmAmxMod009">说明</th></tr></thead>
+            <tbody data-page-node-id="qmAmxMod010">
+              <tr data-page-node-id="qmAmxMod011"><td data-page-node-id="qmAmxMod012">Beat This!</td><td data-page-node-id="qmAmxMod013">BPM、拍点、小节相位</td><td data-page-node-id="qmAmxMod014">ONNX 模型，由随包管理的 Python 运行组件执行</td></tr>
+              <tr data-page-node-id="qmAmxMod015"><td data-page-node-id="qmAmxMod016">HTDemucs</td><td data-page-node-id="qmAmxMod017">人声、鼓、贝斯与其它分轨时间点</td><td data-page-node-id="qmAmxMod018">仅在表现模式开启时分析歌曲首尾窗口，不处理整首</td></tr>
+              <tr data-page-node-id="qmAmxMod019"><td data-page-node-id="qmAmxMod020">必要组件</td><td data-page-node-id="qmAmxMod021">Python / ONNX 推理运行时</td><td data-page-node-id="qmAmxMod022">由 HUD 自动下载，不需要预装系统 Python</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul data-page-node-id="qmAmxMod023">
+          <li data-page-node-id="qmAmxMod024">下载显示进度条、百分比、已下载大小与速度，支持 Hugging Face 镜像、官方源与 GitHub Release 备用源。</li>
+          <li data-page-node-id="qmAmxMod025">可指定自定义模型目录、扫描本机模型、做 SHA-256 校验与删除；分析结果进本地档案缓存，同一文件不会重复推理。</li>
+          <li data-page-node-id="qmAmxMod026">首次启动向导新增可选的 Automix 模型安装步骤，支持一键按顺序补齐缺失组件；跳过也能继续用原版智能淡化，之后在 HUD 里随时补装。</li>
+          <li data-page-node-id="qmAmxMod027">「分析模型 → 模型推理状态」默认开启：推理时在灵动岛显示当前歌曲与运行中的模型，全部成功后显示耗时；用缓存或未安装模型时不会发送通知。</li>
+        </ul>
       </article>
 
       <!-- 缓存 -->
@@ -466,7 +490,8 @@
           <table data-page-node-id="8U58Jv7ZrD6QBpm53P4Z4G">
             <thead data-page-node-id="2f3Nu4EjjxAe8eKp0dGZBY"><tr data-page-node-id="zcscblVNQuXfEAQFQyw4lL"><th data-page-node-id="96J5kipOKStM99CPLILApT">版本</th><th data-page-node-id="nwGyFARAR1vUiNinltHrbG">重点</th></tr></thead>
             <tbody data-page-node-id="c9Q9ynUrodvaHxqCKHZkId">
-              <tr data-page-node-id="Bw8qUhvomiCA2Cu3swuY2V"><td data-page-node-id="M9NO15lC1JApGThgu6FbDW"><strong data-page-node-id="CAOpefki8ajVUbMTI36jv0">1.4.8</strong></td><td data-page-node-id="gGUceXEFFb0EsQEXRb1yOc">播放器与全屏歌词的低帧率表现优化（查表转场曲线 + 自动性能档位）；窗口自适应缩放，修正居中与视觉大小一致性；配置、缓存与凭据统一收进 <code data-page-node-id="18Ui5TFVO9zd2zfJfr6l84">config/muonium/</code></td></tr>
+              <tr data-page-node-id="Bw8qUhvomiCA2Cu3swuY2V"><td data-page-node-id="M9NO15lC1JApGThgu6FbDW"><strong data-page-node-id="CAOpefki8ajVUbMTI36jv0">1.4.9</strong></td><td data-page-node-id="gGUceXEFFb0EsQEXRb1yOc">新增 <b data-page-node-id="qmClg1901">Folia Automix</b> 双引擎过渡（可选 Beat This! / HTDemucs 模型分析、四类过渡、双 Deck 预滚与圆环过渡动画）与模型推理状态通知；首次启动向导加入 Automix 模型一键安装。修复缺少 <code data-page-node-id="qmClg1902">automix.json</code> 时无缝切换被默认关闭、旧配置缺 <code data-page-node-id="qmClg1903">engine</code> 字段被误判为 Folia、模型下载进度不直观、交接期补偿未进双 Deck 处理链等问题</td></tr>
+              <tr data-page-node-id="qmClg1890"><td data-page-node-id="qmClg1891"><strong data-page-node-id="qmClg1892">1.4.8</strong></td><td data-page-node-id="qmClg1893">播放器与全屏歌词的低帧率表现优化（查表转场曲线 + 自动性能档位）；窗口自适应缩放，修正居中与视觉大小一致性；配置、缓存与凭据统一收进 <code data-page-node-id="qmClg1894">config/muonium/</code></td></tr>
               <tr data-page-node-id="fBNv0OilGFFHB1fDLFj0Mb"><td data-page-node-id="9Ayv1cNccZCFuIINPbQ3Pa"><strong data-page-node-id="xlUfv5hBn1YBAt6fDRlAEd">1.4.7</strong></td><td data-page-node-id="GeLfoS6CTStdsSRJac1vC4">收起动画连续合并进灵动岛；灵动岛撞击反馈；转场性能档位；布局预热</td></tr>
               <tr data-page-node-id="bm1NfHdwKXt7c4b92QOpyi"><td data-page-node-id="UOsc6f0TlBWy18FSt1dm9Q"><strong data-page-node-id="4gX6RZfxHBp42c83OYqkKC">1.4.6 / 1.4.5</strong></td><td data-page-node-id="WDrogxF3DnbtV6RhBLTGiC">HUD 设置整改、歌词发光高斯重写、桌面歌词 Blossom 样式、灵动岛封面与间距、自定义音源脚本支持</td></tr>
               <tr data-page-node-id="KKVUjDSFHTCYSYxwuaXSMp"><td data-page-node-id="jEDGlTfqgDHax0teWFjS8Y"><strong data-page-node-id="XAktTuxHmjEu79H3QpzboG">1.4.4</strong></td><td data-page-node-id="VGKz5XJHa41Q1u1HbU06TW">全屏播放页曲目信息块、逐行滚动歌词动效</td></tr>

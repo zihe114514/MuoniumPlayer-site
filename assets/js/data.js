@@ -10,8 +10,10 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES =
-    "这一版优化了播放器与全屏歌词动画的低帧率表现，转场使用查表曲线与自动性能档位；" +
-    "新增窗口自适应缩放并修复居中与视觉大小一致性问题；配置、缓存与凭据统一收纳到 config/muonium 目录。";
+    "这一版的核心是 Folia Automix 智能过渡：新增与原版智能淡化并列的 Folia 双引擎，可选 Beat This! 与 HTDemucs " +
+    "模型补充节拍调性与分轨证据，按证据在 beatCut / bassSwap / tailRide / plainBlend 四类过渡间自动选择，配合双 Deck " +
+    "预滚与圆环过渡动画消除换歌空档；模型与运行时支持镜像下载、SHA-256 校验与本地档案缓存，首次启动向导新增一键安装。" +
+    "同时修复缺少 automix.json 导致无缝切换被默认关闭、旧配置缺 engine 字段被误判为 Folia 等兼容问题。";
 
   var FLK = {
     name: "Fabric Language Kotlin",
@@ -41,7 +43,7 @@ window.MP_DATA = (function () {
   var api262 = api("0.158.0+26.2", "https://modrinth.com/mod/fabric-api/versions?g=26.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.4.8.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.4.9.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -114,7 +116,7 @@ window.MP_DATA = (function () {
   ];
 
   return {
-    version: "1.4.8",
+    version: "1.4.9",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
