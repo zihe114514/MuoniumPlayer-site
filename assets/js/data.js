@@ -10,10 +10,12 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES =
-    "这一版的核心是 Folia Automix 智能过渡：新增与原版智能淡化并列的 Folia 双引擎，可选 Beat This! 与 HTDemucs " +
-    "模型补充节拍调性与分轨证据，按证据在 beatCut / bassSwap / tailRide / plainBlend 四类过渡间自动选择，配合双 Deck " +
-    "预滚与圆环过渡动画消除换歌空档；模型与运行时支持镜像下载、SHA-256 校验与本地档案缓存，首次启动向导新增一键安装。" +
-    "同时修复缺少 automix.json 导致无缝切换被默认关闭、旧配置缺 engine 字段被误判为 Folia 等兼容问题。";
+    "这一版以修复为主。重点解决首次播放时声音已经出来、暂停图标与进度条却没跟着动的状态错位：" +
+    "播放器界面原先用引擎线程的 isPlaying() 判断暂停状态，而 play() 只是把命令排进队列，要等音频线程" +
+    "下一个缓冲才生效，首播时这段空窗还被解码、歌词联网与固定等待拉得更长。现在改为判断「播放意图」，" +
+    "由 play() 排队那一刻同步置位，界面不再随引擎延迟抖动。同时修正 Folia Automix 把「测不到落点」的 -1 " +
+    "哨兵当成合法落点候选的证据链 bug，落点信息不可靠时会正常退回其它锚点策略；并让 Folia 模型目录扫描" +
+    "缓存「未安装」这一最常见结果，不再每次分析都递归遍历一次。";
 
   var FLK = {
     name: "Fabric Language Kotlin",
@@ -43,7 +45,7 @@ window.MP_DATA = (function () {
   var api262 = api("0.158.0+26.2", "https://modrinth.com/mod/fabric-api/versions?g=26.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.4.9.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.4.11.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -116,7 +118,7 @@ window.MP_DATA = (function () {
   ];
 
   return {
-    version: "1.4.9",
+    version: "1.4.11",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",

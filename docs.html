@@ -16,7 +16,7 @@
 <header class="nav" data-page-node-id="fCYFJ0zsOcMK0FJwbNQENZ">
   <div class="nav-in" data-page-node-id="2Itz753s5AhSwojM4NGa9S">
     <a class="brand" href="index.html" data-page-node-id="coIYGXKBiHVqOTk8k7Glgi">
-      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="yBJjhIt0tMR8KnMhAd9Jie"> MuoniumPlayer <em data-page-node-id="s6vgNpr4oJXEOg5N1S3PwE">v1.4.9</em>
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="yBJjhIt0tMR8KnMhAd9Jie"> MuoniumPlayer <em data-page-node-id="s6vgNpr4oJXEOg5N1S3PwE">v1.4.11</em>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false" data-page-node-id="Zyb10yhIr2fpRQuJEr0kOo">☰</button>
     <nav class="nav-links" data-page-node-id="BLdcViM234FZpiSFt0uNuB">
@@ -37,7 +37,7 @@
   <div class="wrap" data-page-node-id="0swwZel38U1yuQxVNNeKlc">
     <div class="eyebrow" data-page-node-id="XVCfwJdYH7D6Y2oLdnK6nx">Documentation</div>
     <h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:10px" data-page-node-id="a7JY07KNRJRX3lRpeuInIG">使用文档</h1>
-    <p class="muted" data-page-node-id="4ExjFeUCopE92taNdRVPtW">一份就够：从安装到排错。所有内容对照 v1.4.9。</p>
+    <p class="muted" data-page-node-id="4ExjFeUCopE92taNdRVPtW">一份就够：从安装到排错。所有内容对照 v1.4.11。</p>
   </div>
 </section>
 
@@ -490,6 +490,8 @@
           <table data-page-node-id="8U58Jv7ZrD6QBpm53P4Z4G">
             <thead data-page-node-id="2f3Nu4EjjxAe8eKp0dGZBY"><tr data-page-node-id="zcscblVNQuXfEAQFQyw4lL"><th data-page-node-id="96J5kipOKStM99CPLILApT">版本</th><th data-page-node-id="nwGyFARAR1vUiNinltHrbG">重点</th></tr></thead>
             <tbody data-page-node-id="c9Q9ynUrodvaHxqCKHZkId">
+              <tr data-page-node-id="qmClg1889"><td data-page-node-id="qmClg1888"><strong data-page-node-id="qmClg1887">1.4.11</strong></td><td data-page-node-id="qmClg1886">修复首次播放时<b data-page-node-id="qmClg1885">暂停图标与进度条不跟随</b>的状态错位：界面原先按引擎线程的播放状态判断，而播放命令要等下一个音频缓冲才生效，首播时这段空窗格外长；现改为按「播放意图」判定，界面不再随引擎延迟抖动。同时修正 Folia Automix 把「测不到落点」的哨兵值当成合法落点候选、导致锚点凭空出现的问题，并让模型目录扫描缓存「未安装」结果</td></tr>
+              <tr data-page-node-id="qmClg1884"><td data-page-node-id="qmClg1883"><strong data-page-node-id="qmClg1882">1.4.10</strong></td><td data-page-node-id="qmClg1881">首次设置向导重做为与官网一致的暗色玻璃与红橙品牌视觉，新增 <b data-page-node-id="qmClg1880">Folia Automix 模型安装页</b>，可逐项或一键安装 Beat This! / HTDemucs 与运行组件；同时修复部分 GUI Scale 与小窗口下内容过小、层级不清、文字难以阅读的问题</td></tr>
               <tr data-page-node-id="Bw8qUhvomiCA2Cu3swuY2V"><td data-page-node-id="M9NO15lC1JApGThgu6FbDW"><strong data-page-node-id="CAOpefki8ajVUbMTI36jv0">1.4.9</strong></td><td data-page-node-id="gGUceXEFFb0EsQEXRb1yOc">新增 <b data-page-node-id="qmClg1901">Folia Automix</b> 双引擎过渡（可选 Beat This! / HTDemucs 模型分析、四类过渡、双 Deck 预滚与圆环过渡动画）与模型推理状态通知；首次启动向导加入 Automix 模型一键安装。修复缺少 <code data-page-node-id="qmClg1902">automix.json</code> 时无缝切换被默认关闭、旧配置缺 <code data-page-node-id="qmClg1903">engine</code> 字段被误判为 Folia、模型下载进度不直观、交接期补偿未进双 Deck 处理链等问题</td></tr>
               <tr data-page-node-id="qmClg1890"><td data-page-node-id="qmClg1891"><strong data-page-node-id="qmClg1892">1.4.8</strong></td><td data-page-node-id="qmClg1893">播放器与全屏歌词的低帧率表现优化（查表转场曲线 + 自动性能档位）；窗口自适应缩放，修正居中与视觉大小一致性；配置、缓存与凭据统一收进 <code data-page-node-id="qmClg1894">config/muonium/</code></td></tr>
               <tr data-page-node-id="fBNv0OilGFFHB1fDLFj0Mb"><td data-page-node-id="9Ayv1cNccZCFuIINPbQ3Pa"><strong data-page-node-id="xlUfv5hBn1YBAt6fDRlAEd">1.4.7</strong></td><td data-page-node-id="GeLfoS6CTStdsSRJac1vC4">收起动画连续合并进灵动岛；灵动岛撞击反馈；转场性能档位；布局预热</td></tr>
