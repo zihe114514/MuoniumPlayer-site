@@ -145,7 +145,7 @@ section[id]{scroll-margin-top:var(--nav-h)}
 
 .card{
   background:var(--panel);border:1px solid var(--stroke);border-radius:var(--r);
-  padding:24px;transition:.25s;
+  padding:24px;transition:.25s;overflow:visible;
 }
 .card:hover{background:var(--panel-2);border-color:var(--stroke-2);transform:translateY(-3px)}
 .grid{display:grid;gap:18px}
