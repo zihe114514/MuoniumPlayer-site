@@ -123,8 +123,8 @@ code,kbd,.mono{font-family:var(--mono);font-size:.88em}
   border:1px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap;
   font-family:inherit;
 }
-.btn-primary{background:var(--grad);color:#1a0a0c;box-shadow:0 8px 26px rgba(216,30,79,.32)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(216,30,79,.45)}
+.btn-primary{background:var(--grad);color:#1a0a0c;box-shadow:0 6px 20px rgba(216,30,79,.38)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(216,30,79,.48)}
 .btn-ghost{background:var(--panel);border-color:var(--stroke);color:var(--ink)}
 .btn-ghost:hover{background:var(--panel-2);border-color:var(--stroke-2);transform:translateY(-2px)}
 .btn-sm{padding:8px 16px;font-size:14px}
@@ -201,7 +201,7 @@ section[id]{scroll-margin-top:var(--nav-h)}
   .rotor-sizer{display:none}
 }
 .hero p.lead{font-size:17.5px;color:var(--ink-2);max-width:540px;margin-bottom:30px}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
 .hero-facts{display:flex;gap:26px;flex-wrap:wrap}
 .hero-facts div b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em}
 .hero-facts div span{font-size:12.5px;color:var(--ink-3)}
@@ -377,7 +377,7 @@ td code{background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px;font-
 
 .dl-card{margin-top:34px;border:1px solid var(--stroke-2);border-radius:var(--r-lg);overflow:hidden;
   background:var(--panel);box-shadow:var(--shadow)}
-.dl-top{padding:28px 30px;background:linear-gradient(120deg,rgba(216,30,79,.14),rgba(255,255,255,.02));
+.dl-top{padding:28px 30px 34px;background:linear-gradient(120deg,rgba(216,30,79,.14),rgba(255,255,255,.02));
   border-bottom:1px solid var(--stroke);display:flex;flex-wrap:wrap;gap:20px;align-items:center;
   justify-content:space-between}
 .dl-top h3{font-size:24px;margin-bottom:6px}
@@ -715,7 +715,7 @@ img[data-gl].aty-live{opacity:0}
   letter-spacing:.05em;color:#fff;font-family:var(--mono)}
 
 /* ============= 副 Hero（用于开发者页等内页头） ============= */
-.sub-hero{padding:88px 0 28px;position:relative;overflow:hidden}
+.sub-hero{padding:88px 0 38px;position:relative;overflow:hidden}
 .sub-hero::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
   background:linear-gradient(90deg,transparent,var(--stroke) 20%,var(--stroke) 80%,transparent);
@@ -728,7 +728,7 @@ img[data-gl].aty-live{opacity:0}
   animation:lineUp .9s cubic-bezier(.22,.9,.24,1) both;
 }
 .sub-hero .lead{font-size:17px;color:var(--ink-2);max-width:680px;margin-bottom:24px;line-height:1.7}
-.sub-hero .hero-cta{margin-top:6px}
+.sub-hero .hero-cta{margin-top:6px;margin-bottom:10px}
 .sub-hero .eyebrow{
   display:inline-flex;align-items:center;gap:10px;
   font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
