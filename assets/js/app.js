@@ -146,10 +146,12 @@
             '<h3>MuoniumPlayer ' + D.version + '</h3>' +
             '<div class="file" id="dlFile">' + b.file + '</div>' +
           '</div>' +
-          '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
             '<button class="copy-btn" data-copy="#dlFile">复制文件名</button>' +
-            '<a class="btn btn-primary" href="' + b.url + '" target="_blank" rel="noopener">' +
-              '前往 mcmod 下载 ' + b.mc + ' <span class="ar">&rarr;</span></a>' +
+            '<a class="btn btn-primary btn-sm" href="' + b.url + '" target="_blank" rel="noopener">MC百科 <span class="ar">&rarr;</span></a>' +
+            '<a class="btn btn-ghost btn-sm" href="https://pan.quark.cn/s/8b69a95da26c" target="_blank" rel="noopener">夸克</a>' +
+            '<a class="btn btn-ghost btn-sm" href="https://pan.baidu.com/s/5sHxOzLDNkoFuY-Brygkd_g" target="_blank" rel="noopener">百度</a>' +
+            '<a class="btn btn-ghost btn-sm" href="https://pan.xunlei.com/s/VP0Cn_N7KwlvOXqeCY-Td3G5A1?pwd=mfhp#" target="_blank" rel="noopener">迅雷</a>' +
           '</div>' +
         '</div>' +
         '<div class="dl-body">' +
@@ -159,7 +161,7 @@
             '<div><span>需要 Java</span><b>' + b.java + '</b></div>' +
             '<div><span>文件大小</span><b>' + b.size + '</b></div>' +
             '<div><span>平台</span><b>Windows x64</b></div>' +
-            '<div><span>发布形式</span><b>mcmod 下载页</b></div>' +
+            '<div><span>发布形式</span><b>多渠道下载</b></div>' +
           '</div>' +
           '<div class="req">' +
             '<h4>必需前置（缺一个就启动失败）</h4>' +
@@ -168,7 +170,7 @@
         '</div>' +
         '<div class="dl-note"><b>认准文件名里的 MC 版本号。</b> ' +
           '1.21.1 与 1.21.11 只差一个字符，装错不会工作。' +
-          '在 <a href="' + b.url + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">mcmod 下载页</a>' +
+          '在 <a href="' + b.url + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">MC百科</a> 或上方任一网盘渠道' +
           '取对应文件后放进 <code>.minecraft/mods/</code> 即可 —— 主 Mod 是纯客户端的，服务器不用装。' +
         '</div>';
     }
