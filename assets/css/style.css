@@ -121,7 +121,7 @@ code,kbd,.mono{font-family:var(--mono);font-size:.88em}
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:12px 22px;border-radius:999px;font-size:15px;font-weight:600;
   border:1px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap;
-  font-family:inherit;
+  font-family:inherit;isolation:isolate;
 }
 .btn-primary{background:var(--grad);color:#1a0a0c;box-shadow:0 6px 20px rgba(216,30,79,.38)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(216,30,79,.48)}
