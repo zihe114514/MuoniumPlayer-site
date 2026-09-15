@@ -10,12 +10,11 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES =
-    "这一版以修复为主。重点解决首次播放时声音已经出来、暂停图标与进度条却没跟着动的状态错位：" +
-    "播放器界面原先用引擎线程的 isPlaying() 判断暂停状态，而 play() 只是把命令排进队列，要等音频线程" +
-    "下一个缓冲才生效，首播时这段空窗还被解码、歌词联网与固定等待拉得更长。现在改为判断「播放意图」，" +
-    "由 play() 排队那一刻同步置位，界面不再随引擎延迟抖动。同时修正 Folia Automix 把「测不到落点」的 -1 " +
-    "哨兵当成合法落点候选的证据链 bug，落点信息不可靠时会正常退回其它锚点策略；并让 Folia 模型目录扫描" +
-    "缓存「未安装」这一最常见结果，不再每次分析都递归遍历一次。";
+    "这一版的重点是酷狗音乐：从协议层重写取流与签名，补齐搜索、热搜、联想词、歌单搜索、推荐歌单、榜单、" +
+    "每日推荐、私人 FM 与扫码登录，并接上收藏与歌单写入、听歌上报、动态封面三条链路 —— 酷狗从「能登录" +
+    "但播不出来」变成与网易云同等可用。同版还重做了更新提示与 ffmpeg 缺失提示的界面渲染（都改成纯 Skija，" +
+    "顺带修掉两个会让整行文字静默不显示的问题），更新检查不再可关闭、清单缓存缩短到 30 分钟；音源卡、" +
+    "账号头像位、引导页与侧栏上的品牌标识也换成了真正的矢量字标。";
 
   var FLK = {
     name: "Fabric Language Kotlin",
@@ -45,7 +44,7 @@ window.MP_DATA = (function () {
   var api262 = api("0.158.0+26.2", "https://modrinth.com/mod/fabric-api/versions?g=26.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.4.11.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.4.12.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -118,7 +117,7 @@ window.MP_DATA = (function () {
   ];
 
   return {
-    version: "1.4.11",
+    version: "1.4.12",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
