@@ -123,7 +123,7 @@ code,kbd,.mono{font-family:var(--mono);font-size:.88em}
   border:1px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap;
   font-family:inherit;isolation:isolate;
 }
-.btn-primary{background:var(--grad);color:#1a0a0c;box-shadow:0 6px 20px rgba(216,30,79,.38)}
+.btn-primary{background:var(--grad);color:#1a0a0c;box-shadow:0 6px 20px rgba(216,30,79,.38);border:none;padding:13px 23px}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(216,30,79,.48)}
 .btn-ghost{background:var(--panel);border-color:var(--stroke);color:var(--ink)}
 .btn-ghost:hover{background:var(--panel-2);border-color:var(--stroke-2);transform:translateY(-2px)}
