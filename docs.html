@@ -16,7 +16,7 @@
 <header class="nav" data-page-node-id="fCYFJ0zsOcMK0FJwbNQENZ">
   <div class="nav-in" data-page-node-id="2Itz753s5AhSwojM4NGa9S">
     <a class="brand" href="index.html" data-page-node-id="coIYGXKBiHVqOTk8k7Glgi">
-      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="yBJjhIt0tMR8KnMhAd9Jie"> MuoniumPlayer <em data-page-node-id="s6vgNpr4oJXEOg5N1S3PwE">v1.4.12</em>
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="yBJjhIt0tMR8KnMhAd9Jie"> MuoniumPlayer <em data-page-node-id="s6vgNpr4oJXEOg5N1S3PwE">v1.5.0</em>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false" data-page-node-id="Zyb10yhIr2fpRQuJEr0kOo">☰</button>
     <nav class="nav-links" data-page-node-id="BLdcViM234FZpiSFt0uNuB">
@@ -37,7 +37,7 @@
   <div class="wrap" data-page-node-id="0swwZel38U1yuQxVNNeKlc">
     <div class="eyebrow" data-page-node-id="XVCfwJdYH7D6Y2oLdnK6nx">Documentation</div>
     <h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:10px" data-page-node-id="a7JY07KNRJRX3lRpeuInIG">使用文档</h1>
-    <p class="muted" data-page-node-id="4ExjFeUCopE92taNdRVPtW">一份就够：从安装到排错。所有内容对照 v1.4.12。</p>
+    <p class="muted" data-page-node-id="4ExjFeUCopE92taNdRVPtW">一份就够：从安装到排错。所有内容对照 v1.5.0。</p>
   </div>
 </section>
 
@@ -491,6 +491,7 @@
           <table data-page-node-id="8U58Jv7ZrD6QBpm53P4Z4G">
             <thead data-page-node-id="2f3Nu4EjjxAe8eKp0dGZBY"><tr data-page-node-id="zcscblVNQuXfEAQFQyw4lL"><th data-page-node-id="96J5kipOKStM99CPLILApT">版本</th><th data-page-node-id="nwGyFARAR1vUiNinltHrbG">重点</th></tr></thead>
             <tbody data-page-node-id="c9Q9ynUrodvaHxqCKHZkId">
+              <tr data-page-node-id="qmClg2010"><td data-page-node-id="qmClg2011"><strong data-page-node-id="qmClg2012">1.5.0</strong></td><td data-page-node-id="qmClg2013">修掉酷狗音乐<b>「播放的歌曲和点的那首不是一个曲子」</b>：根因是取流端点 <code>album_audio_id</code> 一直填入搜索端点返回的 <code>Audioid</code>（老 audio_id 空间），而该参数属于 <code>MixSongID</code> 那套 ID 空间，服务端拿错 ID 当权威解析、不报错地返回另一首歌的完整文件，旧缓存还会把错文件固化。主修复让 <code>album_audio_id</code> 只认 <code>MixSongID</code>、取不到时传 <code>0</code> 回落按 <code>hash</code> 解析，并在取流最后一跳核对交付身份、不符即丢弃该档；缓存名加入世代标记，旧错文件自然失配、无需手动清理。万一仍有档位被换会自动降到下一档放正确的歌；三档都不可信时报「无法播放」+ 灵动岛提示，而不是偷偷放别人的歌</td></tr>
               <tr data-page-node-id="qmClg1910"><td data-page-node-id="qmClg1911"><strong data-page-node-id="qmClg1912">1.4.12</strong></td><td data-page-node-id="qmClg1913"><b>酷狗音乐</b>按实测协议重写：五套签名重新反推、取流改走 <code>v5/url</code>，端点补齐搜索 / 热搜 / 联想词 / 歌单搜索 / 推荐歌单 / 榜单 / 每日推荐 / 私人 FM / 专辑与歌手 / KRC 歌词与扫码登录，并接上收藏与歌单写入、听歌上报、动态封面三条链路，酷狗从「能登录但播不出来」变成与网易云同等可用；更新提示改为播放器内的纯 Skija 浮层，<b>更新检查不再可关闭</b>、清单缓存缩短到 30 分钟、清单源精简为三个，下载统一导向官网下载页；ffmpeg 缺失提示同样改为纯 Skija，并修掉两处会让整行文字静默不显示的渲染问题；音源卡、账号头像位、引导页与侧栏上的品牌标识换成了真正的矢量字标</td></tr>
               <tr data-page-node-id="qmClg1889"><td data-page-node-id="qmClg1888"><strong data-page-node-id="qmClg1887">1.4.11</strong></td><td data-page-node-id="qmClg1886">修复首次播放时<b data-page-node-id="qmClg1885">暂停图标与进度条不跟随</b>的状态错位：界面原先按引擎线程的播放状态判断，而播放命令要等下一个音频缓冲才生效，首播时这段空窗格外长；现改为按「播放意图」判定，界面不再随引擎延迟抖动。同时修正 Folia Automix 把「测不到落点」的哨兵值当成合法落点候选、导致锚点凭空出现的问题，并让模型目录扫描缓存「未安装」结果</td></tr>
               <tr data-page-node-id="qmClg1884"><td data-page-node-id="qmClg1883"><strong data-page-node-id="qmClg1882">1.4.10</strong></td><td data-page-node-id="qmClg1881">首次设置向导重做为与官网一致的暗色玻璃与红橙品牌视觉，新增 <b data-page-node-id="qmClg1880">Folia Automix 模型安装页</b>，可逐项或一键安装 Beat This! / HTDemucs 与运行组件；同时修复部分 GUI Scale 与小窗口下内容过小、层级不清、文字难以阅读的问题</td></tr>

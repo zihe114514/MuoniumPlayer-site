@@ -10,11 +10,12 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES =
-    "这一版的重点是酷狗音乐：从协议层重写取流与签名，补齐搜索、热搜、联想词、歌单搜索、推荐歌单、榜单、" +
-    "每日推荐、私人 FM 与扫码登录，并接上收藏与歌单写入、听歌上报、动态封面三条链路 —— 酷狗从「能登录" +
-    "但播不出来」变成与网易云同等可用。同版还重做了更新提示与 ffmpeg 缺失提示的界面渲染（都改成纯 Skija，" +
-    "顺带修掉两个会让整行文字静默不显示的问题），更新检查不再可关闭、清单缓存缩短到 30 分钟；音源卡、" +
-    "账号头像位、引导页与侧栏上的品牌标识也换成了真正的矢量字标。";
+    "1.5.0 是修 bug 的版本：彻底修掉酷狗音乐「播放的歌曲和点的那首不是一个曲子」。根因是取流端点" +
+    "album_audio_id 一直填的是另一套 ID 空间（Audioid 而非 MixSongID），服务端拿错 ID 当权威解析、" +
+    "不报错地返回另一首歌的完整文件，旧缓存还会把错文件固化。本版让 album_audio_id 只认 MixSongID、" +
+    "取不到时传 0 回落按 hash 解析，并在取流最后一跳核对交付身份，挡住任何形式的静默换文件；缓存名加入" +
+    "世代标记，旧错文件自然失配、无需手动清理。万一仍有档位被换会自动降到下一档放正确的歌；三档都不可信时" +
+    "报「无法播放」+ 灵动岛提示，而不是偷偷放别人的歌。";
 
   var FLK = {
     name: "Fabric Language Kotlin",
@@ -44,7 +45,7 @@ window.MP_DATA = (function () {
   var api262 = api("0.158.0+26.2", "https://modrinth.com/mod/fabric-api/versions?g=26.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.4.12.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.5.0.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -117,7 +118,7 @@ window.MP_DATA = (function () {
   ];
 
   return {
-    version: "1.4.12",
+    version: "1.5.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
