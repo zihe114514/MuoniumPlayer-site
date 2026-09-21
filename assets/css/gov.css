@@ -543,6 +543,32 @@ html[data-gov="on"] kbd{
   border-radius:0;color:#0a5ca8;
 }
 
+/* 更新日志时间线 · 政务版 */
+html[data-gov="on"] .clog-item::before{background:#d6dde5}
+html[data-gov="on"] .clog-item::after{background:#c8161d;border-radius:0;box-shadow:0 0 0 4px #fff}
+html[data-gov="on"] .clog-item:first-child::after{background:#c8161d;box-shadow:0 0 0 4px #fff}
+html[data-gov="on"] .clog-ver{
+  color:#0a5ca8;font-family:Georgia,"Songti SC",serif;font-weight:700;
+}
+html[data-gov="on"] .clog-flag{
+  color:#c8161d;background:#fdeef0;border:1px solid #e8b7ba;border-radius:0;
+}
+html[data-gov="on"] .clog-tag{border-radius:0;letter-spacing:.1em}
+html[data-gov="on"] .clog-tag.new{color:#c8161d;background:#fdeef0;border-color:#e8b7ba}
+html[data-gov="on"] .clog-tag.fix{color:#0a5ca8;background:#eef5fc;border-color:#b7c3d0}
+html[data-gov="on"] .clog-tag.opt{color:#0a5ca8;background:#f2f7fd;border-color:#c8d6e4}
+html[data-gov="on"] .clog .clog-grp li{color:#3c4a5a}
+html[data-gov="on"] .clog .clog-grp li::before{background:#0a5ca8;border-radius:0}
+html[data-gov="on"] .clog .clog-grp li b{color:#0a5ca8}
+html[data-gov="on"] .clog .clog-grp li code,
+html[data-gov="on"] .clog-note code{
+  background:#f4f8fc;border:1px solid #d6dde5;border-radius:0;color:#1f2328;
+}
+html[data-gov="on"] .clog-note{
+  border-left-color:#c8161d;background:#fdf6f7;border-radius:0;color:#3c4a5a;
+}
+html[data-gov="on"] .clog-note b{color:#c8161d}
+
 /* 开发者页 */
 html[data-gov="on"] .dev-page .nav{background:#fff;backdrop-filter:none}
 html[data-gov="on"] .dev-hero{

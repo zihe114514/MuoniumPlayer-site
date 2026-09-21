@@ -23,6 +23,7 @@
       <a href="index.html" data-page-node-id="Oxlib8kPWKcDveifrYrsfR">首页</a>
       <a href="download.html" data-page-node-id="4G6dN67NqXQLITNgoFwBQw">下载</a>
       <a href="docs.html" data-page-node-id="B94TgVBulVoIHym0lJcLUD">文档</a>
+      <a href="#changelog" data-page-node-id="qmNavLogDoc">更新日志</a>
       <a href="melodify.html" data-page-node-id="FqPxSVTXuTQBLHxDCoKh1g">Melodify</a>
       <a href="gallery.html" data-page-node-id="fjJISQR54py1RdvBlKNvah">画廊</a>
       <a href="about.html" data-page-node-id="gDVyfIr2qijlRLWP3nFzqv">关于</a>
@@ -493,24 +494,256 @@
       <article class="doc-page" id="changelog" data-page-node-id="5FuIFK2QmGT7VvEaLia3th">
         <h2 data-page-node-id="bbN3B3qmZKyliPIOIGXdTG">更新日志</h2>
         <p class="lead-in" data-page-node-id="l4Gc9NTGu88T3DVwTtuw1Z">近期版本的小史，完整发布说明见 MC 百科页面。</p>
-        <div class="table-wrap" data-page-node-id="iCeRKOL9eMbvTmpzuJmCEy">
-          <table data-page-node-id="8U58Jv7ZrD6QBpm53P4Z4G">
-            <thead data-page-node-id="2f3Nu4EjjxAe8eKp0dGZBY"><tr data-page-node-id="zcscblVNQuXfEAQFQyw4lL"><th data-page-node-id="96J5kipOKStM99CPLILApT">版本</th><th data-page-node-id="nwGyFARAR1vUiNinltHrbG">重点</th></tr></thead>
-            <tbody data-page-node-id="c9Q9ynUrodvaHxqCKHZkId">
-              <tr><td><strong>1.6.0</strong></td><td>大功能版本。<b>一起听房间</b>补上无缝交接（一台真分析 → 服务端当权威广播 → 全房执行同一份计划），并修掉断开重连后老服务端房间的房主兜底被永久锁死；<b>酷狗</b>新增「标准版 / 概念版」客户端身份与账号面板的分段入口，八档音质按权益探测、私人 FM 与红心 / 不感兴趣 / 拉黑、歌手与专辑详情、歌单删曲，另留一条默认关的 <code>/v6</code> 备选取流（按参考实现落地，未做在线端点验证）；<b>汽水音乐</b>支持粘贴 Cookie 登录与导入分享歌单，取流链按上游对齐；<b>哔哩哔哩</b>支持扫码登录；<b>lx 自定义源</b>加沙箱与宿主侧预算封顶，并可放开脚本提供搜索 / 歌词 / 封面；新增<b>跨平台自动换源</b>与酷我 / 咪咕候选渠道；第四套 <b>HUD 编辑器（Folia 风格）</b>与 lucide 矢量图标表；全屏歌词页<b>歌词搜索与手动钉住</b>；网易云私人 FM 场景补全 42 项并记住选择；修掉打开长列表时的一帧卡顿（字宽记忆表被顶满），封面解码补 skija 兜底与 WebP</td></tr>
-              <tr data-page-node-id="qmClg2010"><td data-page-node-id="qmClg2011"><strong data-page-node-id="qmClg2012">1.5.0</strong></td><td data-page-node-id="qmClg2013">修掉酷狗音乐<b>「播放的歌曲和点的那首不是一个曲子」</b>：根因是取流端点 <code>album_audio_id</code> 一直填入搜索端点返回的 <code>Audioid</code>（老 audio_id 空间），而该参数属于 <code>MixSongID</code> 那套 ID 空间，服务端拿错 ID 当权威解析、不报错地返回另一首歌的完整文件，旧缓存还会把错文件固化。主修复让 <code>album_audio_id</code> 只认 <code>MixSongID</code>、取不到时传 <code>0</code> 回落按 <code>hash</code> 解析，并在取流最后一跳核对交付身份、不符即丢弃该档；缓存名加入世代标记，旧错文件自然失配、无需手动清理。万一仍有档位被换会自动降到下一档放正确的歌；三档都不可信时报「无法播放」+ 灵动岛提示，而不是偷偷放别人的歌</td></tr>
-              <tr data-page-node-id="qmClg1910"><td data-page-node-id="qmClg1911"><strong data-page-node-id="qmClg1912">1.4.12</strong></td><td data-page-node-id="qmClg1913"><b>酷狗音乐</b>按实测协议重写：五套签名重新反推、取流改走 <code>v5/url</code>，端点补齐搜索 / 热搜 / 联想词 / 歌单搜索 / 推荐歌单 / 榜单 / 每日推荐 / 私人 FM / 专辑与歌手 / KRC 歌词与扫码登录，并接上收藏与歌单写入、听歌上报、动态封面三条链路，酷狗从「能登录但播不出来」变成与网易云同等可用；更新提示改为播放器内的纯 Skija 浮层，<b>更新检查不再可关闭</b>、清单缓存缩短到 30 分钟、清单源精简为三个，下载统一导向官网下载页；ffmpeg 缺失提示同样改为纯 Skija，并修掉两处会让整行文字静默不显示的渲染问题；音源卡、账号头像位、引导页与侧栏上的品牌标识换成了真正的矢量字标</td></tr>
-              <tr data-page-node-id="qmClg1889"><td data-page-node-id="qmClg1888"><strong data-page-node-id="qmClg1887">1.4.11</strong></td><td data-page-node-id="qmClg1886">修复首次播放时<b data-page-node-id="qmClg1885">暂停图标与进度条不跟随</b>的状态错位：界面原先按引擎线程的播放状态判断，而播放命令要等下一个音频缓冲才生效，首播时这段空窗格外长；现改为按「播放意图」判定，界面不再随引擎延迟抖动。同时修正 Folia Automix 把「测不到落点」的哨兵值当成合法落点候选、导致锚点凭空出现的问题，并让模型目录扫描缓存「未安装」结果</td></tr>
-              <tr data-page-node-id="qmClg1884"><td data-page-node-id="qmClg1883"><strong data-page-node-id="qmClg1882">1.4.10</strong></td><td data-page-node-id="qmClg1881">首次设置向导重做为与官网一致的暗色玻璃与红橙品牌视觉，新增 <b data-page-node-id="qmClg1880">Folia Automix 模型安装页</b>，可逐项或一键安装 Beat This! / HTDemucs 与运行组件；同时修复部分 GUI Scale 与小窗口下内容过小、层级不清、文字难以阅读的问题</td></tr>
-              <tr data-page-node-id="Bw8qUhvomiCA2Cu3swuY2V"><td data-page-node-id="M9NO15lC1JApGThgu6FbDW"><strong data-page-node-id="CAOpefki8ajVUbMTI36jv0">1.4.9</strong></td><td data-page-node-id="gGUceXEFFb0EsQEXRb1yOc">新增 <b data-page-node-id="qmClg1901">Folia Automix</b> 双引擎过渡（可选 Beat This! / HTDemucs 模型分析、四类过渡、双 Deck 预滚与圆环过渡动画）与模型推理状态通知；首次启动向导加入 Automix 模型一键安装。修复缺少 <code data-page-node-id="qmClg1902">automix.json</code> 时无缝切换被默认关闭、旧配置缺 <code data-page-node-id="qmClg1903">engine</code> 字段被误判为 Folia、模型下载进度不直观、交接期补偿未进双 Deck 处理链等问题</td></tr>
-              <tr data-page-node-id="qmClg1890"><td data-page-node-id="qmClg1891"><strong data-page-node-id="qmClg1892">1.4.8</strong></td><td data-page-node-id="qmClg1893">播放器与全屏歌词的低帧率表现优化（查表转场曲线 + 自动性能档位）；窗口自适应缩放，修正居中与视觉大小一致性；配置、缓存与凭据统一收进 <code data-page-node-id="qmClg1894">config/muonium/</code></td></tr>
-              <tr data-page-node-id="fBNv0OilGFFHB1fDLFj0Mb"><td data-page-node-id="9Ayv1cNccZCFuIINPbQ3Pa"><strong data-page-node-id="xlUfv5hBn1YBAt6fDRlAEd">1.4.7</strong></td><td data-page-node-id="GeLfoS6CTStdsSRJac1vC4">收起动画连续合并进灵动岛；灵动岛撞击反馈；转场性能档位；布局预热</td></tr>
-              <tr data-page-node-id="bm1NfHdwKXt7c4b92QOpyi"><td data-page-node-id="UOsc6f0TlBWy18FSt1dm9Q"><strong data-page-node-id="4gX6RZfxHBp42c83OYqkKC">1.4.6 / 1.4.5</strong></td><td data-page-node-id="WDrogxF3DnbtV6RhBLTGiC">HUD 设置整改、歌词发光高斯重写、桌面歌词 Blossom 样式、灵动岛封面与间距、自定义音源脚本支持</td></tr>
-              <tr data-page-node-id="KKVUjDSFHTCYSYxwuaXSMp"><td data-page-node-id="jEDGlTfqgDHax0teWFjS8Y"><strong data-page-node-id="XAktTuxHmjEu79H3QpzboG">1.4.4</strong></td><td data-page-node-id="VGKz5XJHa41Q1u1HbU06TW">全屏播放页曲目信息块、逐行滚动歌词动效</td></tr>
-              <tr data-page-node-id="YauSBlsZWRNuajl6Lo3EFW"><td data-page-node-id="PQVlWVbiijENaRyFE5GQEk"><strong data-page-node-id="euBMxAC4BxhtCQf1RhJMHr">1.4.2</strong></td><td data-page-node-id="CbsnARbBHFJCYGeOGBttYh">音源与账号界面重做</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <ol class="clog">
+          <li class="clog-item" data-page-node-id="qmClg3001">
+            <div class="clog-rail">
+              <span class="clog-ver">1.6.0</span>
+              <span class="clog-flag">当前版本</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li><b>一起听房间</b>：无缝交接 —— 一台真分析 → 服务端当权威广播 → 全房执行同一份计划</li>
+                  <li><b>酷狗</b>：「标准版 / 概念版」客户端身份，账号面板分段入口</li>
+                  <li><b>酷狗</b>：八档音质按权益探测；私人 FM 与红心 / 不感兴趣 / 拉黑；歌手与专辑详情；歌单删曲</li>
+                  <li><b>汽水音乐</b>：粘贴 Cookie 登录、导入分享歌单，取流链按上游对齐</li>
+                  <li><b>哔哩哔哩</b>：扫码登录</li>
+                  <li><b>lx 自定义源</b>：沙箱与宿主侧预算封顶，可放开脚本提供搜索 / 歌词 / 封面</li>
+                  <li>跨平台自动换源，新增酷我 / 咪咕候选渠道</li>
+                  <li>第四套 HUD 编辑器（Folia 风格）与 lucide 矢量图标表</li>
+                  <li>全屏歌词页：歌词搜索与手动钉住</li>
+                  <li><b>网易云</b>私人 FM：场景补全 42 项并记住选择</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>断开重连后，老服务端房间的房主兜底被永久锁死</li>
+                  <li>打开长列表时的一帧卡顿（字宽记忆表被顶满）</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>封面解码补 skija 兜底与 WebP</li>
+                  <li>酷狗另留一条默认关闭的 <code>/v6</code> 备选取流（按参考实现落地，未做在线端点验证）</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item" data-page-node-id="qmClg3002">
+            <div class="clog-rail">
+              <span class="clog-ver">1.5.0</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>酷狗「播放的歌曲和点的那首不是一个曲子」：<code>album_audio_id</code> 只认 <code>MixSongID</code>，取不到时传 <code>0</code> 回落按 <code>hash</code> 解析</li>
+                  <li>取流最后一跳核对交付身份，不符即丢弃该档</li>
+                  <li>缓存名加入世代标记，旧的错误文件自然失配，无需手动清理</li>
+                  <li>万一仍有档位被换，自动降到下一档放正确的歌；三档都不可信时报「无法播放」+ 灵动岛提示，而不是偷偷放别人的歌</li>
+                </ul>
+              </div>
+              <div class="clog-note"><b>根因</b>：取流端点的 <code>album_audio_id</code> 一直填入搜索端点返回的 <code>Audioid</code>（老 audio_id 空间），而该参数属于 <code>MixSongID</code> 那套 ID 空间；服务端拿错 ID 当权威解析、不报错地返回另一首歌的完整文件，旧缓存还会把错文件固化。</div>
+            </div>
+          </li>
+
+          <li class="clog-item" data-page-node-id="qmClg3003">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.12</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li><b>酷狗</b>按实测协议重写：五套签名重新反推，取流改走 <code>v5/url</code></li>
+                  <li><b>酷狗</b>端点补齐：搜索 / 热搜 / 联想词 / 歌单搜索 / 推荐歌单 / 榜单 / 每日推荐 / 私人 FM / 专辑与歌手 / KRC 歌词与扫码登录</li>
+                  <li><b>酷狗</b>接上收藏与歌单写入、听歌上报、动态封面三条链路 —— 从「能登录但播不出来」变成与网易云同等可用</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>更新提示改为播放器内的纯 Skija 浮层；更新检查不再可关闭，清单缓存缩短到 30 分钟，清单源精简为三个</li>
+                  <li>下载统一导向官网下载页</li>
+                  <li>音源卡、账号头像位、引导页与侧栏的品牌标识换成真正的矢量字标</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>ffmpeg 缺失提示同样改为纯 Skija，并修掉两处会让整行文字静默不显示的渲染问题</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item" data-page-node-id="qmClg3004">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.11</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>首次播放时暂停图标与进度条不跟随：界面改为按「播放意图」判定，不再随引擎缓冲延迟抖动</li>
+                  <li>Folia Automix 把「测不到落点」的哨兵值当成合法落点候选，导致锚点凭空出现</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>模型目录扫描缓存「未安装」结果</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item" data-page-node-id="qmClg3005">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.10</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li>Folia Automix 模型安装页：可逐项或一键安装 Beat This! / HTDemucs 与运行组件</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>首次设置向导重做为与官网一致的暗色玻璃与红橙品牌视觉</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>部分 GUI Scale 与小窗口下内容过小、层级不清、文字难以阅读</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item" data-page-node-id="qmClg3006">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.9</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li>Folia Automix 双引擎过渡：可选 Beat This! / HTDemucs 模型分析、四类过渡、双 Deck 预滚与圆环过渡动画</li>
+                  <li>模型推理状态通知</li>
+                  <li>首次启动向导加入 Automix 模型一键安装</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>缺少 <code>automix.json</code> 时无缝切换被默认关闭</li>
+                  <li>旧配置缺 <code>engine</code> 字段被误判为 Folia</li>
+                  <li>模型下载进度不直观</li>
+                  <li>交接期补偿未进双 Deck 处理链</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item" data-page-node-id="qmClg3007">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.8</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li>配置、缓存与凭据统一收进 <code>config/muonium/</code></li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>播放器与全屏歌词的低帧率表现（查表转场曲线 + 自动性能档位）</li>
+                  <li>窗口自适应缩放，修正居中与视觉大小一致性</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item" data-page-node-id="qmClg3008">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.7</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>收起动画连续合并进灵动岛</li>
+                  <li>灵动岛撞击反馈</li>
+                  <li>转场性能档位</li>
+                  <li>布局预热</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item" data-page-node-id="qmClg3009">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.6</span>
+              <span class="clog-ver">1.4.5</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li>自定义音源脚本支持</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>HUD 设置整改</li>
+                  <li>歌词发光高斯重写</li>
+                  <li>桌面歌词 Blossom 样式</li>
+                  <li>灵动岛封面与间距</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item" data-page-node-id="qmClg3010">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.4</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li>全屏播放页曲目信息块</li>
+                  <li>逐行滚动歌词动效</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item" data-page-node-id="qmClg3011">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.2</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>音源与账号界面重做</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ol>
         <p style="margin-top:18px" data-page-node-id="HSo5N32SuMFJNTJ7pdqaKg"><a class="btn btn-ghost btn-sm" href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener" data-page-node-id="J49FTJGDeeWmaHbf12ZC3M">前往 MC 百科查看更新 ↗</a></p>
       </article>
 
