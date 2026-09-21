@@ -140,10 +140,45 @@
       Fabric Loader 下限：0.18.2（1.20.1）/ 0.15.11（1.21.1）/ 0.17.3（1.21.11）/ 0.18.4（26.2）。
       Fabric Language Kotlin 需 <code>1.13.12+kotlin.2.4.0</code> 或更新。
     </p>
-    <div class="note" style="margin-top:18px">
-    <b>只有 Minecraft 1.8.9？</b>那一版（Forge / Java 8）已经停止更新，最后版本 <code>1.4.0</code>（2026-08-26），jar 仍在原 1.8.9 仓库的 Releases 页上，但不会再修。上面的 8 个构建不支持 1.8.9；能换版本的话建议直接换到 1.20.1 / 1.21.1 / 1.21.11 / 26.2 这条线上。
-    <a href="docs.html#faq" style="color:inherit;text-decoration:underline">配置怎么迁、版本号为什么别看数字 → 常见问题</a>
+  </div>
+</section>
+
+<!-- ============ 1.8.9 存档版（已停更） ============ -->
+<section id="legacy-189" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="eyebrow">Legacy · Minecraft 1.8.9</div>
+      <h2 class="sec-title">还在用 Minecraft 1.8.9？</h2>
+      <p class="sec-desc">这一条线<strong>已经停止更新</strong>：最后的版本是 <b>v1.4.0</b>（2026-08-26 发布），此后不再更新功能、也不再修 bug。开发全部在上面那条多版本线上（1.20.1 / 1.21.1 / 1.21.11 / 26.2）。下面这一份仍然可以直接下载，能装能用。</p>
     </div>
+    <div class="grid g3" data-reveal>
+      <div class="card" style="display:flex;flex-direction:column">
+        <h3 style="font-size:17px;margin-bottom:6px">MuoniumPlayer v1.4.0（1.8.9）</h3>
+        <p class="muted small" style="margin-bottom:14px;flex:1">文件名 <code>MuoniumPlayer-1.4.0.jar</code>，约 49 MB（46.8 MiB），是 1.8.9 这条线的最后一个版本。</p>
+        <a class="btn btn-primary btn-sm" style="margin-top:auto;align-self:flex-start" href="https://github.com/zihe114514/MuoniumPlayer/releases/download/v1.4.0/MuoniumPlayer-1.4.0.jar" target="_blank" rel="noopener">下载 v1.4.0 jar ↗</a>
+        <p class="muted small" style="margin-top:8px">想要更早的版本或这一版的完整更新日志：<a href="https://github.com/zihe114514/MuoniumPlayer" target="_blank" rel="noopener" style="color:var(--brand-2)">1.8.9 原仓库 ↗</a></p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:17px;margin-bottom:6px">运行要求</h3>
+        <ul class="muted small" style="margin:0;padding-left:18px">
+          <li>Minecraft <b>1.8.9</b> + Forge <b>11.15.1.2318</b></li>
+          <li>Java <b>8</b>（出现字体异常请装最新版的 Java 8）</li>
+          <li>已内置 InputFix：与其它中文输入类 Mod 冲突，二者只能装一个</li>
+          <li>不支持 OptiFine 的「快速渲染」，开着会花屏，请关掉</li>
+          <li>FFmpeg 可选：没装只丢动态封面与少数容器的播放</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:17px;margin-bottom:6px">本站文档讲的不是它</h3>
+        <ul class="muted small" style="margin:0;padding-left:18px">
+          <li>本站其余页面、文档与更新日志都是给<b>新版本线</b>写的；1.8.9 的功能与键位以它自己仓库里的说明为准</li>
+          <li><b>配置不通用</b>：1.8.9 把 <code>muoniumplayer_config.json</code> / <code>_hud.json</code> / <code>_theme.json</code> 放在<b>游戏根目录</b>，新版本全部收进 <code>config/muonium/</code>，字段结构也已经不同</li>
+          <li>两条线的<b>版本号各自独立编号</b>：1.8.9 那边也发过 <code>1.4.0</code>，与新版本的 1.4.x / 1.6.0 不是同一个东西 —— 认 Minecraft 版本，别拿版本号比新旧</li>
+          <li>1.8.9 那份<b>不读新版本的更新清单</b>，装上新版本后不会被更新提示与公告打扰</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted small" style="margin-top:16px">停在 1.8.9 上不会等到修复：这一版已经不再更新，新音源、新歌词样式与「一起听」房间的改动只进新版本线。</p>
   </div>
 </section>
 
