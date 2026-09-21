@@ -29,19 +29,6 @@ MuoniumPlayer 的官方介绍站点 —— 一个让 Minecraft 拥有完整音�
 └── NOTICE                   # 第三方组件声明
 ```
 
-## 本地预览
-
-```bash
-# 任选其一，在仓库根目录执行
-python -m http.server 8123
-npx serve .
-```
-
-然后访问 http://127.0.0.1:8123/
-
-直接双击 `index.html` 也可以浏览，但建议用本地服务器，以免个别浏览器对本地资源的限制影响效果。
-
-## 授权
 
 本项目以 **Apache License 2.0** 授权发布，详见 [LICENSE](LICENSE)；第三方组件声明见 [NOTICE](NOTICE)。
 
