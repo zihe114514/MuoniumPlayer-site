@@ -82,13 +82,14 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
     document.querySelectorAll("[data-reveal]").forEach(function (el) {
-      // 同一父级内按序交错 70ms，最多 6 档 —— 同时动的元素越少越顺
+      // 同一父级内按序交错 70ms（内页首屏跟首页同拍，走 90ms），最多 6 档
       var parent = el.parentElement;
       if (parent) {
         // 老 Safari 不支持 :scope，取不到序号就退化成不交错（不影响显示）
         try {
           var idx = Array.prototype.indexOf.call(parent.querySelectorAll(":scope > [data-reveal]"), el);
-          if (idx > 0) el.style.setProperty("--d", Math.min(idx, 6) * 70 + "ms");
+          var step = (el.closest && el.closest(".sub-hero")) ? 90 : 70;
+          if (idx > 0) el.style.setProperty("--d", Math.min(idx, 6) * step + "ms");
         } catch (e) { /* 忽略 */ }
       }
       io.observe(el);
@@ -348,9 +349,170 @@
     });
   })();
 
-  /* ---------- 磁吸悬停：data-mag，位移上限 6px / 5px ---------- */
+  /* ---------- 歌词样式舞台：点切 + 轮播（首页十种全屏歌词） ---------- */
   (function () {
-    var els = document.querySelectorAll("[data-mag]");
+    var stage = document.getElementById("lxStage");
+    if (!stage) return;
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-lx-tab]"));
+    var dots = document.getElementById("lxDots");
+    var playBtn = document.querySelector("[data-lx-play]");
+    if (!tabs.length) return;
+    var idx = 0, timer = null, hold = 0, playing = !reduceMotion;
+
+    if (dots) {
+      dots.innerHTML = tabs.map(function (t, i) {
+        return "<b" + (i === 0 ? ' class="on"' : "") + "></b>";
+      }).join("");
+    }
+
+    function show(i) {
+      idx = (i + tabs.length) % tabs.length;
+      stage.setAttribute("data-lx", tabs[idx].getAttribute("data-lx-tab"));
+      tabs.forEach(function (t, k) {
+        t.classList.toggle("on", k === idx);
+        t.setAttribute("aria-pressed", k === idx ? "true" : "false");
+      });
+      if (dots) {
+        Array.prototype.forEach.call(dots.children, function (d, k) {
+          d.classList.toggle("on", k === idx);
+        });
+      }
+    }
+    function halt() { if (timer) { clearInterval(timer); timer = null; } }
+    function resume() {
+      halt();
+      if (playing && !hold && !document.hidden) timer = setInterval(function () { show(idx + 1); }, 4600);
+    }
+    function syncBtn() { if (playBtn) playBtn.textContent = playing ? "暂停轮播" : "开始轮播"; }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(i); resume(); });
+    });
+    /* 手停在舞台上就暂停，让人把这一种看完 */
+    stage.addEventListener("mouseenter", function () { hold = 1; halt(); });
+    stage.addEventListener("mouseleave", function () { hold = 0; resume(); });
+    if (playBtn) {
+      playBtn.addEventListener("click", function () { playing = !playing; syncBtn(); resume(); });
+    }
+    document.addEventListener("visibilitychange", resume);
+    syncBtn();
+    resume();
+  })();
+
+  /* ---------- 灵动岛演示台（首页）：7 种样式 × 11 类事件 ---------- */
+  (function () {
+    var bar = document.getElementById("islBar");
+    var scene = document.querySelector(".isl-scene");
+    if (!bar) return;
+    var STYLES = [
+      ["capsule", "经典胶囊"], ["glass", "通透玻璃"], ["compact", "紧凑状态"], ["card", "浮层卡片"],
+      ["notice", "系统通知"], ["focus", "音乐聚焦"], ["liquid", "液态玻璃"]
+    ];
+    var EVENTS = [
+      { i: "↓", t: "正在下载", s: "起风了 · FLAC", m: "62% · 3.4 MB/s", p: 62 },
+      { i: "▶", t: "正在播放", s: "起风了 · 买辣椒也用券", m: "01:12 / 05:26", p: 22 },
+      { i: "♪", t: "音质已切换", s: "超清母带 → 无损 FLAC", m: "2.1 MB/s", p: null },
+      { i: "◐", t: "主题已切换", s: "极光海 · 全套 15 套", m: "1 / 15", p: null },
+      { i: "◉", t: "音量", s: "右 Alt + 滚轮调", m: "78%", p: 78 },
+      { i: "✓", t: "导入歌单成功", s: "网易云 · 132 首", m: "仅存引用", p: null },
+      { i: "⇄", t: "音频转码", s: "OGG → 可播放流", m: "3.1s", p: 44 },
+      { i: "!", t: "播放失败", s: "该音源在当前区域不可用", m: "已记入日志", p: null },
+      { i: "@", t: "账号已登录", s: "网易云 · 扫码", m: "凭据留在本机", p: null },
+      { i: "⟳", t: "最近播放已同步", s: "3 台设备", m: "刚刚", p: null },
+      { i: "◎", t: "一起听", s: "房间 4 人 · 房主在播", m: "延迟 38ms", p: null }
+    ];
+    var sBox = document.getElementById("islStyles");
+    var eBox = document.getElementById("islEvents");
+    var playBtn = document.querySelector("[data-isl-play]");
+    var mergeBtn = document.querySelector("[data-isl-merge]");
+    var player = document.getElementById("islPlayer");
+    var parts = {
+      ico: document.getElementById("islIco"), t: document.getElementById("islT"),
+      s: document.getElementById("islS"), m: document.getElementById("islM"),
+      p: document.getElementById("islP")
+    };
+    var ev = 0, timer = null, hold = 0, playing = !reduceMotion;
+
+    function label(x) { return Array.isArray(x) ? x[1] : x.t; }
+    function chips(box, items, onPick) {
+      if (!box) return [];
+      box.innerHTML = items.map(function (x, i) {
+        return '<button class="chip' + (i === 0 ? " on" : "") + '" type="button">' + label(x) + "</button>";
+      }).join("");
+      return Array.prototype.slice.call(box.children).map(function (el, i) {
+        el.addEventListener("click", function () { onPick(i, el); });
+        return el;
+      });
+    }
+    function mark(list, el) {
+      list.forEach(function (c) { c.classList.toggle("on", c === el); });
+    }
+    function paint() {
+      var e = EVENTS[ev];
+      parts.ico.textContent = e.i;
+      parts.t.textContent = e.t;
+      parts.s.textContent = e.s;
+      parts.m.textContent = e.m;
+      parts.p.style.width = (e.p === null ? 0 : e.p) + "%";
+      parts.p.parentNode.style.display = e.p === null ? "none" : "";
+    }
+    /* 收起 → 换内容 → 展开，模拟真事件弹出来的那一下 */
+    function flash(i) {
+      ev = (i + EVENTS.length) % EVENTS.length;
+      bar.setAttribute("data-open", "0");
+      setTimeout(function () {
+        paint();
+        bar.setAttribute("data-open", "1");
+        bar.classList.remove("bump");
+        void bar.offsetWidth;
+        bar.classList.add("bump");
+        mark(eChips, eChips[ev]);
+      }, reduceMotion ? 0 : 420);
+    }
+    function halt() { if (timer) { clearInterval(timer); timer = null; } }
+    function resume() {
+      halt();
+      if (playing && !hold && !document.hidden) timer = setInterval(function () { flash(ev + 1); }, 3600);
+    }
+    var sChips = chips(sBox, STYLES, function (i, el) {
+      mark(sChips, el);
+      bar.setAttribute("data-st", STYLES[i][0]);
+      bar.setAttribute("data-open", "1");
+    });
+    var eChips = chips(eBox, EVENTS, function (i, el) { flash(i); resume(); });
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        playing = !playing;
+        playBtn.textContent = playing ? "暂停轮播" : "开始轮播";
+        resume();
+      });
+      playBtn.textContent = playing ? "暂停轮播" : "开始轮播";
+    }
+    /* 播放器收起 → 连续动画合进岛，再给一记撞击反馈 */
+    if (mergeBtn && player) {
+      mergeBtn.addEventListener("click", function () {
+        player.classList.add("fly");
+        setTimeout(function () {
+          bar.setAttribute("data-open", "1");
+          bar.classList.remove("bump");
+          void bar.offsetWidth;
+          bar.classList.add("bump");
+        }, 520);
+        setTimeout(function () { player.classList.remove("fly"); }, 1900);
+      });
+    }
+    if (scene) {
+      scene.addEventListener("mouseenter", function () { hold = 1; halt(); });
+      scene.addEventListener("mouseleave", function () { hold = 0; resume(); });
+    }
+    document.addEventListener("visibilitychange", resume);
+    paint();
+    resume();
+  })();
+
+  /* ---------- 磁吸悬停：data-mag 与全站主按钮，位移上限 6px / 5px ---------- */
+  (function () {
+    var els = document.querySelectorAll("[data-mag], .btn-primary");
     if (!els.length || reduceMotion) return;
     if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     /* translate 是独立属性，老 Safari 不支持就不吸，按钮行为完全不变 */

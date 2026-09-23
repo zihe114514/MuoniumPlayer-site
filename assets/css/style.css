@@ -729,12 +729,12 @@ footer{border-top:1px solid var(--stroke);margin-top:60px;padding:56px 0 40px;
 
 /* 磁吸悬停：只写独立的 translate，把 transform 留给按钮自身的上浮 */
 /* transition 整条重列，避免覆盖掉 .btn 原有的 transform / box-shadow 过渡 */
-[data-mag]{
+[data-mag],.btn-primary{
   --magx:0px;--magy:0px;translate:var(--magx) var(--magy);
   transition:translate .5s cubic-bezier(.34,1.56,.64,1),
              transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .2s ease,background .2s ease,border-color .2s ease;
 }
-[data-mag]:hover{transition-duration:.14s,.18s,.2s,.2s,.2s}
+[data-mag]:hover,.btn-primary:hover{transition-duration:.14s,.18s,.2s,.2s,.2s}
 
 /* 悬停缓推（Ken Burns）：外层裁切，图在其内极慢放大 */
 .kb-zoom{overflow:hidden}
@@ -897,6 +897,7 @@ img[data-gl].aty-live{opacity:0}
   html{scroll-behavior:auto}
   /* 缓推与光标不是「变慢」，是该直接没有 */
   .kb-zoom:hover img,.kb-zoom:focus-within img,.cover-art{transform:none}
+  .shot:hover img,.shot:hover video,.cs-qr:hover img,.spon-qr:hover img,.doc-shot:hover img{transform:none}
   .tw-caret{display:none}
   .hero h1 .hl.shine{animation:none;background-position:200% 0,0 0}
 }
@@ -1050,6 +1051,308 @@ img[data-gl].aty-live{opacity:0}
 .support-card p{color:var(--ink-2);font-size:14.5px;line-height:1.75;max-width:560px;margin:0}
 .support-card .sc-act{display:flex;gap:12px;flex-wrap:wrap}
 
+/* ============================================================
+   动效推广 · 卡片缓推挂到全站真图
+   ------------------------------------------------------------
+   首页那套 kb-zoom 原先只挂在首页与下载页的容器上；这里改成让
+   画廊图卡、赞助赞赏码、每页交流群条上的二维码自己认领同一个缓推。
+   文档页的三张配图顺手补了裁剪容器，替换掉原来写在标记里的边框。
+   ============================================================ */
+.cs-qr,.spon-qr{overflow:hidden}
+.shot img,.shot video,.cs-qr img,.spon-qr img,.doc-shot img{
+  transition:transform 1.7s cubic-bezier(.22,1,.36,1)
+}
+.shot:hover img,.shot:hover video,.cs-qr:hover img,.spon-qr:hover img,.doc-shot:hover img{
+  transform:scale(1.05)
+}
+.doc-shot{display:block;margin-top:16px;border:1px solid var(--stroke);
+  border-radius:var(--r);overflow:hidden}
+.doc-shot img{display:block;width:100%;border-radius:0}
+
 @media(max-width:1000px){.wall{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.wall{grid-template-columns:1fr}.wall-shot img{height:150px}}
 
+
+/* ============================================================
+   首页 · 十种全屏歌词的实时舞台
+   ------------------------------------------------------------
+   一套 DOM，十种形态：切换只改 .lx-stage[data-lx] 这个属性。
+   每种的动画只写在自己那组选择器下，所以一切换就从头重播。
+   当前行的每个字 <i> 带 --k（序号）与 --d（弧度位移）供动画取值。
+   歌词文案沿用首页播放器示意里那三句，不新增。
+   ============================================================ */
+.lx{display:grid;grid-template-columns:238px minmax(0,1fr);gap:22px;align-items:start}
+.lx-tabs{display:grid;gap:6px}
+.lx-tab{
+  display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:baseline;
+  border:1px solid var(--stroke);background:var(--panel);border-radius:12px;
+  padding:8px 12px;cursor:pointer;font-family:inherit;text-align:left;transition:.2s;color:var(--ink-2);
+}
+.lx-tab:hover{border-color:var(--stroke-2);color:var(--ink);transform:translateX(2px)}
+.lx-tab i{grid-row:span 2;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink-3);padding-top:3px}
+.lx-tab b{font-size:14.5px;font-weight:600}
+.lx-tab span{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.lx-tab.on{background:var(--brand-soft);border-color:rgba(216,30,79,.5);color:#fff;
+  box-shadow:0 0 0 3px rgba(216,30,79,.1)}
+.lx-tab.on i{color:var(--brand-2)}
+.lx-tab.on span{color:#ffa587}
+
+.lx-stage{
+  position:relative;border:1px solid var(--stroke-2);border-radius:var(--r-lg);overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 50% 118%,rgba(142,124,255,.20),transparent 62%),
+    radial-gradient(90% 70% at 12% -10%,rgba(216,30,79,.16),transparent 60%),
+    linear-gradient(165deg,#12141c,#080a0f 72%);
+  min-height:396px;display:grid;place-items:center;padding:44px 26px;box-shadow:var(--shadow)
+}
+.lx-stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:radial-gradient(72% 62% at 50% 50%,#000,transparent 82%);
+  -webkit-mask-image:radial-gradient(72% 62% at 50% 50%,#000,transparent 82%);
+}
+.lx-tag,.lx-name{position:absolute;top:14px;font-size:11.5px;color:var(--ink-3);z-index:2}
+.lx-tag{left:16px;font-family:var(--mono);letter-spacing:.06em}
+.lx-name{right:16px}
+.lx-list{position:relative;z-index:1;display:grid;gap:16px;justify-items:center;
+  width:100%;max-width:640px;text-align:center}
+.lx-list p{margin:0;font-size:16.5px;color:rgba(255,255,255,.26);letter-spacing:.03em;white-space:nowrap}
+.lx-list .lx-cur{position:relative;font-weight:700;font-size:27px;color:#fff;letter-spacing:.04em}
+.lx-cur i{font-style:normal;display:inline-block;will-change:transform,opacity}
+.lx-fn,.lx-alt{display:none}
+
+/* 01 逐行滚动 —— 整列柔和上下漂移，当前行放大 */
+.lx-stage[data-lx="scroll"] .lx-list{animation:lxRoll 9s ease-in-out infinite}
+.lx-stage[data-lx="scroll"] .lx-cur{font-size:30px}
+@keyframes lxRoll{0%,100%{transform:translateY(0)}30%{transform:translateY(-16px)}65%{transform:translateY(12px)}}
+
+/* 02 律动词云 · 心象 —— 逐字填涂，六槽调色板轮着上色 */
+.lx-stage[data-lx="word"] .lx-cur i{color:rgba(255,255,255,.24);
+  animation:lxWord 4.6s linear infinite;animation-delay:calc(var(--k)*.17s)}
+.lx-stage[data-lx="word"] .lx-cur i:nth-child(6n+1){--c:#ff7848}
+.lx-stage[data-lx="word"] .lx-cur i:nth-child(6n+2){--c:#d81e3a}
+.lx-stage[data-lx="word"] .lx-cur i:nth-child(6n+3){--c:#8e7cff}
+.lx-stage[data-lx="word"] .lx-cur i:nth-child(6n+4){--c:#5fd0e6}
+.lx-stage[data-lx="word"] .lx-cur i:nth-child(6n+5){--c:#ffb56b}
+.lx-stage[data-lx="word"] .lx-cur i:nth-child(6n){--c:#7ee0a8}
+@keyframes lxWord{0%,10%{color:rgba(255,255,255,.24);transform:none}
+  26%,72%{color:var(--c);transform:translateY(-3px);text-shadow:0 0 22px rgba(255,255,255,.22)}
+  92%,100%{color:rgba(255,255,255,.24);transform:none}}
+
+/* 03 浮名 —— 歌名浮在后排，字一个个飘起来 */
+.lx-stage[data-lx="float"] .lx-fn{display:block;order:-1;margin-bottom:6px;
+  font-size:clamp(26px,4.4vw,40px);font-weight:700;letter-spacing:-.03em;
+  color:rgba(255,255,255,.12);animation:lxBob 5.5s ease-in-out infinite}
+.lx-stage[data-lx="float"] .lx-cur i{animation:lxFloat 4.2s ease-in-out infinite;
+  animation-delay:calc(var(--k)*.12s)}
+@keyframes lxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes lxFloat{0%,100%{transform:translateY(6px);opacity:.45}45%{transform:translateY(-6px);opacity:1}}
+
+/* 04 流光 —— 一条光带扫过当前行 */
+.lx-stage[data-lx="glow"] .lx-cur{color:rgba(255,255,255,.42)}
+.lx-stage[data-lx="glow"] .lx-cur::after{
+  content:attr(data-text);position:absolute;left:0;right:0;top:0;
+  background:linear-gradient(100deg,transparent 34%,#fff 50%,transparent 66%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:220% 100%;animation:lxSweep 3.4s ease-in-out infinite;
+  filter:drop-shadow(0 0 18px rgba(255,180,120,.6))}
+@keyframes lxSweep{0%{background-position:210% 0}70%,100%{background-position:-110% 0}}
+
+/* 05 云阶 —— 每个字按序号递进抬一层 */
+.lx-stage[data-lx="stair"] .lx-cur{display:inline-flex;align-items:flex-end;gap:1px}
+.lx-stage[data-lx="stair"] .lx-cur i{transform:translateY(calc(var(--k) * -5px));
+  animation:lxStair 3.8s ease-in-out infinite;animation-delay:calc(var(--k)*.1s)}
+@keyframes lxStair{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* 06 群唱 —— 主唱居中，前后两行像和声一样往两侧展开 */
+.lx-stage[data-lx="group"] .lx-list{gap:10px}
+.lx-stage[data-lx="group"] .lx-cur{animation:lxLead 5s ease-in-out infinite}
+.lx-stage[data-lx="group"] .lx-prev{color:rgba(95,208,230,.5);animation:lxBack 5s ease-in-out infinite}
+.lx-stage[data-lx="group"] .lx-next{color:rgba(142,124,255,.5);animation:lxBack2 5s ease-in-out infinite}
+.lx-stage[data-lx="group"] .lx-alt{display:block;color:rgba(255,120,72,.45);font-size:14px}
+@keyframes lxLead{0%,100%{transform:none}50%{transform:scale(1.05)}}
+@keyframes lxBack{0%,100%{transform:translateX(0)}50%{transform:translateX(-40px)}}
+@keyframes lxBack2{0%,100%{transform:translateX(0)}50%{transform:translateX(40px)}}
+
+/* 07 倾诉 —— 当前行装进气泡，带 emoji 前缀 */
+.lx-stage[data-lx="bubble"] .lx-cur{padding:14px 24px;border-radius:22px 22px 22px 6px;
+  background:linear-gradient(120deg,rgba(216,30,79,.24),rgba(255,120,72,.16));
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px rgba(0,0,0,.4);
+  font-size:22px;animation:lxPop 5s ease-in-out infinite}
+.lx-stage[data-lx="bubble"] .lx-cur::before{content:"🎧 ";font-size:.8em}
+.lx-stage[data-lx="bubble"] .lx-prev,.lx-stage[data-lx="bubble"] .lx-next{opacity:.32;font-size:14px}
+@keyframes lxPop{0%,100%{transform:scale(.97);border-radius:22px 22px 22px 6px}
+  40%{transform:scale(1);border-radius:22px}}
+
+/* 08 镜台 —— 当前行下面接一份倒影 */
+.lx-stage[data-lx="mirror"] .lx-cur::after{
+  content:attr(data-text);position:absolute;left:0;right:0;top:100%;
+  transform:scaleY(-1);color:#fff;
+  -webkit-mask-image:linear-gradient(#000,transparent 76%);
+  mask-image:linear-gradient(#000,transparent 76%);
+  animation:lxMirror 5.2s ease-in-out infinite}
+.lx-stage[data-lx="mirror"] .lx-next{visibility:hidden}
+@keyframes lxMirror{0%,100%{opacity:.16}50%{opacity:.42}}
+
+/* 09 时计 —— 字沿摆弧排开，整行像钟摆一样晃 */
+.lx-stage[data-lx="clock"] .lx-cur{display:inline-flex;align-items:center;
+  transform-origin:50% -80px;animation:lxTick 4.4s ease-in-out infinite}
+.lx-stage[data-lx="clock"] .lx-cur i{transform:translateY(calc(var(--d) * 1px))}
+@keyframes lxTick{0%,100%{transform:rotate(-4.5deg)}50%{transform:rotate(4.5deg)}}
+
+/* 10 苹果 —— 大字居中，卡拉 OK 填涂，前后行推远压暗 */
+.lx-stage[data-lx="apple"] .lx-list{gap:34px}
+.lx-stage[data-lx="apple"] .lx-cur{font-size:34px;letter-spacing:-.01em;color:transparent;
+  background:linear-gradient(90deg,#fff 0,#fff 44%,rgba(255,255,255,.2) 44%);
+  -webkit-background-clip:text;background-clip:text;background-size:230% 100%;
+  animation:lxKar 5.4s ease-in-out infinite}
+.lx-stage[data-lx="apple"] .lx-prev,.lx-stage[data-lx="apple"] .lx-next{opacity:.18;transform:scale(.9)}
+@keyframes lxKar{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+
+/* 控制条 */
+.lx-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.lx-dots{display:flex;gap:6px;margin-right:auto}
+.lx-dots b{width:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.16);transition:.25s}
+.lx-dots b.on{background:var(--grad);width:34px}
+
+/* 舞台底下的佐证：真录屏 + 设置面板真图 */
+.lx-proof{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;margin-top:22px}
+.lx-proof>div{display:grid;gap:12px;align-content:start}
+.lx-proof .cap{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.lx-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lx-mini figure{margin:0;border:1px solid var(--stroke);border-radius:14px;overflow:hidden;
+  background:var(--panel);transition:.25s}
+.lx-mini figure:hover{border-color:var(--stroke-2);transform:translateY(-3px)}
+.lx-mini img{width:100%;height:106px;object-fit:cover;object-position:top left;display:block;background:#000}
+.lx-mini figcaption{padding:8px 11px;font-size:12px;color:var(--ink-3);line-height:1.5}
+
+@media(max-width:1000px){
+  .lx{grid-template-columns:1fr}
+  .lx-tabs{grid-template-columns:repeat(2,1fr)}
+  .lx-proof{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .lx-tabs{grid-template-columns:1fr}
+  .lx-stage{min-height:300px;padding:34px 12px}
+  .lx-cur{font-size:20px}
+  .lx-mini{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .lx-stage *,.lx-stage{animation:none!important}
+  .lx-stage[data-lx="word"] .lx-cur i{color:var(--c)}
+  .lx-stage[data-lx="glow"] .lx-cur::after,
+  .lx-stage[data-lx="apple"] .lx-cur{background-position:0 0}
+}
+
+/* ============================================================
+   首页 · 灵动岛演示台
+   ------------------------------------------------------------
+   一个岛上挂两套状态：data-st 选 7 种样式，内容按 11 类事件换。
+   展开/收起走 data-open，样式差异全在 CSS 里，JS 只改属性。
+   ============================================================ */
+.isl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.isl-panel{display:grid;gap:18px;align-content:start}
+.isl-panel .shot{margin:0}
+.isl-grp .lb{margin-bottom:10px}
+.isl-grp .chip{padding:8px 14px;font-size:14px}
+.isl-ctl{display:flex;gap:10px;flex-wrap:wrap}
+
+/* 假游戏画面：底 + 网格 + 快捷栏，给岛一个「在游戏里」的上下文 */
+.isl-scene{border:1px solid var(--stroke-2);border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--shadow);background:#07090d}
+.isl-game{position:relative;min-height:430px;padding:18px;
+  background:
+    radial-gradient(90% 60% at 50% 0%,rgba(95,208,230,.10),transparent 60%),
+    linear-gradient(180deg,#141a24 0%,#0d1117 44%,#151a15 50%,#0c100a 100%)}
+.isl-game::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:34px 34px}
+.isl-hud{position:absolute;left:16px;bottom:24px;font-family:var(--mono);font-size:11.5px;
+  color:rgba(255,255,255,.42);letter-spacing:.04em;z-index:1}
+.isl-hot{position:absolute;right:18px;bottom:18px;display:flex;gap:3px;z-index:1}
+.isl-hot i{width:32px;height:32px;border-radius:5px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14)}
+.isl-hot i:nth-child(5){border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
+
+/* 岛本体 */
+.isl-bar{
+  position:relative;z-index:3;margin:0 auto;display:flex;align-items:center;gap:10px;
+  background:rgba(6,8,12,.92);border:1px solid rgba(255,255,255,.1);border-radius:999px;
+  padding:9px 15px;max-width:340px;color:#fff;overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.55);
+  transition:max-width .5s cubic-bezier(.22,1,.36,1),padding .5s cubic-bezier(.22,1,.36,1),
+            border-radius .5s ease,background .4s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.isl-bar[data-open="0"]{max-width:104px;padding:9px 13px}
+.isl-bar[data-open="0"] .isl-txt,.isl-bar[data-open="0"] .isl-m,
+.isl-bar[data-open="0"] .isl-p{opacity:0}
+.isl-txt{transition:opacity .28s ease}
+.isl-art{width:26px;height:26px;border-radius:8px;flex:none;background:var(--grad);
+  box-shadow:0 4px 12px rgba(216,30,79,.4)}
+.isl-ico{font-size:14px;line-height:1;flex:none;width:18px;text-align:center}
+.isl-txt{display:grid;gap:1px;min-width:0}
+.isl-t{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isl-s{font-size:11.5px;color:rgba(255,255,255,.55);font-style:normal;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+.isl-m{font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.6);margin-left:auto;
+  padding-left:8px;white-space:nowrap;transition:opacity .3s}
+.isl-p{position:absolute;left:0;right:0;bottom:0;height:2.5px;background:rgba(255,255,255,.12);
+  transition:opacity .3s}
+.isl-p i{display:block;height:100%;width:0;background:var(--grad);transition:width .6s ease}
+.isl-eq{display:flex;align-items:flex-end;gap:2px;height:14px;flex:none;margin-left:auto}
+.isl-eq i{width:2.5px;border-radius:2px;background:var(--brand-2);height:70%;
+  animation:eq 1s ease-in-out infinite}
+.isl-eq i:nth-child(1){height:60%}
+.isl-eq i:nth-child(2){height:100%;animation-delay:.15s}
+.isl-eq i:nth-child(3){height:45%;animation-delay:.3s}
+.isl-eq i:nth-child(4){height:80%;animation-delay:.45s}
+
+/* 7 种样式 */
+.isl-bar[data-st="capsule"]{max-width:300px}
+.isl-bar[data-st="glass"]{background:rgba(255,255,255,.1);backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);border-color:rgba(255,255,255,.22)}
+.isl-bar[data-st="compact"]{max-width:268px;padding:7px 12px}
+.isl-bar[data-st="compact"] .isl-art{width:20px;height:20px;border-radius:6px}
+.isl-bar[data-st="compact"] .isl-s{display:none}
+.isl-bar[data-st="compact"] .isl-t{font-size:12.5px}
+.isl-bar[data-st="card"]{max-width:372px;border-radius:20px;padding:13px 16px;align-items:flex-start;
+  background:rgba(10,12,18,.95)}
+.isl-bar[data-st="card"] .isl-p{position:static;height:3px;border-radius:3px;margin-top:9px}
+.isl-bar[data-st="card"] .isl-art{width:34px;height:34px;border-radius:10px}
+.isl-bar[data-st="notice"]{max-width:344px;border-radius:14px;border-left:3px solid var(--brand);
+  background:rgba(14,16,22,.96);align-items:center}
+.isl-bar[data-st="focus"]{max-width:392px;gap:12px;padding:12px 16px}
+.isl-bar[data-st="focus"] .isl-art{width:40px;height:40px;border-radius:12px}
+.isl-bar[data-st="focus"] .isl-t{font-size:15px}
+.isl-bar[data-st="focus"] .isl-p{position:static;height:3px;border-radius:3px;margin-top:8px}
+.isl-bar[data-st="liquid"]{background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.05));
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  border-color:rgba(255,255,255,.3);border-radius:26px;max-width:352px;
+  box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* 展开 / 撞击 / 播放器合入 */
+.isl-bar.bump{animation:islBump .62s cubic-bezier(.22,1,.36,1)}
+@keyframes islBump{0%{transform:scale(1)}22%{transform:scale(1.09,.9)}
+  46%{transform:scale(.96,1.05)}70%{transform:scale(1.02,.98)}100%{transform:scale(1)}}
+.isl-player{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);z-index:2;
+  display:flex;align-items:center;gap:11px;width:266px;padding:11px 14px;border-radius:16px;
+  background:rgba(8,10,15,.9);border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .78s cubic-bezier(.5,-.1,.3,1.2),
+  opacity .5s ease}
+.isl-player .pa{width:34px;height:34px;border-radius:10px;background:var(--grad);flex:none}
+.isl-player .pn{display:grid;gap:2px;min-width:0}
+.isl-player .pt{display:block;font-size:12.5px;color:rgba(255,255,255,.82);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isl-player .ps{display:block;font-size:11px;color:rgba(255,255,255,.45)}
+.isl-player.fly{transform:translateX(-50%) translateY(-262px) scale(.16);opacity:0}
+
+@media(max-width:1000px){.isl{grid-template-columns:1fr}}
+@media(max-width:640px){.isl-game{min-height:380px}.isl-player{width:216px}.isl-hud{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .isl-bar,.isl-player{transition:none}
+  .isl-bar.bump{animation:none}
+  .isl-eq i{animation:none}
+  .isl-player.fly{transform:translateX(-50%) translateY(-262px)}
+}
