@@ -64,9 +64,8 @@ function get(url, bin) {
     '   ------------------------------------------------------------\n' +
     '   来源：Google Fonts 可变字重区间 400..700，按 unicode-range 切成 ' + out.length + ' 片，\n' +
     '   文件在 assets/fonts/noto-sans-sc/。浏览器只会下页面真正用到的那几片。\n' +
-    '   重新生成：node .workbuddy/tmp/fetch-font.cjs\n' +
-    '   只喂 style.css 的 --font 正文栈；标题的 --font-display 与等宽 --mono 不走这里，\n' +
-    '   政务主题（gov.css 自带雅黑/黑体/宋体）也不引用这个文件。\n' +
+    '   重新生成：node tools/fetch-noto.cjs\n' +
+    '   只喂 style.css 的 --font 正文栈；标题的 --font-display 与等宽 --mono 不走这里。\n' +
     '   ============================================================ */\n\n';
   const body = out.map(o =>
     '@font-face{\n' +

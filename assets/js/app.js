@@ -324,8 +324,6 @@
       /* 减少动效：留静态整句（第一个词已在 HTML 里），把光标撤掉 */
       if (reduceMotion) { if (caret) host.removeChild(caret); return; }
       var i = 0, n = 0, deleting = false, timer = null;
-      var html = document.documentElement;
-      function govOn() { return html.getAttribute("data-gov") === "on"; }
       function step() {
         var w = words[i];
         n += deleting ? -1 : 1;
@@ -337,7 +335,7 @@
         timer = setTimeout(step, wait);
       }
       function start() {
-        if (timer || govOn()) return;
+        if (timer) return;
         n = 0; deleting = false;
         el.textContent = "";
         step();
@@ -347,11 +345,6 @@
       document.addEventListener("visibilitychange", function () {
         if (document.hidden) stop(); else start();
       });
-      /* 政务版是「静态版」：切进去就停在完整的第一句，切出来再继续 */
-      new MutationObserver(function () {
-        if (govOn()) { stop(); el.textContent = words[0]; }
-        else { start(); }
-      }).observe(html, { attributes: true, attributeFilter: ["data-gov"] });
     });
   })();
 
