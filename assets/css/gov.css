@@ -308,9 +308,7 @@ html[data-gov="on"] .faq details,
 html[data-gov="on"] .comm-main,
 html[data-gov="on"] .comm-qr,
 html[data-gov="on"] .comm-strip,
-html[data-gov="on"] .dev2,
-html[data-gov="on"] .dev-flow-step,
-html[data-gov="on"] .dev-contact-card{
+html[data-gov="on"] .spon-qr{
   background:#fff !important;
   border:1px solid #d6dde5 !important;
   border-radius:0 !important;
@@ -319,17 +317,13 @@ html[data-gov="on"] .dev-contact-card{
 }
 html[data-gov="on"] .card:hover,
 html[data-gov="on"] .shot:hover,
-html[data-gov="on"] .dev2:hover,
-html[data-gov="on"] .dev-flow-step:hover,
-html[data-gov="on"] .dev-contact-card:hover{
+html[data-gov="on"] .spon-qr:hover{
   border-color:#0a5ca8 !important;
   box-shadow:0 2px 8px rgba(10,92,168,.12) !important;
 }
 html[data-gov="on"] .card::after,
 html[data-gov="on"] .mtx .v::after,
 html[data-gov="on"] .style-tile::after,
-html[data-gov="on"] .dev2::before,
-html[data-gov="on"] .dev2::after,
 html[data-gov="on"] .comm-main::after{display:none !important}
 
 html[data-gov="on"] h1,
@@ -347,8 +341,7 @@ html[data-gov="on"] .pill,
 html[data-gov="on"] .tag,
 html[data-gov="on"] .vs .tag,
 html[data-gov="on"] .chip,
-html[data-gov="on"] .theme-chip,
-html[data-gov="on"] .dev2-tag{
+html[data-gov="on"] .theme-chip{
   border-radius:0 !important;
   background:#e9f2fb !important;
   border:1px solid #b7c3d0 !important;
@@ -445,7 +438,7 @@ html[data-gov="on"] .copy-btn:hover{background:#eef5fd;color:#c8161d}
 /* ============================================================
    9. Hero 区
    ============================================================ */
-/* 各页 h1 容器不统一（.hero / .sub-hero / .dev-hero / 普通 section），
+/* 各页 h1 容器不统一（.hero / .sub-hero / 普通 section），
    先统一底色，再让具体容器覆盖 */
 html[data-gov="on"] h1{color:#0a5ca8;font-family:var(--font-display)}
 html[data-gov="on"] .hero,
@@ -569,60 +562,16 @@ html[data-gov="on"] .clog-note{
 }
 html[data-gov="on"] .clog-note b{color:#c8161d}
 
-/* 开发者页 */
-html[data-gov="on"] .dev-page .nav{background:#fff;backdrop-filter:none}
-html[data-gov="on"] .dev-hero{
-  background:linear-gradient(180deg,#e9f2fb,#fff) !important;
-  padding:34px 0 30px;
+/* 开发者页：作者卡走 .twin、项目卡走 .card，两组的覆盖都已经在别处给了；
+   这一页唯一的新组件是赞助区。 */
+html[data-gov="on"] .spon-qr img{border-radius:0;background:#fff}
+html[data-gov="on"] .spon-qr.is-empty .spon-empty{
+  border:1px dashed #b7c3d0;border-radius:0;color:#4a5768;
 }
-html[data-gov="on"] .dev-hero::before{display:none}
-html[data-gov="on"] .dev-hero-title{color:#0a5ca8;font-family:var(--font-display)}
-html[data-gov="on"] .dev-hero-word--alt,
-html[data-gov="on"] .dev-hero-line--alt{
-  background:none !important;-webkit-background-clip:border-box !important;
-  background-clip:border-box !important;
-  color:#c8161d !important;-webkit-text-fill-color:#c8161d !important;
-}
-html[data-gov="on"] .dev-hero-tag{
-  border:1px solid #b7c3d0;background:#fff;color:#0a5ca8;border-radius:0;
-}
-html[data-gov="on"] .dev-hero-tag::before{background:#c8161d;border-radius:0}
-html[data-gov="on"] .dev-stat-n{color:#c8161d}
-html[data-gov="on"] .dev-stat-n::after{background:#c8161d;border-radius:0}
-html[data-gov="on"] .dev-hero-marquee-track{border-color:#d6dde5;color:#7a8695}
-html[data-gov="on"] .dev-hero-dot{color:#c8161d}
-html[data-gov="on"] .dev-h2{color:#0a5ca8}
-html[data-gov="on"] .dev2:nth-child(n){--accent:#0a5ca8;--accent-soft:#e9f2fb}
-html[data-gov="on"] .dev2-avatar{border-radius:0 !important}
-html[data-gov="on"] .dev2-avatar--h,
-html[data-gov="on"] .dev2-avatar--y,
-html[data-gov="on"] .dev2-avatar--n{
-  background:linear-gradient(180deg,#1a6fbf,#0a5ca8) !important;
-  color:#fff;
-}
-html[data-gov="on"] .dev2-mark{color:#c8161d}
-html[data-gov="on"] .dev2-link{
-  border-radius:0;background:#fff;border:1px solid #d6dde5;color:#3c4a5a;
-}
-html[data-gov="on"] .dev2-link:hover{
-  background:#eef5fd;border-color:#0a5ca8;color:#0a5ca8;
-}
-html[data-gov="on"] .dev2-name{color:#0a5ca8}
-html[data-gov="on"] .dev2-bio{border-top:1px dashed #d6dde5;color:#3c4a5a}
-html[data-gov="on"] .dev-flow{background:#f7fafd !important;border-top:1px solid #d6dde5}
-html[data-gov="on"] .dev-flow-step--full{
-  background:#eef5fd !important;border-color:#0a5ca8 !important;
-}
-html[data-gov="on"] .dev-flow-num{background:#fff;color:#c8161d}
-html[data-gov="on"] .dev-note{
-  background:#eef5fd !important;border:1px solid #b7c3d0 !important;border-radius:0 !important;
-}
-html[data-gov="on"] .dev-note-mark{background:#c8161d;color:#fff;border-radius:0}
-html[data-gov="on"] .dev-contact{border-top:1px solid #d6dde5}
-html[data-gov="on"] .dev-contact-icon{background:#e9f2fb;color:#0a5ca8;border-radius:0}
-html[data-gov="on"] .dev-contact-card a{color:#0a5ca8;border-bottom:1px solid #b7c3d0}
-html[data-gov="on"] .dev-sign{border-top:1px dashed #d6dde5;color:#7a8695}
-html[data-gov="on"] .dev-sign-heart{color:#c8161d}
+html[data-gov="on"] .spon-empty-mark{color:#c8161d;opacity:1}
+html[data-gov="on"] .spon-list li{border-left:2px solid #c8161d;color:#3c4a5a}
+html[data-gov="on"] .spon-list b{color:#1f2328}
+html[data-gov="on"] .spon-cta .btn-ghost{background:#fff;border-color:#b7c3d0;color:#0a5ca8}
 
 /* 交流群 */
 html[data-gov="on"] .comm-main::before{display:none}
