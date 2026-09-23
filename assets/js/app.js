@@ -177,43 +177,45 @@
       var b = D.get(state.mc, state.loader);
       if (!b) { card.innerHTML = ""; return; }
       var req = b.requires.map(function (r) {
-        return '<li><div class="n"><span>' + r.name + '</span><em>&ge; ' + r.min + '</em></div>' +
-          (r.url ? '<a href="' + r.url + '" target="_blank" rel="noopener">下载 / 说明 &rarr;</a>' : '') +
-          '</li>';
-      }).join("");
+        var txt = r.name + (r.min ? " " + r.min : "");
+        return r.url
+          ? '<a class="lk" href="' + r.url + '" target="_blank" rel="noopener">' + txt + '</a>'
+          : '<span>' + txt + '</span>';
+      }).join('');
 
       card.innerHTML =
-        '<div class="dl-top">' +
-          '<div>' +
-            '<h3>MuoniumPlayer ' + D.version + '</h3>' +
-            '<div class="file" id="dlFile">' + b.file + '</div>' +
-          '</div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
-            '<button class="copy-btn" data-copy="#dlFile">复制文件名</button>' +
-            '<a class="btn btn-primary btn-sm" href="' + b.url + '" target="_blank" rel="noopener">' + ico("mcmod") + 'MC 百科 <span class="ar">&rarr;</span></a>' +
-            '<a class="btn btn-ghost btn-sm" href="https://pan.quark.cn/s/8b69a95da26c" target="_blank" rel="noopener">' + ico("quark") + '夸克网盘</a>' +
-            '<a class="btn btn-ghost btn-sm" href="https://pan.baidu.com/s/5sHxOzLDNkoFuY-Brygkd_g" target="_blank" rel="noopener">' + ico("baidu-pan") + '百度网盘</a>' +
-            '<a class="btn btn-ghost btn-sm" href="https://pan.xunlei.com/s/VP0Cn_N7KwlvOXqeCY-Td3G5A1?pwd=mfhp#" target="_blank" rel="noopener">' + ico("xunlei") + '迅雷网盘</a>' +
-          '</div>' +
+        '<div class="dl-line">' +
+          '<a class="btn btn-primary" href="' + b.url + '" target="_blank" rel="noopener">' +
+            ico("mcmod") + '进 MC 百科取包 <span class="ar">→</span></a>' +
+          '<code class="dl-file" id="dlFile">' + b.file + '</code>' +
+          '<button class="copy-btn" type="button" data-copy="#dlFile">复制文件名</button>' +
         '</div>' +
-        '<div class="dl-body">' +
-          '<div class="kv">' +
-            '<div><span>Minecraft</span><b>' + b.mc + '</b></div>' +
-            '<div><span>加载器</span><b>' + b.loaderName + '</b></div>' +
-            '<div><span>需要 Java</span><b>' + b.java + '</b></div>' +
-            '<div><span>文件大小</span><b>' + b.size + '</b></div>' +
-            '<div><span>平台</span><b>Windows x64</b></div>' +
-            '<div><span>发布形式</span><b>多渠道下载</b></div>' +
-          '</div>' +
-          '<div class="req">' +
-            '<h4>必需前置（缺一个就启动失败）</h4>' +
-            '<ul>' + req + '</ul>' +
-          '</div>' +
+        '<div class="pills">' +
+          '<span class="pill">Minecraft ' + b.mc + '</span>' +
+          '<span class="pill">' + b.loaderName + '</span>' +
+          '<span class="pill">Java ' + b.java + '</span>' +
+          '<span class="pill">' + b.size + '</span>' +
+          '<span class="pill">Windows x64</span>' +
+          '<span class="pill">纯客户端 · 服务器不用装</span>' +
         '</div>' +
-        '<div class="dl-note"><b>认准文件名里的 MC 版本号。</b> ' +
-          '1.21.1 与 1.21.11 只差一个字符，装错不会工作。' +
-          '在 <a href="' + b.url + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">MC百科</a> 或上方任一网盘渠道' +
-          '取对应文件后放进 <code>.minecraft/mods/</code> 即可 —— 主 Mod 是纯客户端的，服务器不用装。' +
+        '<div class="dl-line">' +
+          '<span class="lb">镜像</span>' +
+          '<a class="btn btn-ghost btn-sm" href="https://pan.xunlei.com/s/VP0Cn_N7KwlvOXqeCY-Td3G5A1?pwd=mfhp#" target="_blank" rel="noopener">' + ico("xunlei") + '迅雷网盘</a>' +
+          '<a class="btn btn-ghost btn-sm" href="https://pan.baidu.com/s/5sHxOzLDNkoFuY-Brygkd_g" target="_blank" rel="noopener">' + ico("baidu-pan") + '百度网盘</a>' +
+          '<a class="btn btn-ghost btn-sm" href="https://pan.quark.cn/s/8b69a95da26c" target="_blank" rel="noopener">' + ico("quark") + '夸克网盘</a>' +
+          '<button class="copy-btn" type="button" data-copy="" data-copy-text="mfhp">迅雷提取码 mfhp</button>' +
+          '<span class="dl-hint">主发在 MC 百科，三个网盘是镜像，四个地方同一份 jar</span>' +
+        '</div>' +
+        '<div class="dl-block">' +
+          '<div class="lb">必须的前置</div>' +
+          '<div class="dl-reqs">' + req + '</div>' +
+          '<div class="dl-hint">Kotlin 前置不再随 Mod 打包 —— 缺任意一项的表现是游戏直接启动失败。</div>' +
+        '</div>' +
+        '<div class="dl-block">' +
+          '<div class="lb">装法</div>' +
+          '<div class="dl-how">把 jar 丢进 <code>.minecraft/mods/</code>，启动游戏跟着设置向导走，' +
+            '进游戏按 <kbd>右 Shift</kbd> 打开播放器。主 Mod 是纯客户端的，联机时对面只要有房间组件，不用求服主 —— ' +
+            '<a class="lk" href="docs.html#getting-started">完整安装与上手</a></div>' +
         '</div>';
     }
 

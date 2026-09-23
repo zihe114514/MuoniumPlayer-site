@@ -303,7 +303,6 @@ html[data-gov="on"] .shot,
 html[data-gov="on"] .legal .box,
 html[data-gov="on"] .dl-card,
 html[data-gov="on"] .vs .col,
-html[data-gov="on"] .req li,
 html[data-gov="on"] .faq details,
 html[data-gov="on"] .comm-main,
 html[data-gov="on"] .comm-qr,
@@ -391,13 +390,6 @@ html[data-gov="on"] .warn{
   padding:12px 16px;
 }
 html[data-gov="on"] .warn b{color:#c8161d !important}
-html[data-gov="on"] .dl-note{
-  border:1px solid #b7c3d0 !important;
-  background:#eef5fd !important;
-  border-radius:0 !important;
-  color:#3c4a5a !important;
-}
-html[data-gov="on"] .dl-note b{color:#0a5ca8 !important}
 
 /* ============================================================
    8. 按钮
@@ -602,14 +594,15 @@ html[data-gov="on"] .lightbox{background:rgba(15,23,32,.9)}
 html[data-gov="on"] .lightbox img{border-radius:0;border:1px solid #b7c3d0}
 
 /* 下载页 */
-html[data-gov="on"] .dl-top{
-  background:linear-gradient(180deg,#eef5fd,#e2edf9) !important;
-  border-bottom:1px solid #d6dde5 !important;
-}
-html[data-gov="on"] .dl-top .file{color:#c8161d}
-html[data-gov="on"] .kv div{border-bottom:1px dashed #d6dde5}
-html[data-gov="on"] .req h4{color:#0a5ca8}
-html[data-gov="on"] .req li a{color:#0a5ca8}
+html[data-gov="on"] .dl-card{background-image:none !important}
+html[data-gov="on"] .dl-line .btn-ghost{background:#fff;border-color:#b7c3d0;color:#0a5ca8}
+html[data-gov="on"] .btn-ico{border-radius:0}
+html[data-gov="on"] .dl-file{color:#c8161d}
+html[data-gov="on"] .dl-block{border-top:1px dashed #d6dde5}
+html[data-gov="on"] .dl-reqs a{color:#0a5ca8}
+html[data-gov="on"] .dl-reqs a::before{background:#8a97a6}
+html[data-gov="on"] .shortlist li::before{background:#c8161d}
+html[data-gov="on"] .oc-head h3{color:#0a5ca8}
 
 /* ============================================================
    11. 页脚 + 备案信息
@@ -766,8 +759,6 @@ html[data-gov="on"] [data-mag]{translate:none !important}
 html[data-gov="on"] .kb-zoom img{transition:none !important}
 html[data-gov="on"] .kb-zoom:hover img,html[data-gov="on"] .kb-zoom:focus-within img{transform:none !important}
 /* 下载页渠道卡与作者头像：政务主题下改成方角、浅底 */
-html[data-gov="on"] .chan-ico{border-radius:0;background:#fff;border-color:#d6dde5}
-html[data-gov="on"] .chan-code{border-radius:0;background:#f4f8fc;border-color:#d6dde5}
 html[data-gov="on"] .twin-av{border-radius:0;border-color:#b7c3d0}
 html[data-gov="on"] .factlist li{border-left-color:#c8161d}
 /* 赞助感谢榜：政务主题下方角、浅底 */
