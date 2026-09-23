@@ -976,3 +976,45 @@ img[data-gl].aty-live{opacity:0}
   .twin::before{left:20px}
   .vlist li a{margin-left:0}
 }
+
+/* ============================================================
+   下载页 · 渠道卡 / 并列清单 / 作者头像
+   ------------------------------------------------------------
+   渠道卡的底板用 .card，这里只补一行图标 + 名字 + 一句说明 + 一个入口。
+   图标是各服务自己的应用图标，已经落到 assets/img/brands/ 本地引用。
+   ============================================================ */
+.chans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.chan{display:flex;flex-direction:column;gap:12px}
+.chan-top{display:flex;align-items:center;gap:12px}
+.chan-ico{
+  width:42px;height:42px;flex:none;border-radius:11px;object-fit:contain;
+  background:rgba(255,255,255,.05);border:1px solid var(--stroke);
+}
+.chan-name{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.chan-role{font-size:12px;color:var(--ink-3);margin-top:2px}
+.chan p{font-size:13.5px;color:var(--ink-2);line-height:1.7;flex:1;margin:0}
+.chan .btn{align-self:flex-start}
+.chan-code-row{display:flex;align-items:center;gap:10px}
+.chan-code{
+  font-size:12.5px;color:var(--ink-2);border:1px dashed var(--stroke-2);border-radius:8px;
+  padding:4px 10px;background:rgba(255,255,255,.04);
+}
+.chan-code b{font-family:var(--mono);color:var(--ink);letter-spacing:.08em}
+
+/* 渠道名字前的小图：用在结果卡的按钮里 */
+.btn-ico{width:17px;height:17px;flex:none;border-radius:4px;object-fit:contain}
+
+/* 一条一项：标题 + 说明，用在可选组件与 1.8.9 的注意项 */
+.factlist{list-style:none;display:grid;gap:14px;margin:0;padding:0}
+.factlist li{padding-left:15px;border-left:2px solid var(--brand)}
+.factlist b{display:block;font-size:14.5px;margin-bottom:2px}
+.factlist span{font-size:13.5px;color:var(--ink-2);line-height:1.7}
+
+/* 作者头像：替掉 .twin-mark 的文字占位，尺寸与它对齐 */
+.twin-av{
+  width:46px;height:46px;flex:none;border-radius:14px;object-fit:cover;
+  border:1px solid var(--stroke-2);background:var(--panel-2);
+}
+
+@media(max-width:1180px){.chans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.chans{grid-template-columns:1fr}}

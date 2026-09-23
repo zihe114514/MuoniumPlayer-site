@@ -765,3 +765,8 @@ html[data-gov="on"] .cover-art{display:none !important}
 html[data-gov="on"] [data-mag]{translate:none !important}
 html[data-gov="on"] .kb-zoom img{transition:none !important}
 html[data-gov="on"] .kb-zoom:hover img,html[data-gov="on"] .kb-zoom:focus-within img{transform:none !important}
+/* 下载页渠道卡与作者头像：政务主题下改成方角、浅底 */
+html[data-gov="on"] .chan-ico{border-radius:0;background:#fff;border-color:#d6dde5}
+html[data-gov="on"] .chan-code{border-radius:0;background:#f4f8fc;border-color:#d6dde5}
+html[data-gov="on"] .twin-av{border-radius:0;border-color:#b7c3d0}
+html[data-gov="on"] .factlist li{border-left-color:#c8161d}

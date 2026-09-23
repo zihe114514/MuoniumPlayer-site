@@ -87,6 +87,10 @@
   });
 
   /* ---------- 下载页：MC 版本 → 加载器 → 卡片 ---------- */
+  // 渠道品牌图标（本地文件，不依赖外部图床）
+  function ico(name) {
+    return '<img class="btn-ico" src="assets/img/brands/' + name + '.png" alt="" width="32" height="32" loading="lazy" decoding="async">';
+  }
   var D = window.MP_DATA;
   var mcBox = document.getElementById("mcChips");
   var ldBox = document.getElementById("loaderChips");
@@ -148,10 +152,10 @@
           '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
             '<button class="copy-btn" data-copy="#dlFile">复制文件名</button>' +
-            '<a class="btn btn-primary btn-sm" href="' + b.url + '" target="_blank" rel="noopener">MC百科 <span class="ar">&rarr;</span></a>' +
-            '<a class="btn btn-ghost btn-sm" href="https://pan.quark.cn/s/8b69a95da26c" target="_blank" rel="noopener">夸克</a>' +
-            '<a class="btn btn-ghost btn-sm" href="https://pan.baidu.com/s/5sHxOzLDNkoFuY-Brygkd_g" target="_blank" rel="noopener">百度</a>' +
-            '<a class="btn btn-ghost btn-sm" href="https://pan.xunlei.com/s/VP0Cn_N7KwlvOXqeCY-Td3G5A1?pwd=mfhp#" target="_blank" rel="noopener">迅雷</a>' +
+            '<a class="btn btn-primary btn-sm" href="' + b.url + '" target="_blank" rel="noopener">' + ico("mcmod") + 'MC 百科 <span class="ar">&rarr;</span></a>' +
+            '<a class="btn btn-ghost btn-sm" href="https://pan.quark.cn/s/8b69a95da26c" target="_blank" rel="noopener">' + ico("quark") + '夸克网盘</a>' +
+            '<a class="btn btn-ghost btn-sm" href="https://pan.baidu.com/s/5sHxOzLDNkoFuY-Brygkd_g" target="_blank" rel="noopener">' + ico("baidu-pan") + '百度网盘</a>' +
+            '<a class="btn btn-ghost btn-sm" href="https://pan.xunlei.com/s/VP0Cn_N7KwlvOXqeCY-Td3G5A1?pwd=mfhp#" target="_blank" rel="noopener">' + ico("xunlei") + '迅雷网盘</a>' +
           '</div>' +
         '</div>' +
         '<div class="dl-body">' +
