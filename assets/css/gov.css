@@ -770,3 +770,11 @@ html[data-gov="on"] .chan-ico{border-radius:0;background:#fff;border-color:#d6dd
 html[data-gov="on"] .chan-code{border-radius:0;background:#f4f8fc;border-color:#d6dde5}
 html[data-gov="on"] .twin-av{border-radius:0;border-color:#b7c3d0}
 html[data-gov="on"] .factlist li{border-left-color:#c8161d}
+/* 赞助感谢榜：政务主题下方角、浅底 */
+html[data-gov="on"] .wall-av{background:#e9f2fb;border:1px solid #b7c3d0;color:#0a5ca8;border-radius:0}
+html[data-gov="on"] .wall-name{color:#1f2328}
+html[data-gov="on"] .wall-shot{border-radius:0;border-color:#d6dde5;background:#fff}
+html[data-gov="on"] .wall-shot figcaption{border-top-color:#d6dde5;background:#f7fafd}
+html[data-gov="on"] .support-card h3{color:#0a5ca8}
+html[data-gov="on"] .support-card p{color:#3c4a5a}
+html[data-gov="on"] .wall-empty{border-radius:0;border-color:#b7c3d0;background:#fff}

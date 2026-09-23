@@ -36,6 +36,44 @@
     if (href === here || (here === "" && href === "index.html")) a.classList.add("active");
   });
 
+  /* ---------- 赞助感谢榜：数据在 assets/js/sponsors.js ---------- */
+  (function () {
+    var box = document.getElementById("wallList");
+    var list = window.MP_SPONSORS;
+    // 空榜不动 DOM：HTML 里那段「还没有人上榜」的说明就是最终形态
+    if (!box || !Array.isArray(list) || !list.length) return;
+    function esc(s) {
+      return String(s === undefined || s === null ? "" : s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+    function monthLabel(s) {
+      var m = /^(\d{4})-(\d{1,2})/.exec(s || "");
+      return m ? m[1] + " 年 " + parseInt(m[2], 10) + " 月" : esc(s);
+    }
+    box.innerHTML = list.map(function (s) {
+      var shot = s.img
+        ? '<figure class="wall-shot">' +
+            '<img src="' + esc(s.img) + '" alt="' + esc(s.alt || "赞赏凭证截图") + '" loading="lazy" decoding="async" data-zoom="1">' +
+            '<figcaption>赞赏凭证 · 点击放大</figcaption>' +
+          '</figure>'
+        : "";
+      return '<article class="card wall-item" data-reveal>' +
+          '<div class="wall-top">' +
+            '<span class="wall-av" aria-hidden="true">' + esc(String(s.name || "?").slice(0, 1)) + '</span>' +
+            '<div class="wall-id">' +
+              '<div class="wall-name">' + esc(s.name) + '</div>' +
+              '<div class="wall-month">' + monthLabel(s.month) + '</div>' +
+            '</div>' +
+          '</div>' +
+          (s.note ? '<p class="wall-note">「' + esc(s.note) + '」</p>' : "") +
+          shot +
+        '</article>';
+    }).join("");
+    var tip = document.getElementById("wallEmpty");
+    if (tip) tip.parentNode.removeChild(tip);
+  })();
+
   /* ---------- 滚动进场 ---------- */
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
