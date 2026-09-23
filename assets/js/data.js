@@ -10,13 +10,13 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
 var NOTES =
-    "1.6.0 是加功能的版本。一起听房间里也补上了无缝交接：服务端指派一台真分析，计划当权威广播给全房，" +
-    "谁点的歌先用谁的电脑算；拿不到计划就不交叠。酷狗新增「标准版 / 概念版」两种客户端身份，并补到与网易云" +
-    "同等的能力面（八档音质按权益探测、私人 FM 与红心 / 不感兴趣 / 拉黑、歌手与专辑详情、歌单删曲）。" +
-    "汽水音乐支持粘贴 Cookie 登录与导入分享歌单，取流链按上游对齐；哔哩哔哩支持扫码登录。lx 自定义源加了" +
-    "沙箱与宿主侧预算封顶，并可放开脚本提供搜索 / 歌词 / 封面（默认关）。新增跨平台自动换源：放不出或只有" +
-    "试听的歌会去别的平台找同一首。界面侧是第四套 HUD 编辑器（Folia 风格）与全屏歌词页的歌词搜索 / 手动钉住。" +
-    "酷狗概念版与 Folia 编辑器按参考实现落地，尚未真机验证。";
+    "1.6.1 把入口补齐、把两条链路打通。新增公告中心：远端清单升级为「更新 + 公告」二合一，" +
+    "主菜单、播放器侧栏与 HUD 设置三个入口都进同一个列表，有未读时启动弹一次、一关就算整批读过。" +
+    "导入歌单从「只有汽水」做成全渠道能力：粘贴链接自己认平台，只存引用、点开才现拉，不需要登录任何账号。" +
+    "YouTube 补上可选的浏览器 Cookie 登录（官方歌词与私人歌单）与歌单 / 电台导入，并实测确认取字节受" +
+    "「出口 IP × 视频 1 MiB 窗口」限制；汽水扫码登录经外部取码工具回归，并改成常驻复用 + 心跳。" +
+    "lx 自定义源修掉两类失败（中继直链的跨协议 301、Rhino 缺 Promise.any），失败原因现在会写进日志。" +
+    "另：mod 署名与主页口径更新，主页不再指向已停更的 1.8.9 老仓库。";
 
   var FLK = {
     name: "Fabric Language Kotlin",
@@ -46,7 +46,7 @@ var NOTES =
   var api262 = api("0.158.0+26.2", "https://modrinth.com/mod/fabric-api/versions?g=26.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.6.0.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.6.1.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -119,7 +119,7 @@ var NOTES =
   ];
 
   return {
-    version: "1.6.0",
+    version: "1.6.1",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
