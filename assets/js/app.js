@@ -208,7 +208,7 @@
   (function () {
     var hero = document.querySelector(".hero");
     if (!hero) return;
-    var items = hero.querySelectorAll(".eyebrow, h1, p.lead, .hero-cta, .hero-facts, .mock");
+    var items = hero.querySelectorAll(".eyebrow, h1, p.lead, .hero-type, .hero-cta, .hero-facts, .mock");
     if (reduceMotion) return;
     items.forEach(function (el, i) {
       el.style.setProperty("--d", (i * 90) + "ms");
@@ -266,6 +266,77 @@
         el.style.setProperty("--my", (((my - r.top) / r.height) * 100).toFixed(1) + "%");
       });
     }, { passive: true });
+  })();
+
+  /* ---------- 打字机：data-type="词 A|词 B" ---------- */
+  (function () {
+    var nodes = document.querySelectorAll("[data-type]");
+    if (!nodes.length) return;
+    nodes.forEach(function (el) {
+      var words = (el.getAttribute("data-type") || "").split("|").filter(function (w) { return w.trim(); });
+      var host = el.parentNode;
+      var caret = host.querySelector ? host.querySelector(".tw-caret") : null;
+      if (words.length < 2) return;
+      /* 减少动效：留静态整句（第一个词已在 HTML 里），把光标撤掉 */
+      if (reduceMotion) { if (caret) host.removeChild(caret); return; }
+      var i = 0, n = 0, deleting = false, timer = null;
+      var html = document.documentElement;
+      function govOn() { return html.getAttribute("data-gov") === "on"; }
+      function step() {
+        var w = words[i];
+        n += deleting ? -1 : 1;
+        el.textContent = w.slice(0, n);
+        var wait;
+        if (!deleting && n === w.length) { deleting = true; wait = 1900; }
+        else if (deleting && n === 0) { deleting = false; i = (i + 1) % words.length; wait = 380; }
+        else { wait = deleting ? 34 : 78; }
+        timer = setTimeout(step, wait);
+      }
+      function start() {
+        if (timer || govOn()) return;
+        n = 0; deleting = false;
+        el.textContent = "";
+        step();
+      }
+      function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+      start();
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stop(); else start();
+      });
+      /* 政务版是「静态版」：切进去就停在完整的第一句，切出来再继续 */
+      new MutationObserver(function () {
+        if (govOn()) { stop(); el.textContent = words[0]; }
+        else { start(); }
+      }).observe(html, { attributes: true, attributeFilter: ["data-gov"] });
+    });
+  })();
+
+  /* ---------- 磁吸悬停：data-mag，位移上限 6px / 5px ---------- */
+  (function () {
+    var els = document.querySelectorAll("[data-mag]");
+    if (!els.length || reduceMotion) return;
+    if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    /* translate 是独立属性，老 Safari 不支持就不吸，按钮行为完全不变 */
+    if (!(window.CSS && CSS.supports && CSS.supports("translate", "2px 2px"))) return;
+    els.forEach(function (el) {
+      var raf = null, tx = 0, ty = 0;
+      function flush() {
+        raf = null;
+        el.style.setProperty("--magx", tx.toFixed(1) + "px");
+        el.style.setProperty("--magy", ty.toFixed(1) + "px");
+      }
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        tx = Math.max(-6, Math.min(6, (e.clientX - r.left - r.width / 2) * 0.22));
+        ty = Math.max(-5, Math.min(5, (e.clientY - r.top - r.height / 2) * 0.3));
+        if (!raf) raf = requestAnimationFrame(flush);
+      }, { passive: true });
+      el.addEventListener("pointerleave", function () {
+        tx = 0; ty = 0;
+        if (raf) cancelAnimationFrame(raf);
+        flush();
+      });
+    });
   })();
 
   /* ---------- 导航滚动进度 ---------- */

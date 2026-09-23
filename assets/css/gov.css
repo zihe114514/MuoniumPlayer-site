@@ -756,3 +756,12 @@ html[data-gov="on"] .vlist li{
 html[data-gov="on"] .vlist li:hover{background:#eef5fd;border-color:#0a5ca8}
 html[data-gov="on"] .vlist li .lds{color:#7a8695}
 html[data-gov="on"] .vlist li a{color:#0a5ca8}
+
+/* 首页动效层：政务主题一律落回静态 */
+html[data-gov="on"] .hero h1 .hl.shine{animation:none !important;background-position:200% 0,0 0 !important}
+html[data-gov="on"] .tw-caret{display:none !important}
+html[data-gov="on"] .hero-type .tw{color:#1f2328 !important}
+html[data-gov="on"] .cover-art{display:none !important}
+html[data-gov="on"] [data-mag]{translate:none !important}
+html[data-gov="on"] .kb-zoom img{transition:none !important}
+html[data-gov="on"] .kb-zoom:hover img,html[data-gov="on"] .kb-zoom:focus-within img{transform:none !important}
