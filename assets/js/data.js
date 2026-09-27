@@ -10,13 +10,13 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
 var NOTES =
-    "1.6.1 把入口补齐、把两条链路打通。新增公告中心：远端清单升级为「更新 + 公告」二合一，" +
-    "主菜单、播放器侧栏与 HUD 设置三个入口都进同一个列表，有未读时启动弹一次、一关就算整批读过。" +
-    "导入歌单从「只有汽水」做成全渠道能力：粘贴链接自己认平台，只存引用、点开才现拉，不需要登录任何账号。" +
-    "YouTube 补上可选的浏览器 Cookie 登录（官方歌词与私人歌单）与歌单 / 电台导入，并实测确认取字节受" +
-    "「出口 IP × 视频 1 MiB 窗口」限制；汽水扫码登录经外部取码工具回归，并改成常驻复用 + 心跳。" +
-    "lx 自定义源修掉两类失败（中继直链的跨协议 301、Rhino 缺 Promise.any），失败原因现在会写进日志。" +
-    "另：mod 署名与主页口径更新，主页不再指向已停更的 1.8.9 老仓库。";
+    "1.7.0 把支持的版本面撑开、把几处界面重做。新增 Minecraft 26.3（Fabric 与 NeoForge），构建从八个变成十个。" +
+    "新增系统播放器镜像：把「播放态来源」选成它之后，游戏里的歌词、封面、灵动岛跟着 Windows 上正在播的那一首走，" +
+    "暂停 / 上下首 / 拖进度会真的作用到外部播放器。HUD 设置多一档渲染方式（ModernUI），并把分类从 12 页收成 7 页。" +
+    "私人 FM 整页重排成一张 hero 卡，新增「刚才推荐过」，场景标签按默认 / 风格 / 场景 / 人群 / 私密分组。" +
+    "侧栏可自建本地歌单（一张单子里混放各平台的歌），「下一首播放」的角标与插入位置改成按当前队列现算。" +
+    "二级浮层与播放器的动效统一成一套语言；首启引导改成「外壳就是播放器」，招呼字写完 hello 再写 welcome。" +
+    "另修掉换源会弄断待播队列、公告窗口关不掉等几处只有真机才看得见的问题。";
 
   var FLK = {
     name: "Fabric Language Kotlin",
@@ -44,16 +44,17 @@ var NOTES =
   var api1211 = api("0.116.15+1.21.1", "https://modrinth.com/mod/fabric-api/versions?g=1.21.1");
   var api12111 = api("0.141.6+1.21.11", "https://modrinth.com/mod/fabric-api/versions?g=1.21.11");
   var api262 = api("0.158.0+26.2", "https://modrinth.com/mod/fabric-api/versions?g=26.2");
+  var api263 = api("0.161.0+26.3", "https://modrinth.com/mod/fabric-api/versions?g=26.3");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.6.1.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.7.0.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
       loader: loaderId,
       loaderName: loaderName,
       file: file,
-      size: "约 55~57 MB",
+      size: "约 54~56 MB",
       java: java,
       requires: requires,
       page: RELEASES,
@@ -98,10 +99,19 @@ var NOTES =
     b("26.2", "neoforge", "NeoForge", 25, [
       loader("NeoForge", "26.2.0+", NEO),
       kff("6.3.0+")
+    ]),
+    b("26.3", "fabric", "Fabric", 25, [
+      loader("Fabric Loader", "0.19.3+", FABRIC),
+      api263,
+      FLK
+    ]),
+    b("26.3", "neoforge", "NeoForge", 25, [
+      loader("NeoForge", "26.3.0.0-beta+", NEO),
+      kff("6.3.0+")
     ])
   ];
 
-  var mcList = ["1.20.1", "1.21.1", "1.21.11", "26.2"];
+  var mcList = ["1.20.1", "1.21.1", "1.21.11", "26.2", "26.3"];
   var map = {};
   builds.forEach(function (x) { map[x.key] = x; });
 
@@ -119,7 +129,7 @@ var NOTES =
   ];
 
   return {
-    version: "1.6.1",
+    version: "1.7.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
