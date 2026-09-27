@@ -10,6 +10,8 @@
    ============================================================ */
 (function () {
   "use strict";
+  /* 站点改用系统光标，不再接管指针 */
+  return;
 
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
   if (!mq("(hover: hover) and (pointer: fine)")) return;
