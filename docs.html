@@ -15,7 +15,7 @@
 <header class="nav" data-page-node-id="fCYFJ0zsOcMK0FJwbNQENZ">
   <div class="nav-in" data-page-node-id="2Itz753s5AhSwojM4NGa9S">
     <a class="brand" href="index.html" data-page-node-id="coIYGXKBiHVqOTk8k7Glgi">
-      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="yBJjhIt0tMR8KnMhAd9Jie"> MuoniumPlayer <em data-page-node-id="s6vgNpr4oJXEOg5N1S3PwE">v1.7.0</em>
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="yBJjhIt0tMR8KnMhAd9Jie"> MuoniumPlayer <em data-page-node-id="s6vgNpr4oJXEOg5N1S3PwE">v1.8.0</em>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false" data-page-node-id="Zyb10yhIr2fpRQuJEr0kOo">☰</button>
     <nav class="nav-links" data-page-node-id="BLdcViM234FZpiSFt0uNuB">
@@ -38,7 +38,7 @@
   <div class="wrap" data-page-node-id="0swwZel38U1yuQxVNNeKlc">
     <div class="eyebrow" data-page-node-id="XVCfwJdYH7D6Y2oLdnK6nx">Documentation</div>
     <h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:10px" data-page-node-id="a7JY07KNRJRX3lRpeuInIG">使用文档</h1>
-    <p class="muted" data-page-node-id="4ExjFeUCopE92taNdRVPtW">一份就够：从安装到排错。所有内容对照 v1.7.0。</p>
+    <p class="muted" data-page-node-id="4ExjFeUCopE92taNdRVPtW">一份就够：从安装到排错。所有内容对照 v1.8.0。</p>
   </div>
 </section>
 
@@ -322,6 +322,24 @@
           <li data-page-node-id="qmAmxMod026">首次启动向导新增可选的 Automix 模型安装步骤，支持一键按顺序补齐缺失组件；跳过也能继续用原版智能淡化，之后在 HUD 里随时补装。</li>
           <li data-page-node-id="qmAmxMod027">「分析模型 → 模型推理状态」默认开启：推理时在灵动岛显示当前歌曲与运行中的模型，全部成功后显示耗时；用缓存或未安装模型时不会发送通知。</li>
         </ul>
+        <h3 id="automix-advanced">进阶模式：把出场与进场配成一对（1.8.0 新增，默认关）</h3>
+        <p>以前的交接只看得见曲尾那几十秒：出场点由几条启发式取最大、吸到最近的段落、再对齐到拍，
+           进场点由另一条独立决定 —— 两侧从不配对，也没有「这一对值不值得叠」的判断，分不够也照切。
+           进阶模式补的就是缺的那份原料，和那一次打分。</p>
+        <ul>
+          <li><b>先扫整曲</b>：20 毫秒步长的三频带电平加 10 毫秒的起声点，流式解码、最长 20 分钟，结果落在
+              <code>cache/automix-cues/</code>（键是「路径|长度|文件时间」，换引擎不重扫，目录上限 600 份按最久未用剪）。
+              <b>播放路径只读不扫</b>，扫描只挂在已有的低优先级预热链上 —— 这一次没扫完就照旧走启发式，不会为它等。</li>
+          <li><b>成对选点</b>：出口与入口各自枚举，两两组合按八项加权打分（形状 / 电平 / 涟漪 / 互补 / 起声 / 漂移 / 弧 / 人声），
+              交叠时长取偏好值的 0.5~2 倍并夹在你设的上下限里。分不够就不硬切。</li>
+          <li><b>证据到货会回头改</b>：整曲包络是起播之后才在后台扫完的，扫完会回头把这条接缝重算一遍，
+              不用重开游戏、也不用等下一首。</li>
+          <li><b>「一键排列」</b>：整条队列的接缝一次排好。扫描在渲染线程之外跑，几百首也不会点下去就冻住。</li>
+          <li><b>人声让路按实测</b>：淡入期压低的是这首歌实测的人声段，不再按固定曲线猜。</li>
+        </ul>
+        <div class="note"><b>开关与代价</b>：HUD 设置 →「无缝切换」里的「进阶模式」，默认关。打开后第一遍会多一次
+          整曲扫描（低优先级、不挡播放），换来的是选点有整首歌的证据可看。另外交叉淡化的曲线改读两张牌的位置而不是墙钟，
+          <b>拖一下进度条不再作废这次混音</b>。</div>
       </article>
 
       <!-- 缓存 -->
@@ -392,6 +410,19 @@
              data-zoom data-page-node-id="m6nVbiVvmFdDOxFAz6IIW5"></span>
         <div class="note" data-page-node-id="f7EzqjRIhlhncOaFEPEJH9"><b data-page-node-id="agl8kjutbnHibnVc85A8DH">转场性能档位（1.4.7+）</b>：按帧率自动进入 Balanced / Low / Minimal，
            低配时降载扫光、液态玻璃、歌词装饰与舞台渲染；转场曲线预采样为 513 点查找表。</div>
+        <h3 id="glass">液态玻璃与实时背景（1.8.0 接通）</h3>
+        <p>此前有玩家反馈「HUD 那套玻璃不是实时的」。查下来不是采集的锅：采集只有一处调用点，四处界面共用
+           同一次采集与同一张预糊，映射零失败。真因在样式层 —— 八款灵动岛里只有「液态玻璃」那一款铺过真背景，
+           而默认的「经典胶囊」画的是按时间摆动的假渐变。这一版把铺背景挪到样式分派<b>之前</b>，
+           <b>八款全部接上实时背景</b>，以后新增的样式天然吃玻璃。</p>
+        <ul>
+          <li><b>「实时背景采集」开关（默认关）</b>：开着时采集放开到每帧。贵的是它逼预糊那一层每帧重做一遍全屏高斯，
+              不是那次不到 1 毫秒的搬运 —— 好机器手动开，弱机不必吃这笔。</li>
+          <li>二级菜单与播放器页脚那颗「音质」按<b>「玻璃后面是什么」</b>分档：背后是这一帧世界的贴真背景；
+              已经在那块玻璃里面的只上边缘光（否则每一格都比周围清楚，读起来是一排挖在玻璃上的洞）；
+              选中与悬停那一格仍保持实心，不然深色主题下选择状态会被压没。</li>
+          <li><b>回弹胶囊不跟着改</b>：那是作者另一份稿子的 1:1 复刻，纯色平面是它造型的一部分。</li>
+        </ul>
         <h3 id="modernui">谁来渲染设置界面：内置 / OneConfig / ModernUI</h3>
         <p>这一档从 1.7.0 起是三选一（HUD 设置 →「界面与主题」→「谁渲染设置界面」）。
            <b>内置</b>是自绘，不依赖任何 mod；<b>OneConfig</b> 把设置项搬进 OneConfig 自己的界面（v1 集成，
@@ -448,6 +479,20 @@
         <p data-page-node-id="l8hPPl2LEFIqTOavhPn8Uq"><b data-page-node-id="aNRdfPQw0NyNCRW9JFPAYa">个人暂停</b>是「我临时离开一下」的正确用法：只有你静音，房间照放，别人不受影响；
            再按一次会直接跳到全房当前位置。不要用房间暂停，那会把所有人一起停掉。</p>
 
+        <h3 id="room-playlist">整张歌单排进房间，与队列三档（1.8.0）</h3>
+        <p>两个入口：一起听面板的歌单页多了一颗<b>「播放歌单」</b>，播放器里的歌单面板多了一颗<b>「排进房间」</b>
+           （只在房间支持时出现，中途建房 / 进房 / 退房它自己长出来或收回去）。一次把整张单排进去，
+           <b>不会打断正在播的那一首</b>。</p>
+        <ul>
+          <li>队列分三档优先级：<b>房主与管理员的插队</b> &gt; <b>别人一首首点的歌</b> &gt; <b>整张灌进来的歌单待播</b>。
+              排序全在服务端定，客户端不参与 —— 版本不一致时同一个房间才会给出同一个顺序。</li>
+          <li><b>点歌不再插队</b>：在房间里点任意一行播放只是排到队尾，只有按「下一首播放」才带插队位。
+              此前每一次点行播放都会把别人已经排好的歌整体往后挤。</li>
+          <li>灌单时条目<b>只带元数据不带直链</b>，链接由服务端按前瞻窗逐首要 —— 一次排一百首不会拿点歌人的账号
+              猛抽一遍上游，也不至于等到几十分钟后用到过期链接。</li>
+          <li>房间里开 Automix 时<b>交叠不再被心跳薅断</b>：让路窗按实际剩下的淡入长度开，卡流也不会再被当成
+              进度落后而硬跳一下。</li>
+        </ul>
         <h3 data-page-node-id="M3ccU8PVPb7s81xdsmewEz">与现代 MP 客户端互通</h3>
         <p data-page-node-id="JsvRmd2J4H7OaPKe1IMbVq">服务器房间可以和 <b data-page-node-id="CGQYCvNufVJn9X82BkBtVY">modernMP</b> 客户端混着用，同一个房间里两种客户端互通。
            成员列表里 <code data-page-node-id="3WHeLstD2B9NHcJ7laBL2d">Mu</code> 是 MuoniumPlayer，<code data-page-node-id="wmqVZFqUFUZPlVw8r6bESI">MP</code> 是 modernMP，<code data-page-node-id="u0HJ8dQXQheVwqfC0y47dg">??</code> 是没上报身份的老版本客户端。</p>
@@ -639,8 +684,44 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">1.7.0</span>
+            <span class="clog-ver">1.8.0</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>Automix 进阶模式</b>（默认关）：把整首歌的电平与起声先扫一遍，出场点与进场点<b>配成一对候选打分选点</b>，分数不够就不硬切 · <a class="lk" href="#automix-advanced">详见文档</a></li>
+                <li>进阶模式下队列可<b>「一键排列」</b>整条播放顺序的接缝；整曲证据在后台扫完会<b>回头改接缝</b>，不用重开游戏</li>
+                <li><b>一起听整张灌歌单</b>：歌单页那颗「播放歌单」一次把一张单排进房间；队列分<b>插队 / 点歌 / 歌单</b>三档优先级 · <a class="lk" href="#room-playlist">详见文档</a></li>
+                <li><b>实时背景采集</b>开关（默认关）：开着时灵动岛与二级菜单的玻璃跟着身后那一帧画面折射 · <a class="lk" href="#glass">详见文档</a></li>
+                <li><b>mod 图标</b>：Mod Menu、NeoForge 自带的模组列表与读元数据的启动器那一格，现在显示 MuoniumPlayer 自己的 logo，不再是默认占位图</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li>灵动岛八款样式<b>全部</b>接上实时背景（此前只有「液态玻璃」那一款真的在采样，默认的经典胶囊画的是假渐变）</li>
+                <li>二级菜单与播放器页脚那颗「音质」按玻璃后面是什么分档：贴真背景的用板、已经在玻璃里的只上边缘光，选中那一格仍保持实心</li>
+                <li>灌单时曲目条目只带元数据不带直链，链接由服务端按前瞻窗逐正要 —— 一次排一百首不会拿点歌人的账号猛抽上游，也不会用到过期链接</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>一起听点歌不再插队</b>：在房间里点任意一行播放只是排到队尾，只有「下一首播放」才带插队位；此前每一次点行播放都会把别人排好的歌整体往后挤</li>
+                <li><b>房间里开 Automix 不再被薅断交叠</b>：让路窗按实际剩下的淡入长度开，而不是跟着服务端那个固定值；卡流不再被当成进度落后而硬跳</li>
+                <li><b>拖进度条不再作废这次混音</b>：交叉淡化的曲线改读取景位置，拖走之后旧歌不会还在按「新歌刚进来」继续淡</li>
+                <li>常驻岛关闭时，关掉播放器不再冒出「正在下载」的假卡片 —— 交接那几百毫秒改采「正在播放」，没歌就收成胶囊</li>
+                <li>经典 HUD 编辑器里「进阶模式」那一行的点击命中与绘制顺序对齐（此前整表从那一格起错位一行）</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">1.7.0</span>
+            <span class="clog-flag">上一版</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -681,7 +762,6 @@
         <li class="clog-item">
                     <div class="clog-rail">
                       <span class="clog-ver">1.6.1</span>
-                      <span class="clog-flag">上一版</span>
                     </div>
                     <div class="clog-body">
                       <div class="clog-grp">

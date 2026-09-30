@@ -10,13 +10,12 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
 var NOTES =
-    "1.7.0 把支持的版本面撑开、把几处界面重做。新增 Minecraft 26.3（Fabric 与 NeoForge），构建从八个变成十个。" +
-    "新增系统播放器镜像：把「播放态来源」选成它之后，游戏里的歌词、封面、灵动岛跟着 Windows 上正在播的那一首走，" +
-    "暂停 / 上下首 / 拖进度会真的作用到外部播放器。HUD 设置多一档渲染方式（ModernUI），并把分类从 12 页收成 7 页。" +
-    "私人 FM 整页重排成一张 hero 卡，新增「刚才推荐过」，场景标签按默认 / 风格 / 场景 / 人群 / 私密分组。" +
-    "侧栏可自建本地歌单（一张单子里混放各平台的歌），「下一首播放」的角标与插入位置改成按当前队列现算。" +
-    "二级浮层与播放器的动效统一成一套语言；首启引导改成「外壳就是播放器」，招呼字写完 hello 再写 welcome。" +
-    "另修掉换源会弄断待播队列、公告窗口关不掉等几处只有真机才看得见的问题。";
+    "1.8.0 把「交接」这件事做深，把房间里的队列理顺。Automix 新增默认关闭的进阶模式：先把整首歌的电平与起声扫一遍，" +
+    "出场点与进场点配成一对候选逐项打分选点，分数不够就不硬切；队列支持一键排列；拖进度条不再作废正在进行的交叉淡化；" +
+    "整曲证据在后台扫完之后会回头把接缝改到该在的位置。一起听新增整张歌单排进房间，队列分插队 / 点歌 / 歌单三档优先级，" +
+    "灌单不会打断正在播的那一首；点歌不再插到别人前面，只有「下一首播放」才带插队位；房间里开 Automix 时交叠不再被心跳拉断。" +
+    "界面这侧，液态玻璃接上真正的实时背景：灵动岛八款样式都跟着身后的画面走，二级菜单与音质那一圈改成三档玻璃，" +
+    "并给性能敏感的机器留了「实时背景采集」开关（默认关）。另外模组列表与启动器里现在显示 MuoniumPlayer 自己的图标。";
 
   var FLK = {
     name: "Fabric Language Kotlin",
@@ -47,7 +46,7 @@ var NOTES =
   var api263 = api("0.161.0+26.3", "https://modrinth.com/mod/fabric-api/versions?g=26.3");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.7.0.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.8.0.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -129,7 +128,7 @@ var NOTES =
   ];
 
   return {
-    version: "1.7.0",
+    version: "1.8.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
