@@ -76,6 +76,7 @@
       </ul>
       <div class="grp">参考</div>
       <ul>
+        <li><a href="#changelog">更新日志</a></li>
         <li><a href="#build" data-page-node-id="qmMPNavD01">构建产物</a></li>
         <li><a href="#config" data-page-node-id="qmMPNavD02">配置文件</a></li>
         <li><a href="#faq" data-page-node-id="qmMPNavD03">常见问题</a></li>
@@ -335,6 +336,76 @@
           <li>客户端识别：MuoniumPlayer 发 <code>"mu"</code>、Melodify 发 <code>"mp"</code>、老客户端发空。</li>
           <li>服务端：<a href="docs.html#server-setup">MusicParty (mpsync)</a>，由 心事抱抱、云杉、N0ne 共同开发。</li>
         </ul>
+      </article>
+
+      <!-- 更新日志 -->
+      <article class="doc-page" id="changelog" data-reveal>
+        <h2>更新日志</h2>
+        <p class="lead-in">Melodify 这一线的版本小史，完整发布说明见 MC 百科页面。</p>
+        <ol class="clog">
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.2</span>
+            <span class="clog-flag">正在出包</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>一起听房间里也能无缝交接</b>：房间里换歌不再硬切，由一台真分析、全房执行同一份计划</li>
+                <li><b>一起听整张灌歌单</b>：房间页那颗「播放歌单」把一整张账号歌单排进队列，不打断正在播的那一首；队列分<b>插队 / 点歌 / 歌单</b>三档，服务端不认这个功能时那颗按钮根本不出现</li>
+                <li><b>房间队列预热</b>：从当前这首往后最多 10 首提前下好，换歌那一刻不再全房一起等下载</li>
+                <li><b>歌单页「智能排列」</b>：一键把整条播放顺序按接缝重排，正在播的那首钉住不动（默认关，少于 3 首不亮）</li>
+                <li><b>「衔接接缝打分」</b>：退场点与进场点配成候选逐对打分，量不出可靠接缝时照原来的方式选点（默认关）</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li>同一首歌不再反复重算：交接要用的三份产物各留一层缓存，队列越长越明显</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li>关掉「智能衔接」之后不再出现本机在叠、别人在切</li>
+                <li>房间换错歌：后台算完的交接计划上报前先复核它仍然是当下那一首，不再把为别的曲子算的计划报上去</li>
+                <li>房间页拉回歌单列表后第一行被切掉半截</li>
+              </ul>
+            </div>
+            <p class="muted small">这一版要配 <b>mpsync 1.3.0</b> 服务端；包传上来之前，能下到的还是 2.1。</p>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.1</span>
+            <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>一起听界面重写为五页</b>，接上 v2 协议：在线与身份 / VIP、邀请、公开房间、个人暂停、贡献会员</li>
+                <li><b>YouTube Music 音源</b>：1.20.1 与 1.21.11 两版都有</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li>构建产物文件名带上 Minecraft 版本，四个 jar 不再同名互相覆盖</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li>打开一起听时游戏启动即崩（心跳线程碰了游戏界面）</li>
+                <li>窄面板下迷你播放条的一起听入口消失 —— 改成常驻</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        </ol>
+        <p style="margin-top:18px"><a class="btn btn-ghost btn-sm" href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener">前往 MC 百科查看更新 ↗</a></p>
       </article>
 
       <!-- 构建产物 -->
