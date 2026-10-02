@@ -15,7 +15,7 @@
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer <em>v1.8.0</em>
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer <em>v1.9.0</em>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
     <nav class="nav-links">
@@ -37,7 +37,7 @@
 <!-- ============ 副 Hero ============ -->
 <section class="sub-hero">
   <div class="wrap">
-    <div class="eyebrow" data-reveal>Client · v2.1</div>
+    <div class="eyebrow" data-reveal>Client · v2.2</div>
     <h1 data-reveal>Melodify<span class="rotor-rot" data-page-node-id="qmMPNameRotor"> / modernMP</span></h1>
     <p class="lead" data-reveal>在 Minecraft 里装一个会感知环境的播放器。
        你在战斗、在水底、在夜晚、在建造——它会自己切到对应的歌，
@@ -148,26 +148,25 @@
           </div>
 
           <div class="feat">
-            <h3>Beat + EmbeatMLP <span class="tag tag--brand" data-page-node-id="qmMPFeatTag4">独有</span></h3>
-            <p><code>BeatAnalyzer</code> 离线估计 BPM + 相位，让 crossfade 落在 kick 上；
-               <code>EmbeatMLP</code> 纯 Java 前向传播做"心灵感应"——下一首歌的节拍能接到上一首尾巴上。</p>
+            <h3>Beat · AutoCue · Flow <span class="tag tag--brand" data-page-node-id="qmMPFeatTag4">独有</span></h3>
+            <p><code>BeatAnalyzer</code> 离线估计 BPM + 相位；新增 <b>AutoCue 接缝候选打分</b>（成对精选并进行八项加权打分，分不够不硬切）与 <b>Flow 智能排列</b>（按情绪、BPM 与能量平滑度一键重排歌单顺序）。</p>
             <ul>
-              <li>本地计算，不联网、不上传播放历史</li>
-              <li>仅在跨歌曲过渡生效，单曲内不重排</li>
-              <li>对纯人声/电子混合曲目效果最稳；纯钢琴/古典不强制</li>
+              <li>本地确定性计算，不联网、不上传播放历史</li>
+              <li>歌单页一键「智能排列」，队列平滑顺畅</li>
+              <li>无缝交接时若关闭则干净撤除 Deck，避免异步发声</li>
             </ul>
           </div>
 
           <div class="feat">
-            <h3>房间互通 <span class="tag tag-mu">与 MuoniumPlayer 共享</span></h3>
-            <p>用同一套 varint+JSON 协议，三个加载器产出的帧逐字节相同。
+            <h3>房间互通与独立歌单栏 <span class="tag tag-mu">与 MuoniumPlayer 共享</span></h3>
+            <p>用同一套 varint+JSON 协议，两个客户端可进同一房间。「一起听歌单」单独成栏，支持整张灌歌单、队列插队/点歌/歌单三档排序、房间音频预热与单曲预分析、分层代解析与跨平台救援。
                见 <a href="docs.html#listen-together">文档 · 一起听</a>。</p>
           </div>
 
           <div class="feat">
             <h3>构建 / 依赖 <span class="tag tag-mu">与 MuoniumPlayer 共享</span></h3>
-            <p>Maven 包 <code>yun.shan:musicplayer</code>；1.20.1 + 1.21.11 两套源码分支，
-               每个版本各自产 Fabric / Forge = 4 个 jar。<b>NeoForge 与 26.2 不在维护范围</b>。</p>
+            <p>Maven 包 <code>yun.shan:musicplayer</code>；1.20.1（Fabric / Forge）与 1.21.11（Fabric / NeoForge）两套分支，
+               共产出 4 个 jar。<b>26.2 与 26.3 请使用 MuoniumPlayer</b>。</p>
           </div>
         </div>
       </article>
@@ -175,30 +174,30 @@
       <!-- vs MuoniumPlayer -->
       <article class="doc-page" id="vs" data-reveal>
         <h2>vs MuoniumPlayer</h2>
-        <p class="lead-in">功能差异表表。房间协议相同，安装时可并存。</p>
+        <p class="lead-in">功能差异表。房间协议相同，安装时可并存。</p>
 
         <div class="table-wrap">
           <table class="diff">
             <thead><tr><th>能力</th><th>MuoniumPlayer</th><th>Melodify</th></tr></thead>
             <tbody>
-              <tr><td>国内平台（网易云/QQ/汽水/B站）</td><td>内置</td><td>—</td></tr>
-              <tr><td>YouTube Music</td><td>—</td><td>内置</td></tr>
+              <tr><td>国内平台（网易云/QQ/酷狗/汽水/B站）</td><td>内置 7 家</td><td>—</td></tr>
+              <tr><td>YouTube Music</td><td>内置</td><td>内置</td></tr>
               <tr><td>10 种全屏歌词样式</td><td>✓</td><td>✓</td></tr>
               <tr><td>Cadenza 词云</td><td>—</td><td>✓</td></tr>
               <tr><td>环境感知切歌 (Mood)</td><td>—</td><td>✓</td></tr>
-              <tr><td>节拍同步 (Beat)</td><td>—</td><td>✓</td></tr>
-              <tr><td>一起听房间（与对方互通）</td><td>✓</td><td>✓</td></tr>
-              <tr><td>HUD / 灵动岛 / 桌面歌词</td><td>✓</td><td>✓</td></tr>
+              <tr><td>节拍同步 (Beat) + AutoCue / Flow</td><td>进阶模式</td><td>内置</td></tr>
+              <tr><td>一起听房间（独立歌单/三档队列/代解析）</td><td>✓</td><td>✓</td></tr>
+              <tr><td>HUD / 灵动岛 / 桌面歌词</td><td>✓ (液态透镜)</td><td>✓</td></tr>
               <tr><td>15 套主题</td><td>✓</td><td>✓（同款预设）</td></tr>
               <tr><td>支持版本</td><td>1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3</td><td>1.20.1 / 1.21.11</td></tr>
-              <tr><td>加载器</td><td>Fabric / Forge / NeoForge</td><td>Fabric / Forge</td></tr>
-              <tr><td>作者</td><td>心事抱抱、云杉、N0ne</td><td>同上（共同开发）</td></tr>
+              <tr><td>加载器</td><td>Fabric / Forge / NeoForge</td><td>1.20.1: Fabric / Forge<br>1.21.11: Fabric / NeoForge</td></tr>
+              <tr><td>作者</td><td>心事抱抱、云杉、N0ne、eyz2021</td><td>心事抱抱、云杉、N0ne</td></tr>
               <tr><td>协议</td><td>Apache-2.0</td><td>Apache-2.0</td></tr>
             </tbody>
           </table>
         </div>
 
-        <p style="margin-top:14px">一句话：<b>Melodify = MuoniumPlayer + 海外曲库 + 词云 + 环境感知 + 节拍感知</b>。少了国内平台和 26.2 / 26.3 与 NeoForge 支持。</p>
+        <p style="margin-top:14px">一句话：<b>Melodify = MuoniumPlayer + 海外曲库 + 词云 + 环境感知 + 节拍感知与智能排列</b>。少了国内平台和 26.x 支持。</p>
       </article>
 
       <!-- 安装与前置 -->
@@ -220,7 +219,7 @@
               <tr><td>1.20.1</td><td>Fabric</td><td>Fabric Loader 0.18.2+ · Fabric API 0.92.11+1.20.1 · Fabric Language Kotlin 1.13.12+kotlin.2.4.0</td></tr>
               <tr><td>1.20.1</td><td>Forge</td><td>Forge 1.20.1-47.0.0+ · Kotlin for Forge 4.3.0+</td></tr>
               <tr><td>1.21.11</td><td>Fabric</td><td>Fabric Loader 0.17.3+ · Fabric API 0.141.6+1.21.11 · Fabric Language Kotlin</td></tr>
-              <tr><td>1.21.11</td><td>Forge</td><td>NeoForge/Forge 21.11.x · Kotlin for Forge 6.0.0+</td></tr>
+              <tr><td>1.21.11</td><td>NeoForge</td><td>NeoForge 21.11.x · Kotlin for Forge 6.0.0+</td></tr>
             </tbody>
           </table>
         </div>
@@ -416,14 +415,14 @@
           <table class="diff">
             <thead><tr><th>文件名</th><th>MC 版本</th><th>加载器</th></tr></thead>
             <tbody>
-              <tr><td><code>musicplayer-1.20.1-fabric-2.1.jar</code></td><td>1.20.1</td><td>Fabric</td></tr>
-              <tr><td><code>musicplayer-1.20.1-forge-2.1.jar</code></td><td>1.20.1</td><td>Forge</td></tr>
-              <tr><td><code>musicplayer-1.21.11-fabric-2.1.jar</code></td><td>1.21.11</td><td>Fabric</td></tr>
-              <tr><td><code>musicplayer-1.21.11-forge-2.1.jar</code></td><td>1.21.11</td><td>Forge</td></tr>
+              <tr><td><code>musicplayer-1.20.1-fabric-2.2.jar</code></td><td>1.20.1</td><td>Fabric</td></tr>
+              <tr><td><code>musicplayer-1.20.1-forge-2.2.jar</code></td><td>1.20.1</td><td>Forge</td></tr>
+              <tr><td><code>musicplayer-1.21.11-fabric-2.2.jar</code></td><td>1.21.11</td><td>Fabric</td></tr>
+              <tr><td><code>musicplayer-1.21.11-neoforge-2.2.jar</code></td><td>1.21.11</td><td>NeoForge</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Maven 包坐标：<code>yun.shan:musicplayer:2.1</code>。本地源码路径：<code>src/main/java/yun/shan/musicplayer/</code>。</p>
+        <p>Maven 包坐标：<code>yun.shan:musicplayer:2.2</code>。本地源码路径：<code>src/main/java/yun/shan/musicplayer/</code>。</p>
       </article>
 
       <!-- 配置参考 -->

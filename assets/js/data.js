@@ -9,15 +9,14 @@ window.MP_DATA = (function () {
   var DOWNLOAD_PAGE = "https://www.mcmod.cn/class/30544.html";
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
-var NOTES =
-    "1.8.0 装的是 1.7.0 之后的全部更新。Automix 多了默认关闭的进阶模式：先把整首歌的电平与起声扫一遍，" +
-    "出场点与进场点配成一对候选逐项打分选点，分数不够就不硬切；队列支持一键排列；整曲证据在后台扫完会回头改接缝；" +
-    "拖进度条不再作废正在进行的交叉淡化；进场方的人声多了一条实现，把离线分轨的素材按帧减掉（没跑过模型的歌仍走原来那条）。接缝本身也画到进度条上了 —— " +
-    "竖线是「从哪里开始切」，半透明带子是「这一段两首叠在一起」，信息条、播放页与歌词页三处都有，默认开。" +
-    "一起听新增整张歌单排进房间，队列分插队 / 点歌 / 歌单三档优先级，灌单不打断正在播的那一首；点歌不再插到别人前面；" +
-    "房间里开 Automix 时交叠不再被心跳拉断。界面这侧，液态玻璃接上真正的实时背景：灵动岛八款全部跟着身后那一帧走，" +
-    "四面各有一条模糊倍率、相邻玻璃可以融合成一块、补了亮部溢出，并给弱机留了「实时背景采集」开关（默认关）。" +
-    "另外修掉进度条不跟随主题，模组列表与启动器里现在显示 MuoniumPlayer 自己的图标。";
+  var NOTES =
+    "1.9.0 带来多项重大升级：\n" +
+    "【液态透镜】真玻璃材质重做为整面液态透镜（squircle 距离场折射），全界面与灵动岛实时物理折射，彻底解决 1.21.11 发黑与 1.20.1/1.21.1 闪烁；\n" +
+    "【系统播放器镜像】支持 Windows SMTC，键盘多媒体键、耳机键与系统媒体浮层无缝联动；\n" +
+    "【HUD 与界面】设置页重构为 7 大类并接入 ModernUI 渲染，私人 FM 升级为 Hero 唱片卡，新增 Mu 本地歌单与下一首播放；\n" +
+    "【一起听 v2】队列插队/点歌/歌单三档优先级，支持整张灌歌单；分层代解析与跨平台救援（L0 原链 -> L1 VIP 贡献 -> L2 LX 自定义脚本 -> L3 跨平台检索替换与派单），答不上立刻弃权不干等，老玩家默认开启贡献；音频预热与单曲预分析；个人暂停与时钟静默窗；\n" +
+    "【Automix 进阶模式】整曲包络探测、AutoCue 成对选点打分、Flow 智能排列，平滑淡入无缝衔接；\n" +
+    "【新版本与环境】新增 Minecraft 26.3（Fabric / NeoForge），JNA 嵌入版对齐 MC 原生 5.17.0。";
 
   var FLK = {
     name: "Fabric Language Kotlin",
@@ -48,7 +47,7 @@ var NOTES =
   var api263 = api("0.161.0+26.3", "https://modrinth.com/mod/fabric-api/versions?g=26.3");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.8.0.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.9.0.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -116,21 +115,22 @@ var NOTES =
   var map = {};
   builds.forEach(function (x) { map[x.key] = x; });
 
-  // ===== Melodify / modernMP（姊妹项目：海外曲库 + 词云 + 环境感知 + 节拍感知）=====
+  // ===== Melodify / modernMP（姊妹项目：海外曲库 + 词云 + 环境感知 + 节拍感知 + 一起听）=====
   var MP_PAGE = "https://www.mcmod.cn/class/29602.html"; // Melodify 在 MC 百科的下载/说明页
-  var MP_VERSION = "2.1";
+  var MP_VERSION = "2.2";
   var MP_NOTES =
-    "v2.1 新增 Cadenza 词云「漂移」动画、Ambient Mood 13 个标签体系与决策树强制优先级、Beat 离线 BPM + EmbeatMLP " +
-    "跨歌过渡接拍；继续与 MuoniumPlayer 共用房间协议，可同房混用。";
+    "v2.2 带来深度升级：新增 YouTube Music 音源支持（1.21.11）；「一起听歌单」独立成栏，支持整张灌歌单与队列插队/点歌/歌单三档优先级；" +
+    "房间队列音频预热与单曲预分析（RoomAudioPreloader）；平台身份三档自报（覆盖 14 家音源）；" +
+    "Automix 补齐 AutoCue 接缝候选打分与 Flow 智能排列；全面对接服务端分层代解析与跨平台救援契约；同房间与 MuoniumPlayer 完美互通。";
   var MP_BUILDS = [
-    { file: "musicplayer-1.20.1-fabric-2.1.jar", mc: "1.20.1", loader: "fabric",  loaderName: "Fabric", size: "约 60 MB" },
-    { file: "musicplayer-1.20.1-forge-2.1.jar",   mc: "1.20.1", loader: "forge",   loaderName: "Forge",  size: "约 60 MB" },
-    { file: "musicplayer-1.21.11-fabric-2.1.jar", mc: "1.21.11", loader: "fabric", loaderName: "Fabric", size: "约 60 MB" },
-    { file: "musicplayer-1.21.11-forge-2.1.jar",  mc: "1.21.11", loader: "forge",  loaderName: "Forge",  size: "约 60 MB" }
+    { file: "musicplayer-1.20.1-fabric-2.2.jar", mc: "1.20.1", loader: "fabric",  loaderName: "Fabric", size: "约 60 MB" },
+    { file: "musicplayer-1.20.1-forge-2.2.jar",   mc: "1.20.1", loader: "forge",   loaderName: "Forge",  size: "约 60 MB" },
+    { file: "musicplayer-1.21.11-fabric-2.2.jar", mc: "1.21.11", loader: "fabric", loaderName: "Fabric", size: "约 60 MB" },
+    { file: "musicplayer-1.21.11-neoforge-2.2.jar", mc: "1.21.11", loader: "neoforge", loaderName: "NeoForge", size: "约 60 MB" }
   ];
 
   return {
-    version: "1.8.0",
+    version: "1.9.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
