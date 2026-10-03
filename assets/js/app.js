@@ -617,86 +617,6 @@
     start();
   }
 
-  /* ---------- 首页播放器视窗切换 (液态透镜 / Win11 SMTC / Automix) ---------- */
-  (function () {
-    var tabs = document.querySelectorAll("[data-mock-mode]");
-    var views = {
-      lens: document.getElementById("mockViewLens"),
-      smtc: document.getElementById("mockViewSmtc"),
-      automix: document.getElementById("mockViewAutomix")
-    };
-    var islandTxt = document.getElementById("mockIslandTxt");
-    if (!tabs.length || !views.lens) return;
-
-    var modeTexts = {
-      lens: "正在播放 · 起风了 (FLAC 192kHz/24bit)",
-      smtc: "Win11 SMTC 广播 · 双向同步已对齐 1ms",
-      automix: "AutoCue 探测中 · 寻找能量洼地与切点对"
-    };
-
-    function setMode(mode) {
-      tabs.forEach(function (tab) {
-        var isCur = tab.getAttribute("data-mock-mode") === mode;
-        tab.classList.toggle("on", isCur);
-        tab.setAttribute("aria-selected", isCur ? "true" : "false");
-      });
-      Object.keys(views).forEach(function (k) {
-        if (views[k]) views[k].classList.toggle("on", k === mode);
-      });
-      if (islandTxt && modeTexts[mode]) {
-        islandTxt.textContent = modeTexts[mode];
-      }
-    }
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        setMode(tab.getAttribute("data-mock-mode"));
-      });
-    });
-
-    // SMTC 视窗内播放/暂停交互按钮
-    var smtcPlayBtn = document.querySelector(".smtc-play");
-    if (smtcPlayBtn) {
-      var isPlaying = true;
-      smtcPlayBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        isPlaying = !isPlaying;
-        smtcPlayBtn.textContent = isPlaying ? "⏸" : "▶";
-        if (islandTxt) {
-          islandTxt.textContent = isPlaying
-            ? "Win11 SMTC 广播 · 双向同步已对齐 1ms"
-            : "Win11 SMTC 广播 · 游戏内已由系统浮层暂停";
-        }
-      });
-    }
-  })();
-
-  /* ---------- 一起听代解析 L0~L3 节点交互 ---------- */
-  (function () {
-    var nodes = document.querySelectorAll(".resolver-node");
-    var statusDetail = document.querySelector(".status-detail");
-    if (!nodes.length || !statusDetail) return;
-
-    var nodeExplanations = {
-      "0": "L0 原链直发：点歌者本机直通源直链，免费歌曲秒开出声，耗时约 8ms",
-      "1": "L1 VIP 代解析：房间内会员玩家自动响应抢单，上传临时直链，Cookie 绝不上交",
-      "2": "L2 LX 脚本层：Rhino 独立沙箱隔离运行社区自定义脚本，按渠道覆盖数智能排序",
-      "3": "L3 跨源终极救援：网易云下架时毫秒级跨源到 QQ/酷狗/B站/YouTube Music 替补出声"
-    };
-
-    nodes.forEach(function (node) {
-      node.style.cursor = "pointer";
-      node.addEventListener("click", function () {
-        nodes.forEach(function (n) { n.classList.remove("on"); });
-        node.classList.add("on");
-        var step = node.getAttribute("data-step");
-        if (nodeExplanations[step]) {
-          statusDetail.textContent = nodeExplanations[step];
-        }
-      });
-    });
-  })();
-
   /* ---------- 画廊：轻灯箱 ---------- */
   var lightbox = document.createElement("div");
   lightbox.className = "lightbox hidden";
@@ -711,5 +631,3 @@
     });
   });
 })();
-
-

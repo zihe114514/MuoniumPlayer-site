@@ -114,7 +114,7 @@
     /* 两个等宽面板：两张卡片等权并列 —— 「两个客户端，各自的路」 */
     twins: {
       colors: ["#d81e3a", "#8e7cff"],
-      dim: 0.54,
+      dim: 0.82,
       draw: function (g, w, h) {
         var pw = 196, ph = 272, gap = 46;
         var ox = (w - (pw * 2 + gap)) / 2, oy = (h - ph) / 2;
@@ -132,7 +132,7 @@
     /* 三个节点串成环：一间房，三个项目 */
     nodes: {
       colors: ["#d81e3a", "#5fd0e6"],
-      dim: 0.78,
+      dim: 0.88,
       draw: function (g, w, h) {
         var cx = w / 2, cy = h / 2;
         var R = 172, r = 34;
@@ -155,7 +155,7 @@
     /* 一起听：两个人 + 声波 */
     listen: {
       colors: ["#d81e3a", "#ff6fae"],
-      dim: 0.82,
+      dim: 0.90,
       draw: function (g, w, h) {
         var cy = h / 2;
         g.lineWidth = 8;
@@ -173,7 +173,7 @@
     /* 全屏歌词：五行歌词，中间一行最长 */
     lyrics: {
       colors: ["#ff7848", "#ffd08a"],
-      dim: 0.5,
+      dim: 0.85,
       draw: function (g, w, h) {
         var rows = [0.44, 0.64, 0.9, 0.6, 0.36];
         var bh = 20, gap = 34;
@@ -191,7 +191,7 @@
     /* 灵动岛：胶囊 + 封面 + 均衡条 */
     island: {
       colors: ["#5fd0e6", "#d81e3a"],
-      dim: 0.78,
+      dim: 0.88,
       draw: function (g, w, h) {
         var cw = 430, ch = 122;
         var x = (w - cw) / 2, y = (h - ch) / 2;
@@ -211,7 +211,7 @@
     /* 15 套主题：15 个色点围成一圈 */
     themes: {
       colors: ["#ffb56b", "#5fd0e6"],
-      dim: 0.5,
+      dim: 0.82,
       draw: function (g, w, h) {
         var cx = w / 2, cy = h / 2, r = 156;
         g.lineWidth = 6;              // 小色点用描边：粒子沿圆周排，才不会糊成一团
@@ -228,7 +228,7 @@
     /* 版本支持：两列并列的版本胶囊（4 × 2） */
     lists: {
       colors: ["#5fd0e6", "#8e7cff"],
-      dim: 0.54,
+      dim: 0.82,
       draw: function (g, w, h) {
         var pw = 152, ph = 42, gx = 58, gy = 20;
         var tw = pw * 2 + gx, th = ph * 4 + gy * 3;
@@ -371,13 +371,13 @@
   var COUNT = 0;
 
   function buildCount() {
-    // 形状笔画变粗后需要更多粒子才「连得起来」，整体比上一版提高约六成
+    // 形状笔画饱满连贯，增加粒子预算打造丰富粒子流光效果
     var area = W * H;
-    var n = Math.round(area / 1500);
+    var n = Math.round(area / 1100);
     var cores = navigator.hardwareConcurrency || 4;
-    if (W < 720) n = Math.round(n * 0.6);
-    if (cores <= 4) n = Math.round(n * 0.78);
-    return Math.max(340, Math.min(1000, n));
+    if (W < 720) n = Math.round(n * 0.7);
+    if (cores <= 4) n = Math.round(n * 0.85);
+    return Math.max(480, Math.min(1280, n));
   }
 
   function initParticles() {
@@ -540,10 +540,10 @@
     if (!ready) { ready = true; canvas.classList.add("ready"); }
     if (!sprites.length) sprites = palette("hero").map(makeSprite);
 
-    // 整层亮度：聚合成形时更亮；文字密集的区块整体压暗（dim），别跟正文抢
+    // 整层亮度与粒子饱满度增强：聚合成形时璀璨夺目，流光更丰富
     ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha = (0.24 + 0.5 * form) * curDim;
-    var base = 2.1 + form * 4.0;
+    ctx.globalAlpha = (0.35 + 0.52 * form) * curDim;
+    var base = 2.4 + form * 4.2;
 
     for (var b = 0; b < BUCKETS; b++) {
       var img = sprites[b];
