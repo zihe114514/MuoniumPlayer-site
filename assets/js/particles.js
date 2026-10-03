@@ -85,6 +85,32 @@
         g.closePath(); g.fill();
       }
     },
+    /* 核心技术与声学引擎展台：SDF 液态透镜棱镜 + 对称声学动态波形 */
+    tech: {
+      colors: ["#5fd0e6", "#d81e3a"],
+      dim: 0.68,
+      draw: function (g, w, h) {
+        var cx = w / 2, cy = h / 2;
+        rr(g, cx - 110, cy - 110, 220, 220, 36);
+        g.lineWidth = 7;
+        g.stroke();
+        g.beginPath(); g.arc(cx, cy, 64, 0, Math.PI * 2); g.stroke();
+        g.beginPath(); g.arc(cx, cy, 14, 0, Math.PI * 2); g.fill();
+        g.lineWidth = 6;
+        var barHeights = [45, 80, 120, 70, 35];
+        barHeights.forEach(function (bh, i) {
+          var xOff = 135 + i * 26;
+          g.beginPath();
+          g.moveTo(cx - xOff, cy - bh / 2);
+          g.lineTo(cx - xOff, cy + bh / 2);
+          g.stroke();
+          g.beginPath();
+          g.moveTo(cx + xOff, cy - bh / 2);
+          g.lineTo(cx + xOff, cy + bh / 2);
+          g.stroke();
+        });
+      }
+    },
     /* 两个等宽面板：两张卡片等权并列 —— 「两个客户端，各自的路」 */
     twins: {
       colors: ["#d81e3a", "#8e7cff"],
