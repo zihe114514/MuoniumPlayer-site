@@ -748,37 +748,29 @@
             <div class="clog-grp">
               <span class="clog-tag new">新增</span>
               <ul>
-                <li><b>实时音乐频谱（HUD 全宽 & 控制栏微型）</b>：接入底层实时音频流 FFT 采样，支持 HUD 底部 64 柱全宽跳动频谱与播放器微型频谱；自适应跟随主题色彩，全屏与背包界面智能避让 · <a class="lk" href="#spectrum">详见文档</a></li>
-                <li><b>灵动岛四级优先级抢占队列</b>：新增 <code>IslandNoticeQueue</code> 四级排队（HIGH / INSTANT / NORMAL / LOW），关键报错强占不漏，切歌/音量即时更新，普通通知排队恢复</li>
-                <li><b>手动切歌即时混音与交叠加频谱让位</b>：手动切歌独立线程取流预备零断音，旧歌出场低频主动让位（-12dB），新歌带 1.25dB 余量进场；进场方人声按帧减除，接缝粒子与交接环流光 · <a class="lk" href="#automix-manual">详见文档</a></li>
-                <li><b>第一轮渲染与加载专项性能优化</b>：弹簧动画解析导数与零计算休眠，Skia 原生 TextBlob 布局 LRU 缓存，贴图复用直接内存与后台上传 2ms tick 软预算，全屏歌词空闲协作预热 · <a class="lk" href="#rendering-performance">详见文档</a></li>
-                <li><b>整面液态透镜真玻璃</b>：重做为整面液态透镜（<code>GlassLiquidSurface</code>），按 squircle 距离场非线性物理折射替代磨砂底，边缘光泽并入透镜本体，主界面、灵动岛、开合/主题过渡与引导页全部接入 · <a class="lk" href="#glass">详见文档</a></li>
-                <li><b>二级弹窗 NcmSheet 规范化与全量玻璃收口</b>：「一起听」等二级弹窗全面重构接入 <code>NcmSheet</code> 骨架，统一标准时钟，手搓控件全部接入 PLATE / SHEET / RIM 精准分档</li>
-                <li><b>侧栏无闪断导航与 FLIP 平滑过渡</b>：左栏 FLIP 平滑补间，搜索框跨组件树重建复用（保留文字/光标/焦点），<code>NavigationRequestGate</code> 票据作废机制防慢网络乱序翻案 · <a class="lk" href="#sidebar-motion">详见文档</a></li>
-                <li><b>一起听分层代解析与跨平台救援契约</b>：服务端 L0~L3 串行逐层推进（原链 → 会员贡献 → LX 脚本 → 跨平台换源），支持当场弃权与改派救援直链直接出声</li>
-                <li><b>贡献会员默认开启</b>：老玩家安全自动平滑迁移生效，仅在本机解析临时流直链，账号凭据绝不出机</li>
-                <li><b>房间音频预热与预分析</b>：前瞻窗口预拉取音频与分析结果（<code>RoomAudioPreloader</code>），换歌时钟静默窗按交叠长度开启</li>
-                <li><b>JNA 5.17.0 对齐</b>：嵌入版对齐 MC 自带的 5.17.0（1.21.11 / 26.2 / 26.3）</li>
+                <li><b>实时音乐频谱</b>：游戏底边、播放器控制栏与全屏歌词页都能跟着音乐跳动；柱数、高度与颜色可调，也能自动跟主题或封面 · <a class="lk" href="#spectrum">详见文档</a></li>
+                <li><b>玻璃质感全面重做</b>：面板像真的玻璃，能透出并弯折身后的画面；侧栏一整列融成一块，弹窗与卡片质感统一 · <a class="lk" href="#glass">详见文档</a></li>
+                <li><b>灵动岛通知会排队</b>：要紧的事（下载、报错）优先弹出，切歌与音量即时更新，普通通知按顺序来，不再互相挤掉</li>
+                <li><b>一起听「代解析」</b>：房间里播放不了的歌可以请其他成员帮忙——对方能拒绝、能先报个时长，也能帮你换个平台找到能播的版本；「贡献解析」默认开启，账号凭据不出你的电脑 · <a class="lk" href="#listen-together">详见文档</a></li>
+                <li><b>切歌更跟手</b>：点了新歌画面立刻跟上；等旧歌淡完，新歌无缝接上、不断音。两首歌交叠的那一段，在进度条上看得清清楚楚 · <a class="lk" href="#automix-manual">详见文档</a></li>
+                <li><b>换源徽标</b>：换了音源的歌会标明现在从哪来——「已换源 · 网易云」「已换源 · 野花·kw」</li>
               </ul>
             </div>
             <div class="clog-grp">
               <span class="clog-tag opt">优化</span>
               <ul>
-                <li>材质默认值转向透镜：tint 0.12，blur sigma 0.75，实时采集默认开，退役亮部溢出与融合半径</li>
-                <li><code>GlassBackdrop</code> blit 显式指定 <code>GL_READ_BUFFER/GL_DRAW_BUFFER</code>，防世界管线改走缓冲拷到黑帧</li>
-                <li>全屏歌词淡入未开始前跳过排版渲染，白色调制直接调节 Paint Alpha 避免每帧构造 native ColorFilter</li>
-                <li>五版本源码并流：共享业务代码统一汇入 <code>muonium-common</code>，工程编译与分发稳定性大幅提升</li>
+                <li><b>大歌单更顺滑</b>：几千首的列表滚动不卡；切栏目、开合播放器的动画更利落，文字不发糊</li>
+                <li><b>更流畅省资源</b>：空闲时几乎不占算力；一起听里下一首要放的歌提前备好，轮到直接出声</li>
+                <li><b>少调两项设置</b>：玻璃默认就是调好的效果；侧栏切换不再闪断，搜索词不会丢</li>
               </ul>
             </div>
             <div class="clog-grp">
               <span class="clog-tag fix">修复</span>
               <ul>
-                <li>1.21.11 游戏内真玻璃发黑：采集帧 alpha 强制不透明</li>
-                <li>1.20.1/1.21.1 采集闪烁与拉丝：按显示帧 16ms 闸，同帧第二个 <code>beginFrame</code> 不再重复采集自身</li>
-                <li>个人暂停三处收口：快照不替开声、解除严格跟随权威位置、带 play 帧兜底防永久静默</li>
-                <li>协议解码试解析：先试解析合法才算裸 JSON，避免长度 123 的 varint 误判</li>
-                <li>邀请码复制判空与预取盘点独立单线程池（避免大文件推迟）</li>
-                <li>进度条取色从控件创建挪入每帧回调，解决切换主题时进度条颜色不随动问题</li>
+                <li><b>1.21.11 游戏内玻璃发黑</b>；<b>1.20.1 / 1.21.1 玻璃拉丝闪烁</b></li>
+                <li><b>一起听个人暂停</b>后不再一直没声音；邀请码复制等几处小问题</li>
+                <li><b>进度条颜色跟主题走</b>：换主题或封面配色后立刻跟上</li>
+                <li>点歌进入播放页时，封面最后不再闪一下</li>
               </ul>
             </div>
           </div>
