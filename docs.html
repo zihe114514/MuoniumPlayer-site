@@ -108,7 +108,7 @@
         </div>
         <p class="muted small" data-page-node-id="xFF7T9ETBVntYYlhRuLhHu">FFmpeg 放进系统 PATH，或直接丢进 <code data-page-node-id="58hWImCVBe0mWmdoV8MrQ2">.minecraft/config/muonium/bin/</code>。</p>
 
-        <div class="note" data-page-node-id="hVMJSrYdUH0fym3AvjBFiV"><b>Windows 开箱即用；Linux / macOS / 安卓需要伴生包。</b>主包只内置 Windows x64 的图形原生库。其他系统下载对应平台的伴生包 zip，解压到 <code data-page-node-id="58hWImCVBe0mWmdoV8MrQ2">config/muonium/native/skija/</code> 即可，渲染层约 20 秒内自动生效，不用重启游戏；缺包时游戏里会直接提示缺什么、去哪下，不再「游戏能进、界面出不来」。安卓（arm64 / x64）真机验证过：渲染器选 MobileGlues 并关闭 ANGLE 即可。</div>
+        <div class="note" data-page-node-id="hVMJSrYdUH0fym3AvjBFiV"><b>Windows 开箱即用；Linux / macOS / 安卓会自动补上。</b>主包只内置 Windows x64 的图形原生库。其他系统第一次启动时，模组会自己把对应平台的原生库下好装好（进度直接画在缺库提示上），装完约 20 秒内渲染层自动生效，<b>不用手动下包、不用解压、也不用重启游戏</b>；下载失败才会回到手动补包，并原样给出包名、下载页与目标目录。安卓（arm64 / x64）真机验证过：渲染器选 MobileGlues 并关闭 ANGLE 即可。</div>
       </article>
 
       <!-- 按键 -->
@@ -642,7 +642,7 @@
       <article class="doc-page" id="limits" data-page-node-id="KACdVmaGrmkWzQow194k92">
         <h2 data-page-node-id="HjbrCdtbv8nSJNaolcWqyX">已知限制</h2>
         <ul data-page-node-id="cYKTKNAoQg2dw72l1u0NPw">
-          <li data-page-node-id="8o70uGX7mTsEifTnG6Gyhd">主包只内置 <b>Windows x64</b> 的图形原生库；Linux / macOS / 安卓要另装对应平台的伴生包（见上方安装一节），安卓还需渲染器选 MobileGlues 并关闭 ANGLE</li>
+          <li data-page-node-id="8o70uGX7mTsEifTnG6Gyhd">主包只内置 <b>Windows x64</b> 的图形原生库；Linux / macOS / 安卓缺少时会<b>自动下载</b>对应平台的伴生包（见上方安装一节），下载不下来才需要手动补；安卓还需渲染器选 MobileGlues 并关闭 ANGLE</li>
           <li data-page-node-id="wODEO5fbpt8pLV26sFqCah">网易云官方一起听受官方接口限制，加入方无法自动跟随主机的暂停与切歌，需要手动同步一次</li>
           <li data-page-node-id="Hlmu7Ks3k8i7oBOowMGbAM">自定义音源脚本不支持 <code data-page-node-id="rSY8SbshNOvri8Nz5l3vbs">#私有字段</code>、没有单独的代理设置，个别返回 GBK 的老接口会乱码；沙箱与预算封顶是 1.6.0 才加的，脚本仍可发网络请求</li>
           <li data-page-node-id="eBarWFAZ3Tncic9NKFcCcU">YouTube 给的是有时效的高码率 AAC 流，<b data-page-node-id="kxijRdfsrT6KqmaecAp9nY">不代表无损</b>；直播与无可用音频流的结果会被跳过；<b>能不能播完整还取决于当前出口 IP 拿到的字节窗口</b>（实测「出口 IP × 视频」只放行 1 MiB，重新解析不续），取不满时表现是这首播不了</li>
@@ -673,7 +673,7 @@
           <details data-page-node-id="eWeJ4UBcoGctdv24YHqhwS">
             <summary data-page-node-id="gv9XZaJnZuPq5RCHA4dno9">游戏能进，但按右 Shift 什么都不出来</summary>
             <div class="ans" data-page-node-id="dPDheAsn11cJk5028urWyw">当前发布包只带 Windows x64 的图形原生库。非 Windows 系统下渲染层会整体停用，
-              而且日志里不一定有异常。也顺手确认一下 jar 文件名里的 MC 版本与加载器和你的实际环境一致。</div>
+              而且日志里不一定有异常 —— 此时按提示等它自动下载装好即可（进度就显示在缺库提示上），下载失败它会告诉你去哪手动补。也顺手确认一下 jar 文件名里的 MC 版本与加载器和你的实际环境一致。</div>
           </details>
           <details data-page-node-id="AXZDgEIehLIzXX3tGQJu9z">
             <summary data-page-node-id="uTteUI7EbC758Ssrsp7j5Z">某首歌放不出来</summary>
@@ -755,7 +755,8 @@
                 <li><b>一起听「代解析」</b>：房间里播放不了的歌可以请其他成员帮忙——对方能拒绝、能先报个时长，也能帮你换个平台找到能播的版本；「贡献解析」默认开启，账号凭据不出你的电脑 · <a class="lk" href="#listen-together">详见文档</a></li>
                 <li><b>切歌更跟手</b>：点了新歌画面立刻跟上；等旧歌淡完，新歌无缝接上、不断音。两首歌交叠的那一段，在进度条上看得清清楚楚 · <a class="lk" href="#automix-manual">详见文档</a></li>
                 <li><b>换源徽标</b>：换了音源的歌会标明现在从哪来——「已换源 · 网易云」「已换源 · 野花·kw」</li>
-                <li><b>Linux / macOS / 安卓支持</b>：非 Windows 系统下载对应平台的伴生包解压即用，不用重启游戏；缺包时游戏里直接告诉你怎么补</li>
+                <li><b>Linux / macOS / 安卓支持</b>：非 Windows 系统缺少图形原生库时<b>自动下载安装</b>，不用手动下包解压、不用重启游戏；装好即自动生效，失败才回手动补包</li>
+                <li><b>缺原生库会自己补</b>：需要图形原生库的平台若本机一份都没有，模组会自动下载对应平台的那一份并装好，进度、结果都写在游戏内的提示上，全程不用碰文件夹</li>
               </ul>
             </div>
             <div class="clog-grp">
@@ -771,6 +772,8 @@
               <ul>
                 <li><b>1.21.11 游戏内玻璃发黑</b>；<b>1.20.1 / 1.21.1 玻璃拉丝闪烁</b></li>
                 <li><b>一起听个人暂停</b>后不再一直没声音；邀请码复制等几处小问题</li>
+                <li><b>暂停时拖进度条不再出声</b>：暂停状态下拖动只会挪位置，不会把声音带出来；恢复播放从新位置接着放</li>
+                <li><b>播放键不再叠音</b>：连点播放/暂停不会把同一首歌叠着放好几层，音量也不再越点越大</li>
                 <li><b>进度条颜色跟主题走</b>：换主题或封面配色后立刻跟上</li>
                 <li>点歌进入播放页时，封面最后不再闪一下</li>
               </ul>
