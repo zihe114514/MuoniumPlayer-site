@@ -58,6 +58,7 @@
         <li data-page-node-id="XeCGb8atkZDUFonXTKZBuH"><a href="#custom-source" data-page-node-id="GoXjxVhbeeVkG7kiCZ1Me2">自定义音源脚本</a></li>
         <li data-page-node-id="HTaS1T7ZCJGHbh6V0HJcrF"><a href="#discover" data-page-node-id="pyv0Zj0E1Nu6IMrKK27p9S">搜索 · 发现 · 歌单</a></li>
         <li data-page-node-id="pEewTBVF1FSywo7DsvY0VL"><a href="#playback" data-page-node-id="nrUB8NWvBg4pNKHnViZS2C">播放 · 音质 · Automix</a></li>
+        <li data-page-node-id="Vi7p3rEfxQ2nLb8sKwZ1mD"><a href="#viper" data-page-node-id="Kf4tYq9dRw6sNx2mHvB3pL">音效与预设</a></li>
         <li data-page-node-id="ki1vinFIxDcrHyEPBwN6Hu"><a href="#cache" data-page-node-id="4YoVtv1NIH57xgxgrRrHrf">缓存与下载</a></li>
         <li data-page-node-id="5qi40bnmZwOroj0nJE9Gpt"><a href="#lyrics" data-page-node-id="y9SCzjTdQQM0OzULnPE1Ql">歌词系统</a></li>
         <li data-page-node-id="5ljlYKusQLGV2Wdi90ulgX"><a href="#appearance" data-page-node-id="xKGfqbwWUMGG2KwxFZ91Lc">主题 · 字体 · HUD · 灵动岛 · 频谱</a></li>
@@ -373,6 +374,26 @@
           <li><b>离线分轨人声减除</b>：在开启进阶模式且具备分轨模型时，若两首歌交叠区出现重合唱词，进场方人声将基于离线分轨素材按帧减除，消除双主唱同时开嗓的干扰。</li>
           <li><b>接缝动效与交接环</b>：交叠窗口在进度条上带有平滑流光，播放头附带柔和粒子轨道与内环闪光动效。</li>
         </ul>
+        <h3 id="viper">音效与预设：兼容 ViPER 预设文件格式</h3>
+        <p>播放条右下角多了一个调音入口（位置在<b>音质选择右侧、音量滑条左侧</b>，任何面板宽度下都不与两者重叠）。
+           点开是一张单页浮层：总开关、预设列表、从文件导入、删除与状态行。</p>
+        <ul>
+          <li><b>兼容 ViPER 预设文件格式</b>：旧 XML 布局、v1、schema 2 与 2.1 四代预设都能直接导入，
+              按字段逐条换算到你自己的配置目录，不需要手工转换。这是格式互通 —— 你自己的预设文件怎么写的，
+              这里就怎么读。</li>
+          <li><b>即改即存即生效</b>：选用、取消、导入、删除都立刻作用到下一个音频缓冲，不用等下一首歌装载，
+              也不用手动「应用」。</li>
+          <li><b>随包内置 8 个卷积核与对应预设</b>：首次装载曲目或第一次打开面板时自动补缺铺设到
+              <code>config/muonium/viper/</code>，<b>只补缺失、绝不覆盖你自己改过的同名文件</b>。
+              删掉的内置项不会自己复活；想全部恢复，删掉同目录下的 <code>.builtin-bundle</code> 即可。</li>
+          <li><b>调参界面</b>：面板页脚进「调参」，24 组参数按字段类型分发 —— 开关、可拖滑条、
+              档位步进，以及从 <code>kernels/</code> 与 <code>ddc/</code> 目录里现算的候选清单。
+              拖动静默改工作副本、松手才落盘一次；「重载底稿」丢弃全部修改从磁盘重读。</li>
+          <li><b>内核格式</b>：卷积核支持 16/32-bit、PCM/float、单/立体声，44.1 kHz 与 48 kHz 直接可用。</li>
+        </ul>
+        <div class="note"><b>音效链为按个人使用前提的忠实移植，公开包含有这部分能力。</b>上游 ViPERDSP 未附许可证
+          （All Rights Reserved，仅限个人使用、禁止商用），本项目本身不是商业 mod：免费发布、不收费，
+          这部分能力也仅在非商业前提下随包提供，<b>禁止用于任何商业用途</b>。</div>
       </article>
 
       <!-- 缓存 -->
@@ -755,6 +776,7 @@
                 <li><b>一起听「代解析」</b>：房间里播放不了的歌可以请其他成员帮忙——对方能拒绝、能先报个时长，也能帮你换个平台找到能播的版本；「贡献解析」默认开启，账号凭据不出你的电脑 · <a class="lk" href="#listen-together">详见文档</a></li>
                 <li><b>切歌更跟手</b>：点了新歌画面立刻跟上；等旧歌淡完，新歌无缝接上、不断音。两首歌交叠的那一段，在进度条上看得清清楚楚 · <a class="lk" href="#automix-manual">详见文档</a></li>
                 <li><b>换源徽标</b>：换了音源的歌会标明现在从哪来——「已换源 · 网易云」「已换源 · 野花·kw」</li>
+                <li><b>ViPER 音效与预设</b>：兼容 ViPER 预设文件格式（四代预设直接导入），24 组参数可视化调参（开关 / 滑条 / 档位 / 候选清单），即改即存即生效；随包内置 8 个卷积核 · <a class="lk" href="#viper">详见文档</a></li>
                 <li><b>Linux / macOS / 安卓支持</b>：非 Windows 系统缺少图形原生库时<b>自动下载安装</b>，不用手动下包解压、不用重启游戏；装好即自动生效，失败才回手动补包</li>
                 <li><b>缺原生库会自己补</b>：需要图形原生库的平台若本机一份都没有，模组会自动下载对应平台的那一份并装好，进度、结果都写在游戏内的提示上，全程不用碰文件夹</li>
               </ul>
@@ -776,6 +798,7 @@
                 <li><b>播放键不再叠音</b>：连点播放/暂停不会把同一首歌叠着放好几层，音量也不再越点越大</li>
                 <li><b>进度条颜色跟主题走</b>：换主题或封面配色后立刻跟上</li>
                 <li>点歌进入播放页时，封面最后不再闪一下</li>
+                <li><b>安卓端拖尾残影</b>：歌词滚动拖尾、HUD 编辑器残影与换句闪烁（部分手机 GL 翻译层清屏失效）</li>
               </ul>
             </div>
           </div>
