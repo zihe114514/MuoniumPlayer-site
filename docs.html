@@ -15,7 +15,7 @@
 <header class="nav" data-page-node-id="fCYFJ0zsOcMK0FJwbNQENZ">
   <div class="nav-in" data-page-node-id="2Itz753s5AhSwojM4NGa9S">
     <a class="brand" href="index.html" data-page-node-id="coIYGXKBiHVqOTk8k7Glgi">
-      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="yBJjhIt0tMR8KnMhAd9Jie"> MuoniumPlayer <em data-page-node-id="s6vgNpr4oJXEOg5N1S3PwE">v1.9.0</em>
+      <img src="assets/img/logo.svg" alt="MuoniumPlayer" data-page-node-id="yBJjhIt0tMR8KnMhAd9Jie"> MuoniumPlayer <em data-page-node-id="s6vgNpr4oJXEOg5N1S3PwE">v1.9.1</em>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false" data-page-node-id="Zyb10yhIr2fpRQuJEr0kOo">☰</button>
     <nav class="nav-links" data-page-node-id="BLdcViM234FZpiSFt0uNuB">
@@ -38,7 +38,7 @@
   <div class="wrap" data-page-node-id="0swwZel38U1yuQxVNNeKlc">
     <div class="eyebrow" data-page-node-id="XVCfwJdYH7D6Y2oLdnK6nx">Documentation</div>
     <h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:10px" data-page-node-id="a7JY07KNRJRX3lRpeuInIG">使用文档</h1>
-    <p class="muted" data-page-node-id="4ExjFeUCopE92taNdRVPtW">一份就够：从安装到排错。所有内容对照 v1.9.0。</p>
+    <p class="muted" data-page-node-id="4ExjFeUCopE92taNdRVPtW">一份就够：从安装到排错。所有内容对照 v1.9.1。</p>
   </div>
 </section>
 
@@ -762,8 +762,43 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">1.9.0</span>
+            <span class="clog-ver">1.9.1</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>包小了一大圈</b>：主包从 50 多 MB 瘦到 <b>约 14~17 MB</b>——界面字体、脚本转译器与图形原生库改为首次需要时自动下载，下载进度与结果都写在游戏内提示上，装好即生效，不用重启游戏</li>
+                <li><b>按钮悬浮说明</b>：播放条上的播放顺序、音效调音台、待播列表、一起听，以及侧栏的主题、字体、窗口大小、刷新、公告，悬停半秒会浮出一句功能说明——右键才有的隐藏功能（如播放顺序右键切无缝交接）也写在里面</li>
+                <li><b>侧栏刷新按钮按平台刷新</b>：QQ音乐 / 酷狗 / 哔哩哔哩 / 汽水模式下点刷新就是重拉当前平台的账号歌单（以前只刷新网易云）；成功弹出同步了多少个歌单，失败说明原因，旧数据原样保留</li>
+                <li><b>待播列表接入一起听</b>：房间模式下「下一首播放」抽屉直接显示房间歌单，可以手动排列顺序</li>
+                <li><b>混响音效</b>：音效调音台新增混响（JamesDSP 内核），挂在 ViPER 音效链尾，房间、音乐厅一类的空间感自己调</li>
+                <li><b>缺 FFmpeg 一键装好</b>（Windows）：弹提示点一下确认就自动安装，装完即生效，不用重启游戏</li>
+                <li><b>LX 自定义源支持从网址导入</b>：粘贴脚本链接即可导入，入口在自定义源页脚</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li><b>首次打开播放器更快</b>：界面构造与图标纹理分三段预热，进游戏后头一次切到播放器不再顿一下</li>
+                <li><b>自动下载更稳</b>：字体、原生库这类自动下载的镜像源从 3 个扩到 5 个，同一镜像支持断点续传</li>
+                <li><b>LX 转译器未就绪时</b>，自定义源脚本会等它就绪后自动加载，不再直接失败</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>手机档真玻璃整体关闭</b>：液态玻璃 / 琉璃在手机上不可选、配置置灰，避开安卓 GL 翻译层的已知问题；桌面端不受影响</li>
+                <li><b>打开界面瞬间玻璃背景发黑</b>：现在立即采用当前画面，不再等下一帧</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">1.9.0</span>
+            <span class="clog-flag">上一版</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -806,7 +841,7 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">1.8.0</span>
-            <span class="clog-flag">上一版</span>
+            <span class="clog-flag">更早</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
