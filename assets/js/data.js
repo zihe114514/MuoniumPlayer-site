@@ -10,17 +10,14 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES =
-    "1.9.0 带来多项重大升级：\n" +
-    "【音乐频谱】接入实时音频 FFT 采样，支持 HUD 游戏内全宽底部 64 柱频谱与播放器控制栏微型频谱，跟随主题色彩自适应取色，全屏与背包界面智能避让；\n" +
-    "【灵动岛四级调度】灵动岛通知重构为四级优先级抢占队列（HIGH / INSTANT / NORMAL / LOW），支持打断现场记忆与恢复，关键报错强占不漏；\n" +
-    "【Automix 进阶与手动混音】点歌后台独立线程取流预备零断音，手动切歌交叠加频谱让位（出场低频 -12dB 让位、新歌带 1.25dB 余量进场），进场人声按帧减除，接缝粒子与交接环视觉动效；\n" +
-    "【性能与流畅度优化】弹簧动画解析导数与零计算休眠，Skia 原生 TextBlob 布局 LRU 缓存，贴图直接内存复用与后台上传 tick 软预算，全屏歌词空闲协作预热；\n" +
-    "【侧栏无闪断导航】左栏 FLIP 平滑过渡，搜索框跨组件树重建复用（保留文字/光标/焦点），NavigationRequestGate 票据机制防异步乱序覆盖；\n" +
-    "【液态透镜真玻璃】真玻璃重做为整面液态透镜（squircle 物理距离场折射），全界面与灵动岛实时物理折射，解决 1.21.11 发黑与 1.20.1/1.21.1 闪烁；二级弹窗全量 NcmSheet 规范化与 PLATE/SHEET/RIM 边缘光分档；\n" +
-    "【系统播放器镜像】支持 Windows SMTC，键盘多媒体键、耳机键与系统媒体浮层无缝联动；\n" +
-    "【HUD 与界面】设置页重构为 7 大类并接入 ModernUI 渲染，私人 FM 升级为 Hero 唱片卡，新增 Mu 本地歌单与下一首播放；\n" +
-    "【一起听 v2】队列插队/点歌/歌单三档优先级，支持整张灌歌单；分层代解析与跨平台救援（L0 原链 -> L1 VIP 贡献 -> L2 LX 自定义脚本 -> L3 跨平台检索替换与派单），答不上立刻弃权不干等，老玩家默认开启贡献；音频预热与单曲预分析；个人暂停与时钟静默窗；\n" +
-    "【新版本与环境】新增 Minecraft 26.3（Fabric / NeoForge），JNA 嵌入版对齐 MC 原生 5.17.0。";
+    "1.9.2 带来多项升级：\n" +
+    "【汽水音乐完整接入】随游戏起停的本机签名后端，进游戏自动下载、自动装好，不用重启；账号歌单、红心收藏、云歌单建删改、每日推荐、音质选档、播放上报全量可用；Cookie 在游戏与后端之间双向同步，多账号存号器至多 8 个账号、头像按账号隔离，切换必经真接口校验不串号；\n" +
+    "【汽水发现流接入私人 FM】推荐 / 心情 / 生活场景 / 风格流派 / 语言地区按汽水真实体系平铺，边听边上报无限续播，不喜欢的歌扔垃圾桶就不再推；主页推荐歌单从 8 张提到 150 张；\n" +
+    "【Spotify 音源】自备 Client ID 走浏览器 OAuth 登录，搜歌、公开歌单、本人歌单与喜欢的歌都能看；点播自动跨平台换到能播的版本（Spotify 官方接口没有音频出口，这一路提供曲库与元数据）；\n" +
+    "【性能】汽水后端卡顿不再影响画面——渲染路径上的阻塞探测全部摘掉，主页渐进式分批加载；AAC 转码走 ffmpeg 快路径，汽水曲目纳入音频预取；\n" +
+    "【显示说真话】音质标签只报「所选 → 实得」；只有 30 / 60 秒试听的歌明确标出试听与降级原因；缓存命中也认当前权益；\n" +
+    "【瘦身】zstd-jni 原生库改登录网易云时按需自动下载，单包再省约 2 MB；\n" +
+    "【修复】点正在播的歌不再进度归零；起播即换大卡片；弹窗浮层不再穿透播放控制；FM 页底部不再出现无意义的「换一首」；汽水主页不再整页空白；装包按清单先清理再落新，旧版文件不残留；「后端未接受新账号」假错修好；网易云侧栏不再被汽水状态污染。";
 
   var FLK = {
     name: "Fabric Language Kotlin",
@@ -51,14 +48,14 @@ window.MP_DATA = (function () {
   var api263 = api("0.161.0+26.3", "https://modrinth.com/mod/fabric-api/versions?g=26.3");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.9.0.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-1.9.2.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
       loader: loaderId,
       loaderName: loaderName,
       file: file,
-      size: "约 54~56 MB",
+      size: "约 12~15 MB",
       java: java,
       requires: requires,
       page: RELEASES,
@@ -134,7 +131,7 @@ window.MP_DATA = (function () {
   ];
 
   return {
-    version: "1.9.0",
+    version: "1.9.2",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
