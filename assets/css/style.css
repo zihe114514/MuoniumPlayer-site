@@ -90,14 +90,12 @@ code,kbd,.mono{font-family:var(--mono);font-size:.88em}
 .nav{
   position:sticky;top:0;z-index:60;
   height:var(--nav-h);
-  background:rgba(8,9,13,.72);
-  backdrop-filter:blur(18px) saturate(150%);
-  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  background:rgba(8,9,13,.88);
   border-bottom:1px solid transparent;
   transition:background .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 .nav.nav--scrolled{
-  background:rgba(8,9,13,.86);
+  background:rgba(8,9,13,.92);
   border-bottom-color:var(--stroke);
   box-shadow:0 12px 30px -18px rgba(0,0,0,.55);
 }
@@ -212,9 +210,8 @@ section[id]{scroll-margin-top:var(--nav-h)}
 /* 播放器示意（无截图时的主视觉） */
 .mock{
   position:relative;border-radius:var(--r-xl);padding:22px;
-  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
   border:1px solid var(--stroke-2);box-shadow:var(--shadow);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
 }
 .mock::before{
   content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
@@ -423,7 +420,10 @@ td code{background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px;font-
 .doc-nav li a:hover{color:var(--ink)}
 .doc-nav li a.on{color:var(--brand-2);border-left-color:var(--brand);font-weight:600}
 .doc-main{min-width:0}
-.doc-page{padding:40px 0 40px;border-bottom:1px solid var(--stroke)}
+/* 视口外的大段文档先不算布局不绘制，滚动到附近才渲染：
+   文档页单页 15 个大章节、上百 KB 内容，全部实时排版是滚动卡顿主力 */
+.doc-page{padding:40px 0 40px;border-bottom:1px solid var(--stroke);
+  content-visibility:auto;contain-intrinsic-size:auto 720px}
 .doc-page:last-child{border-bottom:none}
 .doc-page h2{font-size:30px;margin-bottom:8px;scroll-margin-top:calc(var(--nav-h) + 24px)}
 .doc-page .lead-in{color:var(--ink-2);margin-bottom:24px;font-size:16px}
@@ -759,8 +759,8 @@ footer{border-top:1px solid var(--stroke);margin-top:60px;padding:56px 0 40px;
 @media(max-width:1100px){
   .nav-links{
     display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;
-    align-items:stretch;gap:2px;padding:14px;background:rgba(8,9,13,.97);
-    border-bottom:1px solid var(--stroke);backdrop-filter:blur(18px);
+    align-items:stretch;gap:2px;padding:14px;background:rgba(8,9,13,.98);
+    border-bottom:1px solid var(--stroke);
   }
   .nav-links.open{display:flex}
   .nav-links a{padding:12px 14px;border-radius:12px;font-size:14.5px}
@@ -1311,8 +1311,7 @@ img[data-gl].aty-live{opacity:0}
 
 /* 7 种样式 */
 .isl-bar[data-st="capsule"]{max-width:300px}
-.isl-bar[data-st="glass"]{background:rgba(255,255,255,.1);backdrop-filter:blur(16px) saturate(160%);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);border-color:rgba(255,255,255,.22)}
+.isl-bar[data-st="glass"]{background:rgba(18,20,28,.72);border-color:rgba(255,255,255,.22)}
 .isl-bar[data-st="compact"]{max-width:268px;padding:7px 12px}
 .isl-bar[data-st="compact"] .isl-art{width:20px;height:20px;border-radius:6px}
 .isl-bar[data-st="compact"] .isl-s{display:none}
@@ -1328,7 +1327,6 @@ img[data-gl].aty-live{opacity:0}
 .isl-bar[data-st="focus"] .isl-t{font-size:15px}
 .isl-bar[data-st="focus"] .isl-p{position:static;height:3px;border-radius:3px;margin-top:8px}
 .isl-bar[data-st="liquid"]{background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.05));
-  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
   border-color:rgba(255,255,255,.3);border-radius:26px;max-width:352px;
   box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35)}
 

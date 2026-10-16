@@ -77,9 +77,12 @@
   /* ---------- 滚动进场 ---------- */
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
+      var fired = false;
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); fired = true; }
       });
+      // at-fx 的图片层据此知道「有元素刚进场」，下一帧必须重画
+      if (fired) window.dispatchEvent(new Event("mp-reveal"));
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
     document.querySelectorAll("[data-reveal]").forEach(function (el) {
       // 同一父级内按序交错 70ms（内页首屏跟首页同拍，走 90ms），最多 6 档

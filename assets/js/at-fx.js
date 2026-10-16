@@ -132,6 +132,19 @@
     pushTrail(pointer.x, pointer.y, 0.55);
   }, { passive: true });
 
+  /* 帧率闸门：这类氛围特效 30fps 与 60fps 观感几乎无差，但 GPU/合成开销减半。
+     指针活跃时才放开到 60fps（拖影跟手），静止 400ms 后回落。 */
+  var FX_FPS = 30, FX_MIN_GAP = 1000 / FX_FPS;
+  var pointerLast = 0;
+  window.addEventListener("pointermove", function () { pointerLast = performance.now(); }, { passive: true });
+  function fxReady(now) {
+    return (now - pointerLast) < 400;
+  }
+
+  /* 进场/灯箱等 DOM 状态变化的统一脏标记：图片层下一帧必须重绘 */
+  var domDirty = false;
+  window.addEventListener("mp-reveal", function () { domDirty = true; }, { passive: true });
+
   /* ================================================================
      1) 背景流场
      ================================================================ */
@@ -239,11 +252,14 @@
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-    var quality = MOBILE ? 0.4 : (REDUCED ? 0.28 : 0.5);
+    /* 分辨率封顶：流场本身被 CSS 拉伸 + 模糊感，低分辨率看不出来，开销天差地别 */
+    var quality = MOBILE ? 0.35 : (REDUCED ? 0.25 : 0.4);
+    var MAX_DIM = 720;
 
     function resize() {
       W = Math.max(1, Math.round(window.innerWidth * quality));
       H = Math.max(1, Math.round(window.innerHeight * quality));
+      if (W > MAX_DIM) { H = Math.round(H * MAX_DIM / W); W = MAX_DIM; }
       canvas.width = W; canvas.height = H;
       canvas.style.width = window.innerWidth + "px";
       canvas.style.height = window.innerHeight + "px";
@@ -424,7 +440,21 @@
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform1i(U.uTex, 0);
 
-    var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    var DPR = Math.min(window.devicePixelRatio || 1, 1.25);
+
+    /* 上传纹理前先压到显示尺寸以内：这些截图原图 1920 宽、最大 1MB，
+       直接吃进 GPU 会白白多占数十倍显存与带宽 */
+    var TEX_MAX = 1280;
+    function downscale(image) {
+      var w = image.naturalWidth || image.width, h = image.naturalHeight || image.height;
+      var k = Math.min(1, TEX_MAX / Math.max(w, h));
+      if (k >= 1) return image;
+      var c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(w * k));
+      c.height = Math.max(1, Math.round(h * k));
+      c.getContext("2d").drawImage(image, 0, 0, c.width, c.height);
+      return c;
+    }
 
     function resize() {
       canvas.width = Math.max(1, Math.round(window.innerWidth * DPR));
@@ -463,7 +493,7 @@
       var go = function () {
         if (it.ready) return;
         try {
-          it.tex = makeTexture(it.img);   // 直接用已经解码的 DOM 图片，省一次请求
+          it.tex = makeTexture(downscale(it.img));   // 压到显示尺寸再吃进 GPU
         } catch (err) {
           it.img.removeAttribute("data-gl");
           return;
@@ -486,13 +516,31 @@
       }
     });
 
+    /* 脏标记跳帧：静止且无 hover 时不重绘（canvas 内容本就会留存）；
+       滚动、hover、图片就绪、resize 任一发生才画下一帧。
+       不能只看 hover——首屏从未 hover 过也必须画出第一帧。 */
+    var needFrame = true, lastSy = -1;
     function draw(time, dt) {
       if (lost) return;
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
 
       var vw = window.innerWidth, vh = window.innerHeight;
       var lightboxOpen = document.querySelector(".lightbox:not(.hidden)");
+
+      var anyHover = false;
+      for (var k = 0; k < items.length; k++) {
+        var it0 = items[k];
+        if (!it0.ready) continue;
+        anyHover = anyHover || it0.hover > 0.01;
+      }
+      var sy = window.scrollY || 0;
+      if (sy !== lastSy || anyHover || lightboxOpen || domDirty) needFrame = true;
+      domDirty = false;
+      lastSy = sy;
+      if (!needFrame) return;
+      needFrame = false;
+
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
 
       for (var k = 0; k < items.length; k++) {
         var it = items[k];
@@ -558,10 +606,16 @@
 
   var t0 = performance.now(), lastT = t0, time = 0, raf = 0;
   var slow = 0, frames = 0;
+  var lastDraw = 0;
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
     if (flow && flow.dead) flow = null;
+
+    /* 30fps 闸门：指针活跃（400ms 内有移动）时放开到原生帧率，其余时间减半 */
+    if (!fxReady(now) && now - lastDraw < FX_MIN_GAP) return;
+    lastDraw = now;
+
     if (now - lastT > 60) lastT = now - 16.7;          // 标签页切回来不要跳一大步
     var dt = Math.min(3, (now - lastT) / 16.7);
     lastT = now;
@@ -606,6 +660,7 @@
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
     } else if (!raf) {
       lastT = performance.now();
+      lastDraw = 0;
       raf = requestAnimationFrame(frame);
     }
   });

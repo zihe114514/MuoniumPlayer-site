@@ -367,17 +367,18 @@
   }
 
   /* ---------- 粒子 ---------- */
-  var particles = [], current = null, colors = [], curDim = 0.8;
+  var particles = [], byBucket = [], current = null, colors = [], curDim = 0.8;
   var COUNT = 0;
 
   function buildCount() {
-    // 形状笔画饱满连贯，增加粒子预算打造丰富粒子流光效果
+    // 预算对齐「够看」而不是「拉满」：粒子层是氛围，不是主角，
+    // 千余颗柔光贴图逐帧画在低端核显上是滚动卡顿的大头
     var area = W * H;
-    var n = Math.round(area / 1100);
+    var n = Math.round(area / 2600);
     var cores = navigator.hardwareConcurrency || 4;
     if (W < 720) n = Math.round(n * 0.7);
-    if (cores <= 4) n = Math.round(n * 0.85);
-    return Math.max(480, Math.min(1280, n));
+    if (cores <= 4) n = Math.round(n * 0.8);
+    return Math.max(220, Math.min(560, n));
   }
 
   function initParticles() {
@@ -425,6 +426,16 @@
       p.bucket = Math.floor((t.x / Math.max(1, W)) * BUCKETS);
       if (p.bucket < 0) p.bucket = 0;
       if (p.bucket > BUCKETS - 1) p.bucket = BUCKETS - 1;
+    }
+    regroup();
+  }
+
+  /* 按 bucket 重建连续分组数组，绘制从 O(N×BUCKETS) 降到 O(N) */
+  function regroup() {
+    byBucket = [];
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      (byBucket[p.bucket] || (byBucket[p.bucket] = [])).push(p);
     }
   }
 
@@ -476,9 +487,11 @@
   /* ---------- 主循环 ---------- */
   var raf = 0, last = 0, form = 0, running = false, ready = false;
   var frameAcc = 0, frameN = 0, downgraded = false;
+  var lastRun = 0;
 
   function resize() {
-    DPR = Math.min(1.5, window.devicePixelRatio || 1);
+    // DPR 封顶 1.25：柔光贴图本身是模糊的，高 DPR 只烧填充率，看不出更清楚
+    DPR = Math.min(1.25, window.devicePixelRatio || 1);
     W = window.innerWidth;
     H = window.innerHeight;
     canvas.width = Math.round(W * DPR);
@@ -489,6 +502,7 @@
     if (!particles.length) initParticles();
     current = null;
     measure();
+    regroup();
   }
 
   function step(dt, time) {
@@ -545,11 +559,13 @@
     ctx.globalAlpha = (0.35 + 0.52 * form) * curDim;
     var base = 2.4 + form * 4.2;
 
+    // 预分组数组：每桶直接遍历，不再全量 × 5 过滤
     for (var b = 0; b < BUCKETS; b++) {
+      var group = byBucket[b];
+      if (!group) continue;
       var img = sprites[b];
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        if (p.bucket !== b) continue;
+      for (var i = 0; i < group.length; i++) {
+        var p = group[i];
         var s = p.size * base;
         ctx.drawImage(img, p.x - s / 2, p.y - s / 2, s, s);
       }
@@ -560,9 +576,12 @@
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    if (!last) last = now;
-    var ms = now - last;
+    /* 30fps 闸门：星尘流动很慢，半帧率完全看不出，CPU/GPU 都省一半 */
+    if (now - lastRun < 30) return;
+    var gap = last ? Math.min(64, now - last) : 16.7;
+    lastRun = now;
     last = now;
+    var ms = gap;
     var dt = Math.min(2.4, ms / 16.667);
 
     var st = active(window.innerHeight, scrollTop());
@@ -572,16 +591,17 @@
     step(dt, now);
     draw();
 
-    // 自适应降载：连续掉帧就砍粒子数
+    // 自适应降载：连续掉帧就砍粒子数（30fps 下平均帧时约 33ms，阈值放对应宽）
     frameAcc += ms; frameN++;
-    if (frameN >= 90) {
+    if (frameN >= 60) {
       var avg = frameAcc / frameN;
       frameAcc = 0; frameN = 0;
-      if (avg > 26 && COUNT > 240 && !downgraded) {
+      if (avg > 40 && COUNT > 160 && !downgraded) {
         downgraded = true;
-        COUNT = Math.max(240, Math.round(COUNT * 0.6));
+        COUNT = Math.max(160, Math.round(COUNT * 0.6));
         particles = particles.slice(0, COUNT);
         current = null;
+        regroup();
       }
     }
   }
@@ -590,6 +610,7 @@
     if (running) return;
     running = true;
     last = 0;
+    lastRun = 0;
     raf = requestAnimationFrame(frame);
   }
   function stop() {
