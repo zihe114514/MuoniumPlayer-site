@@ -19,47 +19,41 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
+
+<a class="skip" href="#main">跳到主内容</a>
 
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer <em>v1.9.2</em>
+      <img src="assets/img/logo.svg" alt=""> MuoniumPlayer <em>v1.9.2</em>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="download.html">下载</a>
-      <a href="docs.html">文档</a>
-      <a href="docs.html#changelog">更新日志</a>
-      <a href="melodify.html">Melodify</a>
       <a href="gallery.html">画廊</a>
+      <a href="docs.html">文档</a>
+      <a href="changelog.html">更新日志</a>
       <a href="about.html">关于</a>
-      <a href="developers.html">开发者</a>
-      <a href="sponsor.html" class="is-cur" aria-current="page">赞助</a>
-      <a href="about.html#community">交流群</a>
-      <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科 ↗</a>
     </nav>
+    <a class="nav-cta" href="download.html">下载 <span aria-hidden="true">↓</span></a>
   </div>
 </header>
 
+<main id="main">
+
+
+
 <!-- ============ 副 Hero ============ -->
-<section class="sub-hero">
+<section class="page-head">
   <div class="wrap">
     <div class="eyebrow" data-reveal>Support · 赞助</div>
     <h1 data-reveal>赞助与感谢榜</h1>
-    <p class="lead" data-reveal>
-      这是四个人的个人项目，没有谁给我们发工资，也没有需要养的服务器 —— 主 Mod 跑在你自己的客户端上，
-      音频由各平台的 CDN 直发。所以赞赏不是服务费，就是给写代码这四个人的一份支持。
-      愿意的话这一页说清楚了怎么支持、感谢榜怎么上榜；不赞助，功能一个也不会少。
-    </p>
-    <div class="hero-cta" data-reveal>
-      <a class="btn btn-primary" href="#support">看赞赏码 <span class="ar">→</span></a>
-      <a class="btn btn-ghost" href="#wall">翻感谢榜</a>
-      <a class="btn btn-ghost" href="developers.html">看看这四个人</a>
-    </div>
+    <p class="lead" data-reveal>四个人的个人项目，没有要养的服务器 —— 音频由各平台 CDN 直发。赞赏不是服务费，就是给写代码这四个人的一份支持；不赞助，功能一个也不会少。</p>
   </div>
 </section>
 
@@ -75,7 +69,7 @@
     <div class="spon">
       <figure class="spon-qr" data-reveal>
         <img src="assets/img/sponsor-qr.jpg" alt="心事抱抱 的赞赏码" width="1213" height="1213" loading="lazy" decoding="async"
-             data-zoom="1" onerror="this.closest('.spon-qr').classList.add('is-empty')">
+             data-zoom onerror="this.closest('.spon-qr').classList.add('is-empty')">
         <div class="spon-empty">
           <span class="spon-empty-mark" aria-hidden="true">♫</span>
           <span>赞赏码还没放上来</span>
@@ -102,13 +96,7 @@
       </div>
     </div>
 
-    <div class="note" data-reveal>
-      <b>这钱不是服务费。</b>
-      我们没有要养的服务器，也没有域名、带宽这类按月付的开销 —— 主 Mod 是纯客户端的，
-      音频由各平台 CDN 直发到你手上。所以赞赏就是给人的一份支持，仅此而已：
-      它不换成任何优先权，我们也没有一笔账要给你看。项目刚起步时的启动资金主要由
-      <a href="developers.html" style="color:var(--brand-2)">eyz2021</a> 出的，这一段我们记着。
-    </div>
+    
   </div>
 </section>
 
@@ -172,46 +160,58 @@
   </div>
 </section>
 
+
+
+</main>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <div>
-        <a class="brand" href="index.html" style="margin-bottom:12px">
-          <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.svg" alt=""> MuoniumPlayer
         </a>
-        <p class="muted small" style="margin-top:12px;max-width:320px">
-          在 Minecraft 里装一个真正的音乐播放器。<br>当前版本 v1.9.2。
-        </p>
+        <p>把音乐装进 Minecraft。MuoniumPlayer v1.9.2 · Melodify v2.2 · MusicParty v1.3.0 · Apache License 2.0。</p>
       </div>
-      <div><h4>产品</h4><ul>
-        <li><a href="download.html">下载</a></li><li><a href="docs.html">文档</a></li>
-        <li><a href="gallery.html">画廊</a></li><li><a href="docs.html#changelog">更新日志</a></li>
-      </ul></div>
-      <div><h4>文档</h4><ul>
-        <li><a href="docs.html#getting-started">安装与上手</a></li>
-        <li><a href="docs.html#sources">音源与账号</a></li>
-        <li><a href="docs.html#listen-together">一起听</a></li>
-        <li><a href="docs.html#faq">常见问题</a></li>
-      </ul></div>
-      <div><h4>相关</h4><ul>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="download.html">下载</a></li>
+          <li><a href="docs.html">文档</a></li>
+          <li><a href="changelog.html">更新日志</a></li>
+          <li><a href="melodify.html">Melodify</a></li>
+          <li><a href="gallery.html">画廊</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>上手</h4>
+        <ul>
+          <li><a href="docs.html#getting-started">安装与上手</a></li>
+          <li><a href="docs.html#sources">音源与账号</a></li>
+          <li><a href="docs.html#listen-together">一起听</a></li>
+          <li><a href="docs.html#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关</h4>
+        <ul>
           <li><a href="about.html#community">交流群</a></li>
           <li><a href="developers.html">开发者</a></li>
-          <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科页面 ↗</a></li>
-        <li><a href="about.html">授权与致谢</a></li>
-        <li><a href="about.html#disclaimer">免责声明</a></li>
-      </ul></div>
+          <li><a href="sponsor.html">赞助与感谢榜</a></li>
+          <li><a href="about.html#license">授权与致谢</a></li>
+          <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科 ↗</a></li>
+        </ul>
+      </div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer · 作者 云杉、心事抱抱、N0ne、eyz2021 · Apache License 2.0</span>
-      <span>Apache-2.0 开源 · 音频由各平台 CDN 直发</span>
+      <span>音频由各平台 CDN 直发 · 凭据只留在你自己的电脑上</span>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/sponsors.js"></script>
-<script src="assets/js/at-cursor.js"></script>
-<script src="assets/js/at-fx.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新日志 · MuoniumPlayer</title>
+<meta name="description" content="MuoniumPlayer 更新日志：只讲玩家看得到的变化。当前版本 v1.9.2。">
+<meta property="og:title" content="更新日志 · MuoniumPlayer">
+<meta property="og:description" content="MuoniumPlayer 更新日志：只讲玩家看得到的变化。当前版本 v1.9.2。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
+<meta property="og:site_name" content="MuoniumPlayer">
+<meta property="og:image" content="https://melodifymc.cc.cd/assets/img/player-main-interface.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1032">
+<meta property="og:image:alt" content="MuoniumPlayer 播放器主界面">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">跳到主内容</a>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.svg" alt=""> MuoniumPlayer <em>v1.9.2</em>
+    </a>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="gallery.html">画廊</a>
+      <a href="docs.html">文档</a>
+      <a href="changelog.html" class="is-cur" aria-current="page">更新日志</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <a class="nav-cta" href="download.html">下载 <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 更新日志 ============ -->
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Changelog</div>
+    <h1 data-reveal>更新日志</h1>
+    <p class="lead" data-reveal>只讲看得到的变化。逐条改动以 MC 百科发布说明为准。</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+      <article class="doc-page" id="changelog">
+        <ol class="clog">
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">1.9.2</span>
+            <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>汽水音乐完整接入</b>：新增随游戏起停的本机签名后端，进游戏自动下载、自动装好，不用重启；账号歌单、红心收藏、云歌单建删改、每日推荐、播放上报全量可用；Cookie 在游戏与后端之间双向同步，并带多账号存号器——至多 8 个账号、头像按账号隔离，切换必经真接口校验；音质标签报「所选 → 实得」，只有试听的歌明确标出试听，缓存命中也认当前权益；后端只在 Windows 分发，其他平台界面如实说明</li>
+                <li><b>汽水发现流接入私人 FM</b>：推荐 / 心情 / 生活场景 / 风格流派 / 语言地区按汽水真实体系平铺，边听边上报无限续播，不喜欢的歌扔垃圾桶就不再推；主页推荐歌单从 8 张提到 150 张，渐进式分批加载</li>
+                <li><b>Spotify 音源接入</b>：自备 Client ID 走浏览器 OAuth 登录，搜歌、公开歌单、本人歌单与喜欢的歌都能看；点播自动跨平台换到能播的版本（Spotify 官方接口没有音频出口，这一路提供的是曲库与元数据）</li>
+                <li><b>包再瘦一点</b>：zstd-jni 原生库改为登录网易云账号时按需自动下载，历史遗留死重一并清掉，单包从约 13~17 MB 降到 <b>约 12~15 MB</b></li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li><b>伴生包装好自动重启游戏生效</b>：Linux / macOS / 安卓补装图形原生库后，模组会保存现场并替你重启游戏，修掉此前「装完文字图片全空、要手动重启」的一截</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>FM 点正在播的封面不再进度归零</b>：根因是被挡掉的快速交接走了「整线程重起」兜底，现在点到正在播的歌不动、暂停中按一下恢复</li>
+                <li><b>FM 起播即换大卡片</b>：交接闸只拦旧歌残影，新歌到位不再被多拦一轮、卡片不再空白等下一次重建</li>
+                <li><b>弹窗浮层打开时不再误拖底下的进度条 / 音量条 / 歌词 seek</b>：这类每帧轮询鼠标状态的控件补上了模态闸门</li>
+                <li><b>FM 底部播放栏的「换一首」按钮错位</b>：它把整组传输按钮推得压住剩余时间标签，这颗按钮本就与 FM 页重复，删除并让按钮组回到与进度条对齐</li>
+                <li><b>二级浮层接力板不再溢出画布</b>：落点滚入视口加越界闸门，去掉双重缓动的「先赖着不动再猛窜」</li>
+                <li><b>悬浮说明一律显示在按钮上方</b>：去掉「贴顶翻下方」的兜底——播放条上翻下去正被圆角裁掉半截</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">1.9.1</span>
+            <span class="clog-flag">上一版</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>包小了一大圈</b>：主包从 50 多 MB 瘦到 <b>约 13~17 MB</b>——界面字体、脚本转译器与图形原生库改为首次需要时自动下载，下载进度与结果都写在游戏内提示上，装好即生效，不用重启游戏</li>
+                <li><b>按钮悬浮说明</b>：播放条上的播放顺序、音效调音台、待播列表、一起听，以及侧栏的主题、字体、窗口大小、刷新、公告，悬停半秒会浮出一句功能说明——右键才有的隐藏功能（如播放顺序右键切无缝交接）也写在里面</li>
+                <li><b>侧栏刷新按钮按平台刷新</b>：QQ音乐 / 酷狗 / 哔哩哔哩 / 汽水模式下点刷新就是重拉当前平台的账号歌单（以前只刷新网易云）；成功弹出同步了多少个歌单，失败说明原因，旧数据原样保留</li>
+                <li><b>待播列表接入一起听</b>：房间模式下「下一首播放」抽屉直接显示房间歌单，可以手动排列顺序</li>
+                <li><b>混响音效</b>：音效调音台新增混响（JamesDSP 内核），挂在 ViPER 音效链尾，房间、音乐厅一类的空间感自己调</li>
+                <li><b>缺 FFmpeg 一键装好</b>（Windows）：弹提示点一下确认就自动安装，装完即生效，不用重启游戏</li>
+                <li><b>LX 自定义源支持从网址导入</b>：粘贴脚本链接即可导入，入口在自定义源页脚</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li><b>首次打开播放器更快</b>：界面构造与图标纹理分三段预热，进游戏后头一次切到播放器不再顿一下</li>
+                <li><b>自动下载更稳</b>：字体、原生库这类自动下载的镜像源从 3 个扩到 5 个，同一镜像支持断点续传</li>
+                <li><b>LX 转译器未就绪时</b>，自定义源脚本会等它就绪后自动加载，不再直接失败</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>手机档真玻璃整体关闭</b>：液态玻璃 / 琉璃在手机上不可选、配置置灰，避开安卓 GL 翻译层的已知问题；桌面端不受影响</li>
+                <li><b>打开界面瞬间玻璃背景发黑</b>：现在立即采用当前画面，不再等下一帧</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">1.9.0</span>
+            <span class="clog-flag">更早</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>实时音乐频谱</b>：游戏底边、播放器控制栏与全屏歌词页都能跟着音乐跳动；柱数、高度与颜色可调，也能自动跟主题或封面 · <a class="lk" href="#spectrum">详见文档</a></li>
+                <li><b>玻璃质感全面重做</b>：面板像真的玻璃，能透出并弯折身后的画面；侧栏一整列融成一块，弹窗与卡片质感统一 · <a class="lk" href="#glass">详见文档</a></li>
+                <li><b>全屏歌词背景重做</b>：新的流体背景跟着音乐流动，三种风格可选，颜色自动取自封面；设置只剩一个滑块，旧的「隐现」背景退役</li>
+                <li><b>灵动岛通知会排队</b>：要紧的事（下载、报错）优先弹出，切歌与音量即时更新，普通通知按顺序来，不再互相挤掉</li>
+                <li><b>一起听「代解析」</b>：房间里播放不了的歌可以请其他成员帮忙——对方能拒绝、能先报个时长，也能帮你换个平台找到能播的版本；「贡献解析」默认开启，账号凭据不出你的电脑 · <a class="lk" href="#listen-together">详见文档</a></li>
+                <li><b>切歌更跟手</b>：点了新歌画面立刻跟上；等旧歌淡完，新歌无缝接上、不断音。两首歌交叠的那一段，在进度条上看得清清楚楚 · <a class="lk" href="#automix-manual">详见文档</a></li>
+                <li><b>换源徽标</b>：换了音源的歌会标明现在从哪来——「已换源 · 网易云」「已换源 · 野花·kw」</li>
+                <li><b>ViPER 音效与预设</b>：兼容 ViPER 预设文件格式（四代预设直接导入），24 组参数可视化调参（开关 / 滑条 / 档位 / 候选清单），即改即存即生效；随包内置 8 个卷积核 · <a class="lk" href="#viper">详见文档</a></li>
+                <li><b>Linux / macOS / 安卓支持</b>：非 Windows 系统缺少图形原生库时<b>自动下载安装</b>，不用手动下包解压、不用重启游戏；装好即自动生效，失败才回手动补包</li>
+                <li><b>缺原生库会自己补</b>：需要图形原生库的平台若本机一份都没有，模组会自动下载对应平台的那一份并装好，进度、结果都写在游戏内的提示上，全程不用碰文件夹</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li><b>大歌单更顺滑</b>：几千首的列表滚动不卡；切栏目、开合播放器的动画更利落，文字不发糊</li>
+                <li><b>更流畅省资源</b>：空闲时几乎不占算力；一起听里下一首要放的歌提前备好，轮到直接出声</li>
+                <li><b>少调两项设置</b>：玻璃默认就是调好的效果；侧栏切换不再闪断，搜索词不会丢</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>1.21.11 游戏内玻璃发黑</b>；<b>1.20.1 / 1.21.1 玻璃拉丝闪烁</b></li>
+                <li><b>一起听个人暂停</b>后不再一直没声音；邀请码复制等几处小问题</li>
+                <li><b>暂停时拖进度条不再出声</b>：暂停状态下拖动只会挪位置，不会把声音带出来；恢复播放从新位置接着放</li>
+                <li><b>播放键不再叠音</b>：连点播放/暂停不会把同一首歌叠着放好几层，音量也不再越点越大</li>
+                <li><b>进度条颜色跟主题走</b>：换主题或封面配色后立刻跟上</li>
+                <li>点歌进入播放页时，封面最后不再闪一下</li>
+                <li><b>安卓端拖尾残影</b>：歌词滚动拖尾、HUD 编辑器残影与换句闪烁（部分手机 GL 翻译层清屏失效）</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">1.8.0</span>
+            <span class="clog-flag">更早</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>Automix 进阶模式</b>（默认关）：切歌的位置由整首歌来挑，不再只看尾奏那几十秒，配合得不够好就不硬切 · <a class="lk" href="#automix-advanced">详见文档</a></li>
+                <li><b>「切点标记」</b>（默认开）：下一次交接从哪里切、两首叠多久，直接画在进度条上 —— 信息条、播放页、歌词页三处都有 · <a class="lk" href="#automix-cue">详见文档</a></li>
+                <li><b>一起听可以整张灌歌单</b>：歌单页那颗「播放歌单」把一整张单排进房间，不打断正在播的那一首；队列分插队 / 点歌 / 歌单三档 · <a class="lk" href="#room-playlist">详见文档</a></li>
+                <li><b>灵动岛与二级菜单的玻璃接上真实背景</b>：八款样式全部跟着身后那一帧画面走，不再是画出来的假渐变 · <a class="lk" href="#glass">详见文档</a></li>
+                <li><b>玻璃多了三档可调</b>：播放器面板 / 灵动岛 / 桌面歌词 / 编辑器各一条模糊强度、整排歌曲行可以合成一块玻璃、亮部可以溢出</li>
+                <li><b>mod 图标</b>：模组列表与启动器里显示 MuoniumPlayer 自己的 logo，不再是默认占位方块</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li>进阶模式下可以<b>「一键排列」</b>整条播放顺序的接缝；整首歌扫完会在后台把接缝改到该在的位置，不用重开游戏</li>
+                <li>交接时人声压得更干净：偏到一边的和声与混响尾巴也压得住（跑过分轨模型的歌生效）</li>
+                <li>开着「实时背景采集」不再比从前更吃帧，弱机也敢开；播放器页脚那颗「音质」不再像挖在玻璃上的洞</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>在房间里点歌不再插队</b>：点任意一行播放只是排到队尾，只有「下一首播放」才插到前面 —— 不再把别人排好的歌整体往后挤</li>
+                <li><b>房间里开 Automix 不再把交叠打断</b>：两首歌叠着的那一段不会再被服务端心跳掐掉，卡一下也不会被当成进度落后硬跳</li>
+                <li><b>拖进度条不再作废这次混音</b>：拖走之后旧歌继续按现在的位置淡出，不会还在按「新歌刚进来」淡</li>
+                <li>关掉播放器不再冒出「正在下载」的假卡片</li>
+                <li>经典 HUD 编辑器里「进阶模式」那一行点不到、或者点错行</li>
+                <li><b>进度条颜色跟着主题走</b>：切主题、或者开着「封面跟随」换歌之后，不再停在开屏那一刻的颜色</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">1.7.0</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>支持 Minecraft 26.3</b>（Fabric / NeoForge）：五个 MC 版本、十个构建</li>
+                <li><b>系统播放器镜像</b>：游戏里的歌词、封面、灵动岛跟着 Windows 上正在播的那一首走，暂停 / 上下首 / 拖进度还能反过来控制外部播放器 · <a class="lk" href="#smtc-mirror">详见文档</a></li>
+                <li><b>HUD 设置多一档渲染方式</b>：内置 / OneConfig / ModernUI 三选一 · <a class="lk" href="#modernui">详见文档</a></li>
+                <li><b>侧栏本地歌单</b>：在本机新建、重命名、删除，一张单子里可以混放各个音源的歌 · <a class="lk" href="#local-playlist">详见文档</a></li>
+                <li><b>私人 FM 整页重排</b>：当前推荐改成一张 hero 卡，多了「刚才推荐过」（最多 20 首），场景标签按 默认 / 风格 / 场景 / 人群 / 私密 分组</li>
+                <li><b>第 8 款灵动岛样式「回弹胶囊」</b>：尺寸带弹簧过冲、表面按事件染色、多条事件按行堆叠</li>
+                <li>音质菜单换成信号阶梯图标并改两列；红心、搜索、登录等五处界面换成矢量字标</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li>设置分类从 12 页收成 7 页（原来有 6 页只装着一到三项），<b>旧配置不用重调</b></li>
+                <li>「下一首播放」重做：角标、强调色与插入位置按当前队列现算，从搜索结果起播会把后面的曲目续上待播</li>
+                <li>二级浮层与播放器动效统一成一套：一层层进来、反着出去，翻页可以倒回去</li>
+                <li>首启引导改成「外壳就是播放器」：删掉独立片头屏，招呼字写完 hello 再写 welcome</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>换源会弄断待播队列</b>：换源之后不再同时出现「待播看着被清空」和单曲循环下假报「没有下一首」</li>
+                <li>公告窗口一旦打开就再也关不掉</li>
+                <li>账号菜单与音源菜单的页眉字形跑到圆盘外面</li>
+                <li>私人 FM 切栏目留下上一首残影；点一枚标签把横向滚动位置一起丢掉；hero 封面压在标签行上</li>
+                <li>搜索栏「歌曲 / 歌单」标签文字偏右</li>
+                <li>接力封面漏出播放器画布；浮层第 12 档往后的卡片永久停在半透明</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">1.6.1</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+                        <ul>
+                          <li><b>公告中心</b>：清单升级为「更新 + 公告」二合一，主菜单 / 侧栏 / HUD 设置三个入口</li>
+                          <li><b>导入歌单做成全渠道</b>：粘贴链接自动识别平台，侧栏分成「导入歌单」与「我的账号歌单」两栏</li>
+                          <li><b>YouTube</b>：可选的浏览器 Cookie 登录、歌单与电台导入、官方歌词排在跨平台匹配之前</li>
+                          <li><b>汽水音乐</b>：扫码登录经外部取码工具回归，工具改为常驻复用 + 心跳</li>
+                          <li><b>lx 自定义源</b>：装载脚本前先补一层现代 JS 垫片，较新的脚本不再一装载就报错</li>
+                        </ul>
+                      </div>
+                      <div class="clog-grp">
+                        <span class="clog-tag fix">修复</span>
+                        <ul>
+                          <li>lx 自定义源「一直播放失败」：中继直链的跨协议 301 不再被当成失败</li>
+                          <li>lx 自定义源「加载即崩」的报错不再出现</li>
+                          <li>汽水账号歌单只读一页：收藏并入侧栏，曲目改走带 Cookie 的 PC 详情接口翻到底</li>
+                          <li>汽水风控弹窗期间被误判成「工具已停止」，验证完回到游戏反而报登录失败</li>
+                          <li>YouTube 电台永远打不开（恒 400）</li>
+                          <li>YouTube 选「标准」实际给到 32kbps 最低档</li>
+                        </ul>
+                      </div>
+                      <div class="clog-grp">
+                        <span class="clog-tag opt">优化</span>
+                        <ul>
+                          <li>自定义源失败会写清是哪一次请求、哪一行脚本，不再只有一个 <code>Fail</code></li>
+                          <li>mod 署名改为云杉、心事抱抱、N0ne、eyz2021；主页不再指向已停更的 1.8.9 老仓库</li>
+                          <li>侧栏「＋」等入口换成画出来的矢量记号，与栏名墨迹中心对齐</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.6.0</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li><b>一起听房间</b>：无缝交接 —— 一台真分析 → 服务端当权威广播 → 全房执行同一份计划</li>
+                  <li><b>酷狗</b>：「标准版 / 概念版」客户端身份，账号面板分段入口</li>
+                  <li><b>酷狗</b>：八档音质按权益探测；私人 FM 与红心 / 不感兴趣 / 拉黑；歌手与专辑详情；歌单删曲</li>
+                  <li><b>汽水音乐</b>：粘贴 Cookie 登录、导入分享歌单，取流链按上游对齐</li>
+                  <li><b>哔哩哔哩</b>：扫码登录</li>
+                  <li><b>lx 自定义源</b>：沙箱与宿主侧预算封顶，可放开脚本提供搜索 / 歌词 / 封面</li>
+                  <li>跨平台自动换源，新增酷我 / 咪咕候选渠道</li>
+                  <li>第四套 HUD 编辑器（Folia 风格）与 lucide 矢量图标表</li>
+                  <li>全屏歌词页：歌词搜索与手动钉住</li>
+                  <li><b>网易云</b>私人 FM：场景补全 42 项并记住选择</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>断开重连后，老服务端房间的房主兜底被永久锁死</li>
+                  <li>打开长列表时的一帧卡顿（字宽记忆表被顶满）</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>封面解码补 skija 兜底与 WebP</li>
+                  <li>酷狗多一条默认关闭的备选取流渠道（还没在线验过）</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.5.0</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>酷狗「播放的歌曲和点的那首不是一个曲子」：现在按能核对上身份的那条路取流</li>
+                  <li>取流最后一跳核对交付身份，不符即丢弃该档</li>
+                  <li>缓存名加入世代标记，旧的错误文件自然失配，无需手动清理</li>
+                  <li>万一仍有档位被换，自动降到下一档放正确的歌；三档都不可信时报「无法播放」+ 灵动岛提示，而不是偷偷放别人的歌</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.12</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li><b>酷狗</b>按实测协议重写：签名与取流全部重做</li>
+                  <li><b>酷狗</b>端点补齐：搜索 / 热搜 / 联想词 / 歌单搜索 / 推荐歌单 / 榜单 / 每日推荐 / 私人 FM / 专辑与歌手 / KRC 歌词与扫码登录</li>
+                  <li><b>酷狗</b>接上收藏与歌单写入、听歌上报、动态封面三条链路 —— 从「能登录但播不出来」变成与网易云同等可用</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>更新提示改为播放器内的纯 Skija 浮层；更新检查不再可关闭，清单缓存缩短到 30 分钟，清单源精简为三个</li>
+                  <li>下载统一导向官网下载页</li>
+                  <li>音源卡、账号头像位、引导页与侧栏的品牌标识换成真正的矢量字标</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>ffmpeg 缺失提示同样改为纯 Skija，并修掉两处会让整行文字静默不显示的渲染问题</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.11</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>首次播放时暂停图标与进度条不跟随：界面改为按「播放意图」判定，不再随引擎缓冲延迟抖动</li>
+                  <li>Folia Automix 把「测不到落点」的哨兵值当成合法落点候选，导致锚点凭空出现</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>模型目录扫描缓存「未安装」结果</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.10</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li>Folia Automix 模型安装页：可逐项或一键安装 Beat This! / HTDemucs 与运行组件</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>首次设置向导重做为与官网一致的暗色玻璃与红橙品牌视觉</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>部分 GUI Scale 与小窗口下内容过小、层级不清、文字难以阅读</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.9</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li>Folia Automix 双引擎过渡：可选 Beat This! / HTDemucs 模型分析、四类过渡、双 Deck 预滚与圆环过渡动画</li>
+                  <li>模型推理状态通知</li>
+                  <li>首次启动向导加入 Automix 模型一键安装</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag fix">修复</span>
+                <ul>
+                  <li>缺少 <code>automix.json</code> 时无缝切换被默认关闭</li>
+                  <li>旧配置缺 <code>engine</code> 字段被误判为 Folia</li>
+                  <li>模型下载进度不直观</li>
+                  <li>交接期补偿未进双 Deck 处理链</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.8</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li>配置、缓存与凭据统一收进 <code>config/muonium/</code></li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>播放器与全屏歌词的低帧率表现（查表转场曲线 + 自动性能档位）</li>
+                  <li>窗口自适应缩放，修正居中与视觉大小一致性</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.7</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>收起动画连续合并进灵动岛</li>
+                  <li>灵动岛撞击反馈</li>
+                  <li>转场性能档位</li>
+                  <li>布局预热</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.6</span>
+              <span class="clog-ver">1.4.5</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li>自定义音源脚本支持</li>
+                </ul>
+              </div>
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>HUD 设置整改</li>
+                  <li>歌词发光高斯重写</li>
+                  <li>桌面歌词 Blossom 样式</li>
+                  <li>灵动岛封面与间距</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.4</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag new">新增</span>
+                <ul>
+                  <li>全屏播放页曲目信息块</li>
+                  <li>逐行滚动歌词动效</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="clog-item">
+            <div class="clog-rail">
+              <span class="clog-ver">1.4.2</span>
+            </div>
+            <div class="clog-body">
+              <div class="clog-grp">
+                <span class="clog-tag opt">优化</span>
+                <ul>
+                  <li>音源与账号界面重做</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p style="margin-top:18px"><a class="btn btn-ghost btn-sm" href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">前往 MC 百科查看更新 ↗</a></p>
+      </article>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.svg" alt=""> MuoniumPlayer
+        </a>
+        <p>把音乐装进 Minecraft。MuoniumPlayer v1.9.2 · Melodify v2.2 · MusicParty v1.3.0 · Apache License 2.0。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="download.html">下载</a></li>
+          <li><a href="docs.html">文档</a></li>
+          <li><a href="changelog.html">更新日志</a></li>
+          <li><a href="melodify.html">Melodify</a></li>
+          <li><a href="gallery.html">画廊</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>上手</h4>
+        <ul>
+          <li><a href="docs.html#getting-started">安装与上手</a></li>
+          <li><a href="docs.html#sources">音源与账号</a></li>
+          <li><a href="docs.html#listen-together">一起听</a></li>
+          <li><a href="docs.html#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关</h4>
+        <ul>
+          <li><a href="about.html#community">交流群</a></li>
+          <li><a href="developers.html">开发者</a></li>
+          <li><a href="sponsor.html">赞助与感谢榜</a></li>
+          <li><a href="about.html#license">授权与致谢</a></li>
+          <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科 ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 MuoniumPlayer · 作者 云杉、心事抱抱、N0ne、eyz2021 · Apache License 2.0</span>
+      <span>音频由各平台 CDN 直发 · 凭据只留在你自己的电脑上</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

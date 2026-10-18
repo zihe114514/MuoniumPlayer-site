@@ -19,44 +19,47 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
+
+<a class="skip" href="#main">跳到主内容</a>
 
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer <em>v1.9.2</em>
+      <img src="assets/img/logo.svg" alt=""> MuoniumPlayer <em>v1.9.2</em>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="download.html">下载</a>
-      <a href="docs.html">文档</a>
-      <a href="docs.html#changelog">更新日志</a>
-      <a class="is-cur" href="melodify.html" aria-current="page">Melodify</a>
       <a href="gallery.html">画廊</a>
+      <a href="docs.html">文档</a>
+      <a href="changelog.html">更新日志</a>
       <a href="about.html">关于</a>
-      <a href="developers.html">开发者</a>
-      <a href="sponsor.html">赞助</a>
-      <a href="about.html#community" data-page-node-id="qmNavCommIdx">交流群</a>
-      <a href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener" data-cursor="MP 下载 ↗">Melodify 百科 ↗</a>
     </nav>
+    <a class="nav-cta" href="download.html">下载 <span aria-hidden="true">↓</span></a>
   </div>
 </header>
 
+<main id="main">
+
+
+
 <!-- ============ 副 Hero ============ -->
-<section class="sub-hero">
+<section class="page-head">
   <div class="wrap">
     <div class="eyebrow" data-reveal>Client · v2.2</div>
-    <h1 data-reveal>Melodify<span class="rotor-rot" data-page-node-id="qmMPNameRotor"> / modernMP</span></h1>
+    <h1 data-reveal>Melodify<span class="rotor-rot"> / modernMP</span></h1>
     <p class="lead" data-reveal>在 Minecraft 里装一个会感知环境的播放器。
        你在战斗、在水底、在夜晚、在建造——它会自己切到对应的歌，
        还在全屏歌词上把当前这个词放大做光晕。Apache-2.0，由 心事抱抱、云杉、N0ne 共同开发。</p>
-    <div class="hero-cta" data-reveal>
-      <a class="btn btn-primary" href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener" data-cursor="跳到 MC 百科"><span data-page-node-id="qmMPHeroBtnA">下载 Melodify</span> <span class="ar" data-page-node-id="qmMPHeroBtnB">→</span></a>
-      <a class="btn btn-ghost" href="#install" data-page-node-id="qmMPHeroBtnC">查看安装</a>
-      <a class="btn btn-ghost" href="index.html#melodify" data-page-node-id="qmMPHeroBtnD">回首页对比表 ↗</a>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px" data-reveal>
+      <a class="btn btn-primary" href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener"><span>下载 Melodify</span> <span class="ar">→</span></a>
+      <a class="btn btn-ghost" href="#install">查看安装</a>
+      <a class="btn btn-ghost" href="index.html#clients">回首页对比表 ↗</a>
     </div>
   </div>
 </section>
@@ -68,29 +71,29 @@
     <aside class="doc-nav">
       <div class="grp">项目</div>
       <ul>
-        <li><a href="#about" data-page-node-id="qmMPNavA01">这是什么</a></li>
-        <li><a href="#features" data-page-node-id="qmMPNavA02">能力一览</a></li>
-        <li><a href="#vs" data-page-node-id="qmMPNavA03">vs MuoniumPlayer</a></li>
+        <li><a href="#about">这是什么</a></li>
+        <li><a href="#features">能力一览</a></li>
+        <li><a href="#vs">vs MuoniumPlayer</a></li>
       </ul>
       <div class="grp">上手</div>
       <ul>
-        <li><a href="#install" data-page-node-id="qmMPNavB01">安装与前置</a></li>
-        <li><a href="#sources" data-page-node-id="qmMPNavB02">音源与账号</a></li>
-        <li><a href="#first-launch" data-page-node-id="qmMPNavB03">首次启动</a></li>
+        <li><a href="#install">安装与前置</a></li>
+        <li><a href="#sources">音源与账号</a></li>
+        <li><a href="#first-launch">首次启动</a></li>
       </ul>
       <div class="grp">功能</div>
       <ul>
-        <li><a href="#cadenza" data-page-node-id="qmMPNavC01">Cadenza 全屏歌词</a></li>
-        <li><a href="#ambient" data-page-node-id="qmMPNavC02">Ambient · Mood 切歌</a></li>
-        <li><a href="#beat" data-page-node-id="qmMPNavC03">Beat + EmbeatMLP</a></li>
-        <li><a href="#room" data-page-node-id="qmMPNavC04">房间协议</a></li>
+        <li><a href="#cadenza">Cadenza 全屏歌词</a></li>
+        <li><a href="#ambient">Ambient · Mood 切歌</a></li>
+        <li><a href="#beat">Beat + EmbeatMLP</a></li>
+        <li><a href="#room">房间协议</a></li>
       </ul>
       <div class="grp">参考</div>
       <ul>
         <li><a href="#changelog">更新日志</a></li>
-        <li><a href="#build" data-page-node-id="qmMPNavD01">构建产物</a></li>
-        <li><a href="#config" data-page-node-id="qmMPNavD02">配置文件</a></li>
-        <li><a href="#faq" data-page-node-id="qmMPNavD03">常见问题</a></li>
+        <li><a href="#build">构建产物</a></li>
+        <li><a href="#config">配置文件</a></li>
+        <li><a href="#faq">常见问题</a></li>
       </ul>
     </aside>
 
@@ -126,7 +129,7 @@
 
         <div class="feat-grid">
           <div class="feat">
-            <h3>YouTube Music 源 <span class="tag tag--brand" data-page-node-id="qmMPFeatTag1">独有</span></h3>
+            <h3>YouTube Music 源 <span class="tag tag--brand">独有</span></h3>
             <p>内置 <code>YouTubeMusicService</code>。签名时间戳在本机生成、不上传第三方；
                只取 <code>audio/mp4</code> 自适应流，主动跳过 Opus；和站内平台一样本地缓存，不连远端解析服务。</p>
             <ul>
@@ -137,7 +140,7 @@
           </div>
 
           <div class="feat">
-            <h3>Cadenza 全屏歌词 <span class="tag tag--brand" data-page-node-id="qmMPFeatTag2">独有</span></h3>
+            <h3>Cadenza 全屏歌词 <span class="tag tag--brand">独有</span></h3>
             <p>词云样式（hero 词居中、唱到的字描光晕、唱完的词向外漂移），独立于 MuoniumPlayer 的 10 种全屏样式。
                风格见 <code>CadenzaLyricsView</code>。</p>
             <ul>
@@ -148,7 +151,7 @@
           </div>
 
           <div class="feat">
-            <h3>Ambient · Mood 自动切歌 <span class="tag tag--brand" data-page-node-id="qmMPFeatTag3">独有</span></h3>
+            <h3>Ambient · Mood 自动切歌 <span class="tag tag--brand">独有</span></h3>
             <p>按游戏状态打 13 个标签（<code>mood</code>），由决策树强制优先级选下一首。
                标签体系见 <code>Mood.java</code>，决策树见 <code>MoodDecider.java</code>。</p>
             <ul>
@@ -159,7 +162,7 @@
           </div>
 
           <div class="feat">
-            <h3>Beat · AutoCue · Flow <span class="tag tag--brand" data-page-node-id="qmMPFeatTag4">独有</span></h3>
+            <h3>Beat · AutoCue · Flow <span class="tag tag--brand">独有</span></h3>
             <p><code>BeatAnalyzer</code> 离线估计 BPM + 相位；新增 <b>AutoCue 接缝候选打分</b>（成对精选并进行八项加权打分，分不够不硬切）与 <b>Flow 智能排列</b>（按情绪、BPM 与能量平滑度一键重排歌单顺序）。</p>
             <ul>
               <li>本地确定性计算，不联网、不上传播放历史</li>
@@ -191,7 +194,7 @@
           <table class="diff">
             <thead><tr><th>能力</th><th>MuoniumPlayer</th><th>Melodify</th></tr></thead>
             <tbody>
-              <tr><td>国内平台（网易云/QQ/酷狗/汽水/B站）</td><td>内置 7 家</td><td>—</td></tr>
+              <tr><td>国内平台（网易云/QQ/酷狗/汽水/B站）</td><td>内置多个国内平台</td><td>—</td></tr>
               <tr><td>YouTube Music</td><td>内置</td><td>内置</td></tr>
               <tr><td>10 种全屏歌词样式</td><td>✓</td><td>✓</td></tr>
               <tr><td>Cadenza 词云</td><td>—</td><td>✓</td></tr>
@@ -530,47 +533,57 @@
   </div>
 </section>
 
+
+
+</main>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <div>
+      <div class="foot-brand">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo.svg" alt="MuoniumPlayer"> MuoniumPlayer
+          <img src="assets/img/logo.svg" alt=""> MuoniumPlayer
         </a>
-        <p class="muted small" style="margin-top:12px;max-width:320px">在 Minecraft 里装一个真正的音乐播放器。</p>
+        <p>把音乐装进 Minecraft。MuoniumPlayer v1.9.2 · Melodify v2.2 · MusicParty v1.3.0 · Apache License 2.0。</p>
       </div>
-      <div><h4>产品</h4><ul>
-        <li><a href="download.html">下载（MuoniumPlayer）</a></li>
-        <li><a href="melodify.html">Melodify</a></li>
-        <li><a href="docs.html">MuoniumPlayer 文档</a></li>
-        <li><a href="gallery.html">画廊</a></li>
-      </ul></div>
-      <div><h4>Melodify</h4><ul>
-        <li><a href="#install">安装与前置</a></li>
-        <li><a href="#cadenza">Cadenza 词云</a></li>
-        <li><a href="#ambient">Ambient Mood</a></li>
-        <li><a href="#beat">Beat + EmbeatMLP</a></li>
-        <li><a href="#faq">常见问题</a></li>
-      </ul></div>
-      <div><h4>相关</h4><ul>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="download.html">下载</a></li>
+          <li><a href="docs.html">文档</a></li>
+          <li><a href="changelog.html">更新日志</a></li>
+          <li><a href="melodify.html">Melodify</a></li>
+          <li><a href="gallery.html">画廊</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>上手</h4>
+        <ul>
+          <li><a href="docs.html#getting-started">安装与上手</a></li>
+          <li><a href="docs.html#sources">音源与账号</a></li>
+          <li><a href="docs.html#listen-together">一起听</a></li>
+          <li><a href="docs.html#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关</h4>
+        <ul>
           <li><a href="about.html#community">交流群</a></li>
+          <li><a href="developers.html">开发者</a></li>
           <li><a href="sponsor.html">赞助与感谢榜</a></li>
-          <li><a href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener">Melodify 百科 ↗</a></li>
-        <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MuoniumPlayer 百科 ↗</a></li>
-        <li><a href="docs.html#listen-together">一起听</a></li>
-        <li><a href="about.html">授权与致谢</a></li>
-      </ul></div>
+          <li><a href="about.html#license">授权与致谢</a></li>
+          <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科 ↗</a></li>
+        </ul>
+      </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Melodify / MuoniumPlayer · 作者 心事抱抱、云杉、N0ne、eyz2021 · Apache License 2.0</span>
-      <span>Apache-2.0 开源 · 音频由各平台 CDN 直发</span>
+      <span>© 2026 MuoniumPlayer · 作者 云杉、心事抱抱、N0ne、eyz2021 · Apache License 2.0</span>
+      <span>音频由各平台 CDN 直发 · 凭据只留在你自己的电脑上</span>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/data.js"></script>
-<script src="assets/js/at-cursor.js"></script>
-<script src="assets/js/at-fx.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>
