@@ -65,6 +65,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn-ghost:hover{border-color:var(--ink-3);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
 .btn-sm{padding:10px 18px;font-size:14.5px}
 
+/* 按钮内品牌图标 */
+.btn-ico{width:18px;height:18px;flex:none;border-radius:5px;object-fit:contain;background:#fff;
+  box-shadow:0 1px 3px rgba(11,11,13,.2)}
+
 /* ---------------- 区块节奏 ---------------- */
 section{padding:var(--s10) 0;position:relative}
 section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
@@ -96,8 +100,49 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .hero-copy{max-width:880px}
 .hero h1{font-size:clamp(44px,7vw,96px);letter-spacing:-.05em;line-height:1.02;margin-bottom:32px}
 .hero h1 .hl{color:var(--brand)}
+
+/* 标题扫光：品牌色文字上叠一条高光带，7s 循环（静止时就是纯品牌色） */
+.hero h1 .shine{
+  background-image:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%),linear-gradient(120deg,var(--brand) 30%,var(--brand-2) 90%);
+  background-repeat:no-repeat;background-size:220% 100%,100% 100%;
+  background-position:220% 0,0 0;background-clip:text;-webkit-background-clip:text;
+  color:transparent;animation:heroShine 7s var(--ease) 1.2s infinite;
+}
+@keyframes heroShine{
+  0%{background-position:220% 0,0 0}
+  30%{background-position:-120% 0,0 0}
+  100%{background-position:-120% 0,0 0}
+}
+
+/* 文字滚动轮换：宽度缓动 + 新旧两字同轨错身（量尺留文档流供 JS 量宽） */
+.rotor{display:inline-block;overflow:hidden;white-space:nowrap;position:relative;
+  vertical-align:baseline;line-height:1.02;
+  padding-bottom:.12em;margin-bottom:-.12em;
+  transition:width .55s var(--ease)}
+.rotor-sizer{visibility:hidden;display:inline-block;white-space:nowrap;line-height:1.02;pointer-events:none}
+.rotor-view{position:absolute;left:0;bottom:.12em;width:100%}
+.rotor-item{
+  display:inline-block;white-space:nowrap;line-height:1.02;
+  will-change:transform,opacity}
+.rotor-item.is-cur{position:absolute;left:0;bottom:0}
+.rotor-item.is-in{position:absolute;left:0;bottom:0;animation:rotorIn .6s var(--ease) both}
+.rotor-item.is-out{position:absolute;left:0;bottom:0;animation:rotorOut .6s var(--ease) both}
+@keyframes rotorIn{from{transform:translateY(110%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes rotorOut{from{transform:translateY(0);opacity:1}to{transform:translateY(-110%);opacity:0}}
+
 .hero .lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:62ch;margin-bottom:var(--s7);line-height:1.85}
 .hero .lead b{color:var(--ink);font-weight:650}
+
+/* 音源图标行 */
+.srcs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.srcs .src{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 9px;
+  border-radius:var(--r-full);border:1px solid var(--line);background:var(--surface);
+  font-size:13.5px;font-weight:500;color:var(--ink-2);
+  box-shadow:var(--shadow-xs);
+  transition:transform var(--t-fast),box-shadow var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.srcs .src:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:var(--line-2);color:var(--ink)}
+.srcs .src img,.srcs .src svg{width:20px;height:20px;border-radius:6px;display:block;object-fit:contain}
 
 /* 下载舱 */
 .dock{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);
@@ -454,4 +499,9 @@ td code{font-family:var(--mono);font-size:12.5px;background:var(--surface-2);pad
   html{scroll-behavior:auto}
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
   [data-reveal]{opacity:1;transform:none}
+  .hero h1 .shine{animation:none;background-image:none;background-color:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rotor{transition:none;width:auto !important}
+  .rotor-item.is-cur,.rotor-item.is-in,.rotor-item.is-out{animation:none;position:relative}
+  .rotor-view{position:relative;width:auto}
+  .rotor-sizer{display:none}
 }

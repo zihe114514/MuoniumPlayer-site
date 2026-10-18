@@ -106,6 +106,53 @@
     lb.classList.add("open");
   });
 
+  /* ---------- Hero 文字滚动轮换 ---------- */
+  (function () {
+    var rotor = document.getElementById("rotor");
+    if (!rotor) return;
+    var WORDS = ["网易云", "QQ 音乐", "汽水音乐", "Spotify", "YouTube Music"];
+    var view = rotor.querySelector(".rotor-view");
+    var sizer = rotor.querySelector(".rotor-sizer");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var i = 0, timer = null, widths = null;
+
+    function measure() {
+      widths = WORDS.map(function (w) { sizer.textContent = w; return sizer.offsetWidth; });
+    }
+    function show(next, animate) {
+      var text = WORDS[next];
+      sizer.textContent = text;
+      if (!reduce && widths) rotor.style.width = widths[next] + "px";
+      var cur = view.querySelector(".is-cur");
+      if (reduce || !animate || !cur) {
+        if (cur) cur.textContent = text;
+        return;
+      }
+      cur.classList.remove("is-cur"); cur.classList.add("is-out");
+      var nw = document.createElement("span");
+      nw.className = "rotor-item is-in";
+      nw.textContent = text;
+      view.appendChild(nw);
+      setTimeout(function () {
+        if (cur.parentNode) cur.parentNode.removeChild(cur);
+        nw.classList.remove("is-in"); nw.classList.add("is-cur");
+      }, 640);
+    }
+    function tick() { i = (i + 1) % WORDS.length; show(i, true); }
+    function start() { if (!timer) timer = setInterval(tick, 2600); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    measure();
+    if (!reduce) {
+      sizer.textContent = WORDS[0];
+      rotor.style.width = widths[0] + "px";
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else start();
+    });
+    start();
+  })();
+
   /* ---------- 下载舱（首页 + 下载页共用） ---------- */
   var D = window.MP_DATA;
   var mcBox = document.getElementById("mcChips");
