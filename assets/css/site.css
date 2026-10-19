@@ -267,13 +267,14 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:var(--
 .dl-status{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);
   box-shadow:var(--shadow-md);padding:32px;display:grid;gap:22px}
 .dl-status .dock-lab{margin-bottom:0}
-.dl-main-line{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.dl-main-line .btn{flex:none}
+.dl-file-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dl-channels{display:grid;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.dl-channels .dock-lab{margin-bottom:0}
+.dl-chip-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .dl-facts{display:flex;gap:10px;flex-wrap:wrap}
 .dl-reqs{display:flex;gap:10px;flex-wrap:wrap}
 .dl-reqs .pill{font-family:var(--mono);font-size:12.5px}
-.dl-mirrors{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
-.dl-mirrors .lb{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
+
 .dl-hint{font-size:13.5px;color:var(--ink-3)}
 .warnbox{border:1px solid rgba(216,30,58,.28);background:var(--brand-soft);border-radius:var(--r);
   padding:18px 22px;font-size:15px;color:var(--ink);line-height:1.7}

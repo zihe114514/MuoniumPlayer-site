@@ -123,7 +123,7 @@
         </div>
         <p class="muted small">FFmpeg 放进系统 PATH，或直接丢进 <code>.minecraft/config/muonium/bin/</code>。</p>
 
-        <div class="note"><b>Windows 开箱即用；Linux / macOS / 安卓会自动补上。</b>主包只内置 Windows x64 的图形原生库。其他系统第一次启动时，模组会自己把对应平台的原生库下好装好（进度直接画在缺库提示上），装完约 20 秒内渲染层自动生效，<b>不用手动下包、不用解压、也不用重启游戏</b>；下载失败才会回到手动补包，并原样给出包名、下载页与目标目录。安卓（arm64 / x64）真机验证过：渲染器选 MobileGlues 并关闭 ANGLE 即可。</div>
+        <div class="note"><b>Windows 开箱即用；Linux 全平台与安卓启动器会自动补上。</b>主包只内置 Windows x64 的图形原生库。Linux 与安卓第一次启动时，模组会自己把对应平台的原生库下好装好（进度直接画在缺库提示上），装完约 20 秒内渲染层自动生效，<b>不用手动下包、不用解压、也不用重启游戏</b>；下载失败才会回到手动补包，并原样给出包名、下载页与目标目录。安卓（arm64 / x64）真机验证过：渲染器选 MobileGlues 并关闭 ANGLE 即可。</div>
       </article>
 
       <!-- 按键 -->
@@ -708,7 +708,7 @@
           </details>
           <details>
             <summary>游戏能进，但按右 Shift 什么都不出来</summary>
-            <div class="ans">当前发布包只带 Windows x64 的图形原生库。非 Windows 系统下渲染层会整体停用，
+            <div class="ans">当前发布包只带 Windows x64 的图形原生库。Linux 与安卓（含安卓启动器）首次启动会自动补装对应原生库，
               而且日志里不一定有异常 —— 此时按提示等它自动下载装好即可（进度就显示在缺库提示上），下载失败它会告诉你去哪手动补。也顺手确认一下 jar 文件名里的 MC 版本与加载器和你的实际环境一致。</div>
           </details>
           <details>

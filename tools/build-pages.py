@@ -163,25 +163,28 @@ DOWNLOAD_BODY = '''<!-- ============ 下载 ============ -->
         <div class="dock-lab">加载器</div>
         <div class="vchips" id="loaderChips"></div>
       </div>
-      <div class="dl-main-line">
-        <a class="btn btn-primary" id="dockDownload" href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener"><img class="btn-ico" src="assets/img/brands/mcmod.png" alt="" width="18" height="18">进 MC 百科取包 <span class="ar" aria-hidden="true">→</span></a>
-        <code class="fname" id="dlFileName">MuoniumPlayer-1.21.1-fabric-1.9.2.jar</code>
-        <button class="btn btn-ghost btn-sm" type="button" data-copy="#dlFileName">复制文件名</button>
-      </div>
       <div class="dl-facts">
         <span class="pill" id="dlJava">Java 21</span>
         <span class="pill">约 12~15 MB</span>
-        <span class="pill">Windows x64 开箱即用</span>
+        <span class="pill">Windows / Linux / 安卓启动器</span>
         <span class="pill">纯客户端 · 服务器不用装</span>
       </div>
       <div class="dl-reqs" id="dlReqs"></div>
       <div class="dl-hint">Kotlin 前置不再随 Mod 打包 —— 缺任意一项的表现是游戏直接启动失败。</div>
-      <div class="dl-mirrors">
-        <span class="lb">镜像</span>
-        <a class="btn btn-ghost btn-sm" href="https://pan.xunlei.com/s/VP0Cn_N7KwlvOXqeCY-Td3G5A1?pwd=mfhp#" target="_blank" rel="noopener"><img class="btn-ico" src="assets/img/brands/xunlei.png" alt="" width="18" height="18">迅雷网盘</a>
-        <a class="btn btn-ghost btn-sm" href="https://pan.baidu.com/s/5sHxOzLDNkoFuY-Brygkd_g" target="_blank" rel="noopener"><img class="btn-ico" src="assets/img/brands/baidu-pan.png" alt="" width="18" height="18">百度网盘</a>
-        <a class="btn btn-ghost btn-sm" href="https://pan.quark.cn/s/8b69a95da26c" target="_blank" rel="noopener"><img class="btn-ico" src="assets/img/brands/quark.png" alt="" width="18" height="18">夸克网盘</a>
-        <button class="btn btn-ghost btn-sm" type="button" data-copy="" data-copy-text="mfhp">复制迅雷提取码 mfhp</button>
+      <div class="dl-file-line">
+        <code class="fname" id="dlFileName">MuoniumPlayer-1.21.1-fabric-1.9.2.jar</code>
+        <button class="btn btn-ghost btn-sm" type="button" data-copy="#dlFileName">复制文件名</button>
+      </div>
+      <div class="dl-channels">
+        <div class="dock-lab">取包渠道 · 四个入口是同一份 jar，主发在 MC 百科，网盘为镜像</div>
+        <div class="dl-chip-row">
+          <a class="btn btn-primary" id="dockDownload" href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener" referrerpolicy="no-referrer"><img class="btn-ico" src="assets/img/brands/mcmod.png" alt="" width="18" height="18">MC 百科（主发） <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-sm" href="https://pan.xunlei.com/s/VP0Cn_N7KwlvOXqeCY-Td3G5A1?pwd=mfhp#" target="_blank" rel="noopener" referrerpolicy="no-referrer"><img class="btn-ico" src="assets/img/brands/xunlei.png" alt="" width="18" height="18">迅雷网盘</a>
+          <a class="btn btn-ghost btn-sm" href="https://pan.baidu.com/s/5sHxOzLDNkoFuY-Brygkd_g" target="_blank" rel="noopener" referrerpolicy="no-referrer"><img class="btn-ico" src="assets/img/brands/baidu-pan.png" alt="" width="18" height="18">百度网盘</a>
+          <a class="btn btn-ghost btn-sm" href="https://pan.quark.cn/s/8b69a95da26c" target="_blank" rel="noopener" referrerpolicy="no-referrer"><img class="btn-ico" src="assets/img/brands/quark.png" alt="" width="18" height="18">夸克网盘</a>
+          <button class="btn btn-ghost btn-sm" type="button" data-copy="" data-copy-text="mfhp">复制迅雷提取码 mfhp</button>
+        </div>
+        <p class="dl-hint">MC 百科词条页内也提供各网盘的转载入口；打不开时可换任一镜像，文件一致。</p>
       </div>
       <noscript><p class="dl-hint">选择器需要 JavaScript。十个构建的文件名都列在下面的表里，取包统一走 <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科这一页</a>。</p></noscript>
     </div>
