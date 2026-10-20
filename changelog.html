@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 · MuoniumPlayer</title>
-<meta name="description" content="MuoniumPlayer 更新日志：只讲玩家看得到的变化。当前版本 v1.9.2。">
+<meta name="description" content="MuoniumPlayer 更新日志：只讲玩家看得到的变化。当前版本 v2.0.0。">
 <meta property="og:title" content="更新日志 · MuoniumPlayer">
-<meta property="og:description" content="MuoniumPlayer 更新日志：只讲玩家看得到的变化。当前版本 v1.9.2。">
+<meta property="og:description" content="MuoniumPlayer 更新日志：只讲玩家看得到的变化。当前版本 v2.0.0。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
 <meta property="og:site_name" content="MuoniumPlayer">
@@ -28,7 +28,7 @@
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.svg" alt=""> MuoniumPlayer <em>v1.9.2</em>
+      <img src="assets/img/logo.svg" alt=""> MuoniumPlayer <em>v2.0.0</em>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
     <nav class="nav-links" aria-label="主导航">
@@ -60,8 +60,35 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">1.9.2</span>
+            <span class="clog-ver">2.0.0</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>一起听三大新形态并存</b>：过去只能在装了服务端 mod 的服务器里开房，现在多了两种开法——「局域网房间」主机在单人世界或局域网存档里就能开房，同一 WiFi / 网线下的朋友直接加入，主机和成员都只装客户端；「直连房间」房主开一个端口、生成一串邀请码，朋友粘码入房，第三方服务器一个 mod 都不用装，内网穿透或 ZeroTier / Tailscale 远程也能进。点歌、投票切歌、无缝交接、漂移纠偏在三种房间里功能完全一致，<b>只装客户端也能当房主</b></li>
+                <li><b>3D 世界歌词</b>：把歌词当公告牌画进游戏世界，钉在视线前方一句一句出；逐字歌词每个字淡入上浮、按演唱顺序级联退场；距离最远 48 格、缩放最大 6 倍，云层、玻璃、天气都不会盖住它；暂停时消失、恢复时整句淡入，录像里不会穿帮</li>
+                <li><b>下载更快更稳</b>：字体、图形库、汽水伴生包这些自动下载的组件，全部改成多条镜像同时开拉、谁先通过校验用谁，进度条只报最快那路、百分比不再回跳；镜像扩到官网直链 + 对象存储 + 自建分发站三面托管</li>
+                <li><b>汽水音乐不再要求装客户端</b>：签名组件随包分发，Windows 上进游戏自动装好并随游戏起停；没装汽水 PC 客户端的机器现在也能用完整功能，「需要重新验证」的误报大幅减少</li>
+                <li><b>界面改版</b>：音源选择改成 3×3 九宫格大格布局，弹窗从一屏半压到一屏；列表加滚动指示条、热搜榜与账号页重排；动画全部换成帧率无关的真毫秒时钟，低帧率下动画不再变慢或冻结</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li>一起听官方面板打开即崩；切音源后旧源页面满屏残留</li>
+                <li>主页 / 排行榜网格缩放抽搐、封面永远差最后一张</li>
+                <li>FM 点「下一曲」当场掐断正在放的歌——现在与自动切歌同一条无缝交接</li>
+                <li>后端卡顿拖累游戏渲染、慢网络下主页空白</li>
+                <li>普通更新不再被 3 次额度锁死</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">1.9.2</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -545,7 +572,7 @@
         <a class="brand" href="index.html">
           <img src="assets/img/logo.svg" alt=""> MuoniumPlayer
         </a>
-        <p>把音乐装进 Minecraft。MuoniumPlayer v1.9.2 · Melodify v2.2 · MusicParty v1.3.0 · Apache License 2.0。</p>
+        <p>把音乐装进 Minecraft。MuoniumPlayer v2.0.0 · Melodify v2.2 · MusicParty v1.3.0 · Apache License 2.0。</p>
       </div>
       <div>
         <h4>产品</h4>
