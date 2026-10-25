@@ -18,3 +18,4 @@ _tmp/
 .workbuddy-ai/
 .qoder-credits/
 .zcode/
+tools/__pycache__/
