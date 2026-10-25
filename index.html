@@ -30,64 +30,75 @@
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.svg" alt=""> MuoniumPlayer <em>v2.1.0</em>
+      <img src="assets/img/logo.svg" alt="">
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.1.0 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
     <nav class="nav-links" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="#features">功能</a>
+      <a href="download.html">下载</a>
       <a href="gallery.html">画廊</a>
       <a href="docs.html">文档</a>
       <a href="changelog.html">更新日志</a>
       <a href="about.html">关于</a>
     </nav>
-    <a class="nav-cta" href="download.html">下载 <span aria-hidden="true">↓</span></a>
+    <a class="nav-cta" href="download.html">获取 <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
 <main id="main">
 
-<!-- ============ 1 · Hero ============ -->
+<!-- ============ 1 · 全幅 Hero ============ -->
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-copy">
-      <div class="eyebrow" data-reveal>Minecraft 音乐客户端 · v2.1.0 · Apache-2.0 开源</div>
-      <h1 data-reveal>把音乐，<br><span class="shine">装进 Minecraft。</span></h1>
-      <p class="lead" data-reveal>
-        进游戏按 <b>右 Shift</b>，就是一个完整的音乐播放器 ——
-        <b>8 个内置音源</b>（<span id="rotor" class="rotor"><span class="rotor-sizer" aria-hidden="true">网易云</span><span class="rotor-view"><span class="rotor-item is-cur">网易云</span></span><span class="sr-only">网易云、QQ 音乐、汽水音乐、Spotify、YouTube Music 轮换展示</span></span>……）、
-        <b>逐字歌词</b>十种全屏排版、<b>灵动岛</b>通知、<b>一起听</b>三大房间形态。
-        纯客户端 Mod，服务器不用装。
-      </p>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-in">
+    <h1 data-reveal>把音乐<span class="shine">装进 Minecraft</span></h1>
+    <p class="lead" data-reveal>
+      MuoniumPlayer 是一个 Minecraft 音乐客户端 Mod。<br>
+      <b>8 个内置音源</b>、逐字歌词、灵动岛、一起听 —— 纯客户端，服务器不用装。
+    </p>
+    <div class="hero-cta" data-reveal>
+      <a class="btn btn-primary" href="download.html">立即下载 v2.1.0 <span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="gallery.html">看看界面</a>
+    </div>
+    <div class="srcs" data-reveal aria-label="8 个内置音源">
+      <span class="src"><img src="assets/img/sources/netease.png" alt="网易云音乐" width="19" height="19" loading="lazy">网易云</span>
+      <span class="src"><img src="assets/img/sources/qqmusic.png" alt="QQ 音乐" width="19" height="19" loading="lazy">QQ 音乐</span>
+      <span class="src"><img src="assets/img/sources/kugou.png" alt="酷狗音乐" width="19" height="19" loading="lazy">酷狗</span>
+      <span class="src"><img src="assets/img/sources/ytmusic.svg" alt="YouTube Music" width="19" height="19" loading="lazy">YouTube Music</span>
+      <span class="src"><img src="assets/img/sources/bilibili.png" alt="哔哩哔哩" width="19" height="19" loading="lazy">哔哩哔哩</span>
+      <span class="src"><img src="assets/img/sources/qishui.png" alt="汽水音乐" width="19" height="19" loading="lazy">汽水音乐</span>
+      <span class="src"><img src="assets/img/sources/spotify.png" alt="Spotify" width="19" height="19" loading="lazy">Spotify</span>
+      <span class="src"><img src="assets/img/sources/gd.svg" alt="GD 音乐台" width="19" height="19" loading="lazy">GD 音乐台</span>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><span>向下滚动</span><i></i></div>
+</section>
 
-      <!-- 音源图标行 -->
-      <div class="srcs" data-reveal aria-label="8 个内置音源">
-        <span class="src"><img src="assets/img/sources/netease.png" alt="网易云音乐" width="20" height="20" loading="lazy">网易云</span>
-        <span class="src"><img src="assets/img/sources/qqmusic.png" alt="QQ 音乐" width="20" height="20" loading="lazy">QQ 音乐</span>
-        <span class="src"><img src="assets/img/sources/kugou.png" alt="酷狗音乐" width="20" height="20" loading="lazy">酷狗</span>
-        <span class="src"><img src="assets/img/sources/ytmusic.svg" alt="YouTube Music" width="20" height="20" loading="lazy">YouTube Music</span>
-        <span class="src"><img src="assets/img/sources/bilibili.png" alt="哔哩哔哩" width="20" height="20" loading="lazy">哔哩哔哩</span>
-        <span class="src"><img src="assets/img/sources/qishui.png" alt="汽水音乐" width="20" height="20" loading="lazy">汽水音乐</span>
-        <span class="src"><img src="assets/img/sources/spotify.png" alt="Spotify" width="20" height="20" loading="lazy">Spotify</span>
-        <span class="src"><img src="assets/img/sources/gd.svg" alt="GD 音乐台" width="20" height="20" loading="lazy">GD 音乐台</span>
+<!-- ============ 首页下载舱（收在 Hero 之后） ============ -->
+<section id="get" style="padding-top:var(--s8)">
+  <div class="wrap" style="max-width:760px">
+    <div class="sec-head" data-reveal style="margin-left:auto;margin-right:auto;text-align:center">
+      <div class="eyebrow" style="justify-content:center">Get Started</div>
+      <h2 class="sec-title">选好版本，直接开始</h2>
+      <p class="sec-desc">五个 Minecraft 版本 × 全部加载器，文件名与前置一次给全。</p>
+    </div>
+    <div class="dl-card" data-reveal style="padding:30px">
+      <div class="dock-row">
+        <div class="sel-lab">Minecraft 版本</div>
+        <div class="vchips" id="mcChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px"></div>
       </div>
-
-      <!-- 下载舱 -->
-      <div class="dock" data-reveal>
-        <div class="dock-row">
-          <div class="dock-lab">Minecraft 版本</div>
-          <div class="vchips" id="mcChips"></div>
-        </div>
-        <div class="dock-row">
-          <div class="dock-lab">加载器</div>
-          <div class="vchips" id="loaderChips"></div>
-        </div>
-        <div class="dock-foot">
-          <a class="btn btn-primary" id="dockDownload" href="download.html">下载 v2.1.0 <span class="ar" aria-hidden="true">→</span></a>
-          <div class="dock-file" id="dockFile">MuoniumPlayer-<b>1.21.1</b>-<b>fabric</b>-2.1.0.jar</div>
-        </div>
-        <div class="dock-meta">Java <span id="dockJava">21</span> · 约 12~15 MB · Windows 开箱即用；Linux 全平台与安卓启动器首次启动自动补库</div>
+      <div class="dock-row" style="margin-top:20px">
+        <div class="sel-lab">加载器</div>
+        <div class="vchips" id="loaderChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px"></div>
       </div>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px;
+                  padding-top:22px;border-top:1px solid var(--line)">
+        <a class="btn btn-primary" id="dockDownload" href="download.html">下载 v2.1.0 <span class="ar" aria-hidden="true">→</span></a>
+        <div class="dock-file" id="dockFile" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">MuoniumPlayer-<b>1.21.1</b>-<b>fabric</b>-2.1.0.jar</div>
+      </div>
+      <div class="dl-hint" style="margin-top:14px">Java <span id="dockJava">21</span> · 约 12~15 MB · Windows 开箱即用；Linux 全平台与安卓启动器首次启动自动补库</div>
     </div>
   </div>
 </section>
@@ -332,22 +343,27 @@
 
 </main>
 
-<!-- ============ 页脚 ============ -->
+<!-- ============ 页脚（品牌块 + 三列 + 底部信息条） ============ -->
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo.svg" alt=""> MuoniumPlayer
+          <img src="assets/img/logo.svg" alt="">
+          <span class="bt"><b>MuoniumPlayer</b><em>Minecraft 音乐客户端</em></span>
         </a>
-        <p>把音乐装进 Minecraft。MuoniumPlayer v2.1.0 · Melodify v2.2 · MusicParty v1.3.0 · Apache License 2.0。</p>
+        <p>给 Minecraft 玩家一个完整的音乐客户端。开源、社区维护、纯客户端。</p>
+        <div class="foot-social">
+          <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener" aria-label="MC 百科" title="MC 百科">百</a>
+          <a href="https://qm.qq.com/q/uNHkCoTusU" target="_blank" rel="noopener" aria-label="QQ 交流群" title="QQ 交流群">Q</a>
+        </div>
       </div>
       <div>
         <h4>产品</h4>
         <ul>
-          <li><a href="download.html">下载</a></li>
-          <li><a href="docs.html">文档</a></li>
-          <li><a href="docs.html#changelog">更新日志</a></li>
+          <li><a href="download.html">下载中心</a></li>
+          <li><a href="docs.html">使用文档</a></li>
+          <li><a href="changelog.html">更新日志</a></li>
           <li><a href="melodify.html">Melodify</a></li>
           <li><a href="gallery.html">画廊</a></li>
         </ul>
@@ -362,19 +378,22 @@
         </ul>
       </div>
       <div>
-        <h4>相关</h4>
+        <h4>支持</h4>
         <ul>
           <li><a href="about.html#community">交流群</a></li>
           <li><a href="developers.html">开发者</a></li>
           <li><a href="sponsor.html">赞助与感谢榜</a></li>
           <li><a href="about.html#license">授权与致谢</a></li>
-          <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科 ↗</a></li>
+          <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科<span class="ext">↗</span></a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 MuoniumPlayer · 作者 云杉、心事抱抱、N0ne、eyz2021 · Apache License 2.0</span>
-      <span>音频由各平台 CDN 直发 · 凭据只留在你自己的电脑上</span>
+      <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
+      <span class="info">
+        <span>v2.1.0 · Apache-2.0</span>
+        <span>构建: 2026-10-25</span>
+      </span>
     </div>
   </div>
 </footer>
