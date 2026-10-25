@@ -95,23 +95,11 @@
           <li><b>Liquid Glass</b> —— squircle 物理距离场透镜实现参考（MIT License）</li>
           <li><b>lx-music-desktop</b> —— 自定义音源的脚本协议</li>
           <li><b>Closure Compiler</b> 与 <b>Rhino</b> —— 脚本转译与执行</li>
-          <li><b>Concerto</b>（<a href="https://github.com/GregTaoo/Concerto" target="_blank" rel="noopener" style="color:var(--brand-2)">GregTaoo/Concerto ↗</a>，<b>GPL-3.0</b>）——
-              酷狗公开歌单搜索与哔哩哔哩相关实现参考了它</li>
           <li><b>ytmusicapi</b> —— YouTube Music 链路的协议实现参考</li>
           <li><b>AMLL TTML</b> —— 歌词格式支持</li>
           <li><b>ModernUI 与 OneConfig</b> —— HUD 设置的可选集成</li>
           <li><b>Melodify（modernMP）与 MusicParty（mpsync）</b> —— 同源联动项目：Melodify 是与本客户端共用一套房间协议的客户端，MusicParty 是托管一起听房间的服务端</li>
         </ul>
-        <div class="note" style="margin-bottom:0">
-          <b>关于 GPL-3.0 的 Concerto。</b>
-          MuoniumPlayer 的 <code>BilibiliMusicService</code> 借鉴了 Concerto（commit
-          <code>3d94d1c</code>）中 <code>BilibiliApiClient</code> 与 <code>BilibiliMusic</code> 的
-          视频元数据与 DASH 音频解析思路：用 <code>/x/web-interface/view</code> 解析 BVID、选集 CID、标题、
-          时长与封面，用 <code>/x/player/playurl?fnval=80</code> 请求 DASH 音频（优先 AAC-LC，
-          因内置 JAAD 解码器对它的支持更稳），并在请求中带上浏览器 UA 与 Referer。
-          MuoniumPlayer 另外自行实现了带签名的 WBI 视频搜索，并把结果适配到自己的播放器链路。
-          本 Mod 采用 Apache License 2.0；Concerto 本身仍为 GPL-3.0，详见其仓库的 LICENSE.md。
-        </div>
       </div>
 
       <div class="box" data-reveal id="privacy">
