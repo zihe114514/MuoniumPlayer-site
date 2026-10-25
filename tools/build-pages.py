@@ -29,7 +29,7 @@ def nav(cur):
     return f'''<header class="nav">
   <div class="nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.svg" alt=""> MuoniumPlayer <em>v2.0.0</em>
+      <img src="assets/img/logo.svg" alt=""> MuoniumPlayer <em>v2.1.0</em>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
     <nav class="nav-links" aria-label="主导航">
@@ -47,7 +47,7 @@ def footer():
         <a class="brand" href="index.html">
           <img src="assets/img/logo.svg" alt=""> MuoniumPlayer
         </a>
-        <p>把音乐装进 Minecraft。MuoniumPlayer v2.0.0 · Melodify v2.2 · MusicParty v1.3.0 · Apache License 2.0。</p>
+        <p>把音乐装进 Minecraft。MuoniumPlayer v2.1.0 · Melodify v2.2 · MusicParty v1.3.0 · Apache License 2.0。</p>
       </div>
       <div>
         <h4>产品</h4>
@@ -146,7 +146,7 @@ def write(name, content):
 DOWNLOAD_BODY = '''<!-- ============ 下载 ============ -->
 <section class="page-head">
   <div class="wrap">
-    <div class="eyebrow" data-reveal>Download · v2.0.0</div>
+    <div class="eyebrow" data-reveal>Download · v2.1.0</div>
     <h1 data-reveal>下载 MuoniumPlayer</h1>
     <p class="lead" data-reveal>选你的 Minecraft 版本和加载器 —— 文件名、取包入口和必须的前置，一次给全。四个入口是同一份 jar，哪个方便用哪个。</p>
   </div>
@@ -172,7 +172,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载 ============ -->
       <div class="dl-reqs" id="dlReqs"></div>
       <div class="dl-hint">Kotlin 前置不再随 Mod 打包 —— 缺任意一项的表现是游戏直接启动失败。</div>
       <div class="dl-file-line">
-        <code class="fname" id="dlFileName">MuoniumPlayer-1.21.1-fabric-2.0.0.jar</code>
+        <code class="fname" id="dlFileName">MuoniumPlayer-1.21.1-fabric-2.1.0.jar</code>
         <button class="btn btn-ghost btn-sm" type="button" data-copy="#dlFileName">复制文件名</button>
       </div>
       <div class="dl-channels">
@@ -204,20 +204,21 @@ DOWNLOAD_BODY = '''<!-- ============ 下载 ============ -->
           <tr><th>Minecraft</th><th>加载器</th><th>文件名</th><th>Java</th><th>关键前置</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>1.20.1</strong></td><td>Fabric</td><td><code>MuoniumPlayer-1.20.1-fabric-2.0.0.jar</code></td><td>17</td><td>Fabric API 0.92.11+ · FLK 1.13.12+</td></tr>
-          <tr><td><strong>1.20.1</strong></td><td>Forge</td><td><code>MuoniumPlayer-1.20.1-forge-2.0.0.jar</code></td><td>17</td><td>Forge 47.0.0+ · Kotlin for Forge 4.3.0+</td></tr>
-          <tr><td><strong>1.21.1</strong></td><td>Fabric</td><td><code>MuoniumPlayer-1.21.1-fabric-2.0.0.jar</code></td><td>21</td><td>Fabric API 0.116.15+ · FLK 1.13.12+</td></tr>
-          <tr><td><strong>1.21.1</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-1.21.1-neoforge-2.0.0.jar</code></td><td>21</td><td>NeoForge 21.1.0+ · Kotlin for Forge 5.4.0+</td></tr>
-          <tr><td><strong>1.21.11</strong></td><td>Fabric</td><td><code>MuoniumPlayer-1.21.11-fabric-2.0.0.jar</code></td><td>21</td><td>Fabric API 0.141.6+ · FLK 1.13.12+</td></tr>
-          <tr><td><strong>1.21.11</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-1.21.11-neoforge-2.0.0.jar</code></td><td>21</td><td>NeoForge 21.11.0+ · Kotlin for Forge 6.0.0+</td></tr>
-          <tr><td><strong>26.2</strong></td><td>Fabric</td><td><code>MuoniumPlayer-26.2-fabric-2.0.0.jar</code></td><td>25</td><td>Fabric API 0.158.0+ · FLK 1.13.12+</td></tr>
-          <tr><td><strong>26.2</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-26.2-neoforge-2.0.0.jar</code></td><td>25</td><td>NeoForge 26.2.0+ · Kotlin for Forge 6.3.0+</td></tr>
-          <tr><td><strong>26.3</strong></td><td>Fabric</td><td><code>MuoniumPlayer-26.3-fabric-2.0.0.jar</code></td><td>25</td><td>Fabric API 0.161.0+ · FLK 1.13.12+</td></tr>
-          <tr><td><strong>26.3</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-26.3-neoforge-2.0.0.jar</code></td><td>25</td><td>NeoForge 26.3.0.0-beta+ · Kotlin for Forge 6.3.0+</td></tr>
+          <tr><td><strong>1.20.1</strong></td><td>Fabric</td><td><code>MuoniumPlayer-1.20.1-fabric-2.1.0.jar</code></td><td>17</td><td>Fabric API 0.92.11+ · FLK 1.13.12+</td></tr>
+          <tr><td><strong>1.20.1</strong></td><td>Forge</td><td><code>MuoniumPlayer-1.20.1-forge-2.1.0.jar</code></td><td>17</td><td>Forge 47.0.0+ · Kotlin for Forge 4.3.0+</td></tr>
+          <tr><td><strong>1.21.1</strong></td><td>Fabric</td><td><code>MuoniumPlayer-1.21.1-fabric-2.1.0.jar</code></td><td>21</td><td>Fabric API 0.116.15+ · FLK 1.13.12+</td></tr>
+          <tr><td><strong>1.21.1</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-1.21.1-neoforge-2.1.0.jar</code></td><td>21</td><td>NeoForge 21.1.0+ · Kotlin for Forge 5.4.0+</td></tr>
+          <tr><td><strong>1.21.11</strong></td><td>Fabric</td><td><code>MuoniumPlayer-1.21.11-fabric-2.1.0.jar</code></td><td>21</td><td>Fabric API 0.141.6+ · FLK 1.13.12+</td></tr>
+          <tr><td><strong>1.21.11</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-1.21.11-neoforge-2.1.0.jar</code></td><td>21</td><td>NeoForge 21.11.0+ · Kotlin for Forge 6.0.0+</td></tr>
+          <tr><td><strong>26.2</strong></td><td>Fabric</td><td><code>MuoniumPlayer-26.2-fabric-2.1.0.jar</code></td><td>25</td><td>Fabric API 0.158.0+ · FLK 1.13.12+</td></tr>
+          <tr><td><strong>26.2</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-26.2-neoforge-2.1.0.jar</code></td><td>25</td><td>NeoForge 26.2.0+ · Kotlin for Forge 6.3.0+</td></tr>
+          <tr><td><strong>26.3</strong></td><td>Fabric</td><td><code>MuoniumPlayer-26.3-fabric-2.1.0.jar</code></td><td>25</td><td>Fabric API 0.161.0+ · FLK 1.13.12+</td></tr>
+          <tr><td><strong>26.3</strong></td><td>NeoForge</td><td><code>MuoniumPlayer-26.3-neoforge-2.1.0.jar</code></td><td>25</td><td>NeoForge 26.3.0.0-beta+ · Kotlin for Forge 6.3.0+</td></tr>
         </tbody>
       </table>
     </div>
     <div style="max-width:820px;display:grid;gap:12px" data-reveal>
+      <p class="dl-hint"><b>2.1.0 亮点</b>：3D 世界歌词新增心象词云与绘光动效、触屏手势全面跟手、游戏内 Ctrl+F 快捷搜索、HUD 设置 12 页收成 7 页、安卓 MobileGL 显示修复 —— 逐条改动看<a class="lk" href="changelog.html">更新日志</a>。</p>
       <p class="dl-hint">整包下完再放进 <code class="fname">.minecraft/mods/</code> —— 边下边玩或第三方工具续传，偶发会拿到不完整的 jar，表现是启动直接报错。</p>
       <p class="dl-hint">单 jar 约 12~15 MB：图形渲染引擎与音频解码器装在包里，界面字体、脚本转译器与图形原生库在首次需要时自动下载（进度与结果写在游戏内提示上），这个体积是正常的。</p>
       <p class="dl-hint">两个可选组件：<b>OneConfig 或 ModernUI</b> 把 HUD 设置挪到那边调（OneConfig 面向 Fabric 1.21.1 / 1.21.11 / 26.2 / 26.3；ModernUI 面板编进 Fabric 1.20.1 / 1.21.1 / 1.21.11）；<b>FFmpeg</b> 支持动态封面、特殊音频容器和哔哩哔哩解析，放系统 PATH 或 <code class="fname">config/muonium/bin/</code>。不装也能正常听歌。</p>
@@ -275,7 +276,7 @@ DOWNLOAD_JS = '''
 
 if __name__ == '__main__':
     write('download.html', page(
-        '下载 MuoniumPlayer 2.0.0 · Minecraft 音乐播放器 Mod',
+        '下载 MuoniumPlayer 2.1.0 · Minecraft 音乐播放器 Mod',
         '下载 MuoniumPlayer：支持 Minecraft 1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3 的 Fabric 与 Forge / NeoForge，MC 百科与三个网盘同步提供，含完整前置清单与文件名对照。',
         'https://melodifymc.cc.cd/download.html', 'download', DOWNLOAD_BODY, extra_scripts=DOWNLOAD_JS))
     print('done.')
