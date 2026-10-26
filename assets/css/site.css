@@ -9,7 +9,7 @@ body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:var(--font);font-size:16px;line-height:1.7;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -442,7 +442,7 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
 .doc-nav li a.on{color:var(--brand);border-left-color:var(--brand);font-weight:500}
 .doc-main{min-width:0}
 .doc-page{padding:44px 0 48px;border-bottom:1px solid var(--line);
-  content-visibility:auto;contain-intrinsic-size:auto 720px}
+  scroll-margin-top:calc(var(--nav-h) + 16px)}
 .doc-page:first-child{padding-top:0}
 .doc-page:last-child{border-bottom:none}
 .doc-page h2{font-size:clamp(24px,3vw,34px);margin-bottom:11px;scroll-margin-top:calc(var(--nav-h) + 24px);

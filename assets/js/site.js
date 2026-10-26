@@ -72,6 +72,83 @@
     }
   });
 
+  /* ---------- 文档页滚动定位（索引高亮跟随） ---------- */
+  (function () {
+    var navBox = document.querySelector(".doc-nav");
+    if (!navBox) return;
+    var links = Array.prototype.slice.call(navBox.querySelectorAll('a[href^="#"]'));
+    if (!links.length) return;
+    var map = {};
+    links.forEach(function (a) {
+      var id = decodeURIComponent((a.getAttribute("href") || "").slice(1));
+      var target = document.getElementById(id);
+      if (target) map[id] = { link: a, el: target };
+    });
+    var ids = Object.keys(map);
+    if (!ids.length) return;
+    /* 每个 h3 锚点归属其所在 doc-page（文章级），滚动时高亮对应索引项 */
+    var sectionOf = {};
+    ids.forEach(function (id) {
+      var el = map[id].el;
+      var page = el.classList && el.classList.contains("doc-page") ? el : el.closest(".doc-page");
+      sectionOf[id] = page ? page.id : id;
+    });
+    var current = null;
+
+    function setActive(id) {
+      if (current === id) return;
+      current = id;
+      links.forEach(function (a) { a.classList.remove("on"); a.removeAttribute("aria-current"); });
+      if (id && map[id]) {
+        map[id].link.classList.add("on");
+        map[id].link.setAttribute("aria-current", "true");
+        var box = navBox.getBoundingClientRect();
+        var r = map[id].link.getBoundingClientRect();
+        if (r.top < box.top + 8 || r.bottom > box.bottom - 8) {
+          navBox.scrollTop += r.top - box.top - box.height / 2 + r.height / 2;
+        }
+      }
+    }
+
+    function pick() {
+      if (leaving) return;
+      var line = (window.scrollY || 0) + (window.innerHeight || 800) * 0.28;
+      var best = null;
+      ids.forEach(function (id) {
+        var top = map[id].el.getBoundingClientRect().top + (window.scrollY || 0);
+        if (top <= line && (!best || top > best.top)) best = { id: id, top: top };
+      });
+      if (best) setActive(sectionOf[best.id]);
+    }
+
+    var pending = false;
+    function onScroll() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () { pending = false; pick(); });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("load", onScroll);
+    pick();
+
+    /* 点击索引：立即高亮并平滑滚动到目标（避免中途被其它区块闪断） */
+    navBox.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href^='#']");
+      if (!a) return;
+      var id = decodeURIComponent((a.getAttribute("href") || "").slice(1));
+      var t = document.getElementById(id);
+      if (!t) return;
+      e.preventDefault();
+      setActive(id);
+      var top = t.getBoundingClientRect().top + (window.scrollY || 0) - 88;
+      if (reduce) window.scrollTo(0, top);
+      else window.scrollTo({ top: top, behavior: "smooth" });
+      history.replaceState(null, "", "#" + id);
+      setTimeout(pick, 700);
+    });
+  })();
+
   /* ---------- 进场 reveal（同组交错） ---------- */
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {

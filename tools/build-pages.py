@@ -116,12 +116,12 @@ def head(title, desc, og_url, og_type='website', extra=''):
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 {extra}<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 </head>'''
 
 def scripts(extra=''):
     return f'''<script src="assets/js/data.js"></script>{extra}
-<script src="assets/js/site.js?v=2"></script>'''
+<script src="assets/js/site.js?v=4"></script>'''
 
 def page(title, desc, og_url, cur, body, og_type='website', extra_head='', extra_scripts=''):
     return f'''<!DOCTYPE html>
