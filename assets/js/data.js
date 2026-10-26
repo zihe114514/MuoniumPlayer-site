@@ -118,6 +118,7 @@ window.MP_DATA = (function () {
   var map = {};
   builds.forEach(function (x) { map[x.key] = x; });
 
+
   // ===== Melodify / modernMP（姊妹项目：海外曲库 + 词云 + 环境感知 + 节拍感知 + 一起听）=====
   var MP_PAGE = "https://www.mcmod.cn/class/29602.html"; // Melodify 在 MC 百科的下载/说明页
   var MP_VERSION = "2.2";
@@ -133,6 +134,7 @@ window.MP_DATA = (function () {
   ];
 
   return {
+    mcmodPage: DOWNLOAD_PAGE,
     version: "2.1.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,

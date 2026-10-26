@@ -116,12 +116,12 @@ def head(title, desc, og_url, og_type='website', extra=''):
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 {extra}<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/site.css?v=6">
 </head>'''
 
 def scripts(extra=''):
-    return f'''<script src="assets/js/data.js"></script>{extra}
-<script src="assets/js/site.js?v=5"></script>'''
+    return f'''<script src="assets/js/data.js?v=6"></script>{extra}
+<script src="assets/js/site.js?v=6"></script>'''
 
 def page(title, desc, og_url, cur, body, og_type='website', extra_head='', extra_scripts=''):
     return f'''<!DOCTYPE html>
@@ -180,22 +180,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
           </div>
           <p class="dl-sub">Minecraft <b>1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3</b> · 纯客户端 Mod，普通播放服务器不用装</p>
 
-          <div class="dl-selects">
-            <div class="sel sel-wrap" id="selMc">
-              <span class="sel-lab">Minecraft 版本</span>
-              <button class="sel-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span class="sel-val">1.21.1</span><span class="ico" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#chevron-down"></use></svg></span>
-              </button>
-              <div class="sel-menu" role="listbox"></div>
-            </div>
-            <div class="sel sel-wrap" id="selLoader">
-              <span class="sel-lab">加载器</span>
-              <button class="sel-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span class="sel-val">Fabric</span><span class="ico" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#chevron-down"></use></svg></span>
-              </button>
-              <div class="sel-menu" role="listbox"></div>
-            </div>
-          </div>
+          <p class="dl-honesty">本站不直接存放 jar。所有取包入口都在下面 —— 十个构建是同一份代码按版本 × 加载器编译的产物，进任一渠道后挑与你环境对应的那一个文件名。</p>
 
           <!-- 官方高速下载 -->
           <div class="dl-vip" data-reveal>
@@ -226,18 +211,24 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
             </div>
           </div>
 
-          <div class="dl-filelist-lab"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg> 下载文件列表</div>
+          <div class="dl-filelist-lab"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg> 取包入口</div>
           <div class="dl-filelist" id="dlFiles"></div>
 
           <div class="dl-hint" style="margin-top:20px">
             Kotlin 前置不再随 Mod 打包 —— 缺任意一项的表现是游戏直接启动失败。
-            必备前置已按所选版本列在右侧说明里。
+            十个构建各自的前置清单见下面的支持矩阵。
           </div>
         </div>
 
         <div class="warnbox" data-reveal style="margin-top:24px">
-          <b>下方四个免费渠道是同一份文件</b>，没有哪个「更新一点」。整包下完再放进
+          <b>四个免费渠道与 MC 百科是同一份文件</b>，没有哪个「更新一点」。整包下完再放进
           <code class="fname">.minecraft/mods/</code> —— 边下边玩或第三方工具续传，偶发会拿到不完整的 jar。
+        </div>
+
+        <div class="dl-card" data-reveal style="margin-top:24px" id="matrix">
+          <h3 style="font-size:19px;margin-bottom:6px">版本 × 加载器 · 支持矩阵</h3>
+          <p class="dl-hint" style="margin-bottom:6px">认准文件名里的 MC 版本与加载器 —— <b>1.21.1 和 1.21.11 只差一个字符</b>，装错不工作。</p>
+          <div id="dlMatrix"></div>
         </div>
       </div>
 
@@ -295,7 +286,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
 </section>'''
 
 DOWNLOAD_JS = '''
-<script src="assets/js/dl-center.js?v=2"></script>'''
+<script src="assets/js/dl-center.js?v=6"></script>'''
 
 # ---------------- 输出 ----------------
 

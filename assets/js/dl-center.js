@@ -18,66 +18,28 @@
 
   var SIZE = { fabric: "约 15 MB", forge: "约 12 MB", neoforge: "约 12 MB" };
 
-  /* ---------- 下拉选择器 ---------- */
-  function setupSelect(id, getItems, current, label, onPick) {
-    var wrap = document.getElementById(id);
-    if (!wrap) return;
-    var btn = wrap.querySelector(".sel-btn");
-    var val = wrap.querySelector(".sel-val");
-    var menu = wrap.querySelector(".sel-menu");
-    function renderMenu() {
-      menu.innerHTML = "";
-      getItems().forEach(function (it) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.setAttribute("role", "option");
-        b.className = it.value === current() ? "on" : "";
-        b.textContent = it.label;
-        b.addEventListener("click", function () {
-          onPick(it.value);
-          wrap.classList.remove("open");
-          btn.setAttribute("aria-expanded", "false");
-        });
-        menu.appendChild(b);
-      });
-    }
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var open = wrap.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) renderMenu();
-    });
-    document.addEventListener("click", function () {
-      wrap.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
-    });
-    wrap._sync = function () { val.textContent = label(); };
+  function curBuild() {
+    var b = D.get(state.mc, state.loader);
+    return b || D.get(state.mc, D.loadersOf(state.mc)[0].loader);
   }
 
-  var mcWrap = document.getElementById("selMc");
-  var ldWrap = document.getElementById("selLoader");
-  var curBuild = function () { return D.get(state.mc, state.loader); };
-
-  if (mcWrap && ldWrap) {
-    setupSelect("selMc",
-      function () { return D.mcList.map(function (m) { return { value: m, label: "Minecraft " + m }; }); },
-      function () { return state.mc; },
-      function () { return "Minecraft " + state.mc; },
-      function (v) {
-        state.mc = v;
-        var list = D.loadersOf(v);
-        if (!list.some(function (x) { return x.loader === state.loader; })) state.loader = list[0].loader;
-        render();
-      });
-    setupSelect("selLoader",
-      function () {
-        return D.loadersOf(state.mc).map(function (x) {
-          return { value: x.loader, label: x.loaderName + " · Java " + x.java };
-        });
-      },
-      function () { return state.loader; },
-      function () { var b = curBuild(); return b.loaderName + " · Java " + b.java; },
-      function (v) { state.loader = v; render(); });
+  /* ---------- 支持矩阵（静态数据渲染，替代旧版选择器） ---------- */
+  function renderMatrix() {
+    var box = document.getElementById("dlMatrix");
+    if (!box) return;
+    var rows = D.builds.map(function (b) {
+      var req = b.requires.map(function (r) {
+        var t = r.name + (r.min ? " " + r.min : "");
+        return r.url
+          ? '<a href="' + r.url + '" target="_blank" rel="noopener" referrerpolicy="no-referrer">' + t + '</a>'
+          : t;
+      }).join(" · ");
+      return '<tr><td><b>' + b.mc + '</b></td><td>' + b.loaderName + '</td><td>Java ' + b.java +
+        '</td><td class="mono">' + b.file + '</td><td>' + req + '</td></tr>';
+    }).join("");
+    box.innerHTML = '<div class="table-wrap"><table>' +
+      '<thead><tr><th>Minecraft</th><th>加载器</th><th>Java</th><th>文件名（认准它取包）</th><th>必备前置</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div>';
   }
 
   /* ---------- 文件列表 ---------- */
@@ -85,25 +47,13 @@
     var box = document.getElementById("dlFiles");
     if (!box) return;
     var b = curBuild();
-    var req = b.requires.map(function (r) {
-      var t = r.name + (r.min ? " " + r.min : "");
-      return r.url
-        ? '<a href="' + r.url + '" target="_blank" rel="noopener" referrerpolicy="no-referrer">' + t + '</a>'
-        : t;
-    }).join(" · ");
-    var items = [
-      { name: b.file, size: SIZE[b.loader] || "约 12~15 MB", href: b.url, tag: "MC 百科 · 主发" }
-    ];
-    box.innerHTML = items.map(function (f) {
-      return '<div class="dl-file">' +
+    box.innerHTML =
+      '<div class="dl-file">' +
         '<span class="dl-file-ic" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg></span>' +
-        '<div class="dl-file-meta"><b>' + f.name + '</b><span>' + f.size + ' · ' + f.tag + '</span></div>' +
-        '<a class="btn btn-primary btn-sm" href="' + f.href + '" target="_blank" rel="noopener" referrerpolicy="no-referrer">立即下载 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg></a>' +
-        '</div>';
-    }).join("") +
-    '<div style="margin-top:14px" class="dl-hint">必备前置：' + req + '</div>' +
-    '<div style="margin-top:8px"><button class="btn btn-ghost btn-sm" type="button" data-copy="#dlFileNameCopy"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#copy"></use></svg> 复制文件名</button>' +
-    '<code id="dlFileNameCopy" style="position:absolute;left:-9999px">' + b.file + '</code></div>';
+        '<div class="dl-file-meta"><b>MC 百科 · 主发布页</b><span>全部 ' + D.builds.length + ' 个构建 · 稳定入口，不失效</span></div>' +
+        '<a class="btn btn-primary btn-sm" href="' + D.mcmodPage + '" target="_blank" rel="noopener" referrerpolicy="no-referrer">去取包 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>' +
+      '</div>' +
+      '<div class="dl-hint" style="margin-top:12px">到了百科页，按上面的文件名对照表挑 <b class="mono">' + (b ? b.file : '你的版本') + '</b> 下载。</div>';
   }
 
   /* ---------- 发布说明 ---------- */
@@ -135,9 +85,8 @@
   }
 
   function render() {
-    if (mcWrap && mcWrap._sync) mcWrap._sync();
-    if (ldWrap && ldWrap._sync) ldWrap._sync();
     renderFiles();
+    renderMatrix();
     renderNotes();
   }
   render();
