@@ -145,7 +145,18 @@
             </tbody>
           </table>
         </div>
-        <p class="muted small">键位沿用 LWJGL2 的码值（构造时转换为 GLFW），与 1.8.9 老版本一致；检测用上升沿触发，长按不会连续切歌。</p>
+        <h3>播放器界面里的快捷操作</h3>
+        <ul>
+          <li><kbd>空格</kbd> —— 暂停 / 继续（与界面按钮同一条路）</li>
+          <li><kbd>Ctrl+F</kbd> —— 呼出快捷搜索栏，找歌不用回主页</li>
+          <li>音量也可以在界面右下角滚轮调；进度条直接拖</li>
+        </ul>
+        <h3>按键没反应？</h3>
+        <ul>
+          <li><b>右 Shift 没反应</b>：先确认没有打开其他界面（聊天框、背包、容器都会挡）；再确认键位没被别的 Mod 占用。</li>
+          <li><b>改键位</b>：游戏「选项 → 控制」→ 拉到 <b>MuoniumPlayer</b> 分组，全部可改。</li>
+          <li><b>笔记本没有小键盘</b>：音量与暂停直接在播放器界面里点，或改键到顺手的键。</li>
+        </ul>
       </article>
 
       <!-- 音源 -->
@@ -416,11 +427,27 @@
       <!-- 缓存 -->
       <article class="doc-page" id="cache">
         <h2>缓存与下载</h2>
+        <p class="lead-in">听过的歌会缓存到本地，二次播放不重新拉流。入口：播放器 → 侧栏 → 缓存。</p>
+
+        <h3>缓存上限</h3>
         <ul>
-          <li>上限可选：不限制 / 2 / 4 / 8 / 16 / 32 / 64 GB（<b>默认 16 GB</b>）</li>
-          <li>超限后从<b>最久未播放</b>的开始清理；<b>正在播放与预备播放</b>的曲目永不清理</li>
-          <li>手动「立即清理」会同时删除中断的下载与转码残留</li>
-          <li>下载时显示进度与速度（灵动岛 + 下载岛）</li>
+          <li>可选：不限制 / 2 / 4 / 8 / 16 / 32 / 64 GB，<b>默认 16 GB</b>。</li>
+          <li>超限后从<b>最久未播放</b>的歌开始清理；<b>正在播的和排在队里马上要放的</b>永远不会被清。</li>
+          <li>「立即清理」按钮会连中断的下载、转码残留一起删干净。</li>
+        </ul>
+
+        <h3>下载进度在哪看</h3>
+        <ul>
+          <li>字体、原生库、汽水组件这类<b>自动下载</b>：进度画在游戏内的缺库提示上，装好自动生效，不用重启。</li>
+          <li>点播的歌曲下载：灵动岛弹进度（百分比只报最快那一路，不会回跳）。</li>
+          <li>下载失败会原样告诉你包名、下载页和目标目录，照着手动补即可。</li>
+        </ul>
+
+        <h3>常见问题</h3>
+        <ul>
+          <li><b>缓存目录在哪</b>：<code>.minecraft/config/muonium/</code> 下的缓存目录，删掉整个目录也能自动重建。</li>
+          <li><b>想全部重下</b>：侧栏缓存页「立即清理」后重播即可。</li>
+          <li><b>磁盘够但提示下载失败</b>：2.1.0 起自动下载走多条镜像同时拉，一般是被安全软件拦了 —— 把 Minecraft 目录加入白名单。</li>
         </ul>
       </article>
 
@@ -565,20 +592,32 @@
       <!-- 一起听 · 玩家 -->
       <article class="doc-page" id="listen-together">
         <h2>一起听 · 玩家向</h2>
-        <p class="lead-in">两条路，用途不一样。</p>
+        <p class="lead-in">三种开法，按你们的场景挑：<b>服务器房间</b>（服主装了 mpsync）、
+           <b>局域网房间</b>与<b>直连房间</b>（都只装客户端，服主什么都不用装）、
+           <b>网易云官方一起听</b>（走网易云自己的房间）。点歌、投票切歌、无缝交接在三种房间里功能一致。</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th></th><th>网易云官方一起听</th><th>服务器一起听房间</th></tr></thead>
+            <thead><tr><th></th><th>服务器房间</th><th>局域网 / 直连房间</th><th>网易云官方一起听</th></tr></thead>
             <tbody>
-              <tr><td><strong>需要什么</strong></td><td>登录网易云账号，且当前是网易云源</td><td>服务器装了 mpsync 组件</td></tr>
-              <tr><td><strong>谁能进</strong></td><td>任何网易云用户（含没装 Mod 的）</td><td>同服玩家</td></tr>
-              <tr><td><strong>跟随暂停 / 切歌</strong></td><td>不能自动跟随，要手动同步一次</td><td>自动跟随</td></tr>
-              <tr><td><strong>点歌 / 排队</strong></td><td>—</td><td>有，还有投票切歌、投票踢人</td></tr>
-              <tr><td><strong>加入方式</strong></td><td>分享链接、邀请码、<code>房间号#邀请人ID</code></td><td>邀请码、公开房间、服务器频道、直接邀请在线玩家</td></tr>
-              <tr><td><strong>无缝交接</strong></td><td>—</td><td><b>1.6.0 起支持</b>：服务端指派一台真分析，计划当权威广播给全房，谁点的歌先用谁的电脑算；拿不到计划就不交叠（不再用固定淡出冒充无缝）</td></tr>
+              <tr><td><strong>需要什么</strong></td><td>服务器装 mpsync 组件</td><td><b>只装客户端</b>，主机开房即可</td><td>登录网易云账号，且当前是网易云源</td></tr>
+              <tr><td><strong>谁能进</strong></td><td>同服玩家</td><td>同一局域网，或拿到邀请串的任何人</td><td>任何网易云用户（含没装 Mod 的）</td></tr>
+              <tr><td><strong>跟随暂停 / 切歌</strong></td><td>自动跟随</td><td>自动跟随</td><td>不能自动跟随，要手动「同步一次」</td></tr>
+              <tr><td><strong>点歌 / 排队</strong></td><td>有，投票切歌、投票踢人</td><td>有，完全一致</td><td>—</td></tr>
+              <tr><td><strong>加入方式</strong></td><td>邀请码、公开房间、服务器频道、直接邀请</td><td>邀请串（<code>地址:端口#邀请码</code>）</td><td>分享链接、邀请码、<code>房间号#邀请人ID</code></td></tr>
+              <tr><td><strong>无缝交接</strong></td><td>—</td><td>支持，与服务器房间一致</td><td><b>1.6.0 起支持</b>：服务端指派一台真分析，计划当权威广播给全房，谁点的歌先用谁的电脑算；拿不到计划就不交叠（不再用固定淡出冒充无缝）</td></tr>
             </tbody>
           </table>
         </div>
+
+        <h3 id="direct-room">局域网房间 / 直连房间（不用求服主）</h3>
+        <p>在别人的服务器上玩、服主没装 mpsync，也想和朋友一起听？让<b>你的电脑当房间引擎</b>：
+           房主开房，成员凭邀请串直连进来。同步质量、投票、无缝交接与服务器房间完全一致。</p>
+        <ul>
+          <li><b>房主开房</b>：一起听面板 → 房间页 → 「直连房间」→ 填端口（默认 24500）→ 开房 → 复制<b>邀请串</b>。同一局域网的朋友可打开「局域网可直连」直接进。</li>
+          <li><b>成员进房</b>：一起听面板 → 「直连房间」→ 把整串粘进输入框（长这样 <code>cn-zhejiang.xxx.com:51234#abcdef12</code>）→ 加入。</li>
+          <li><b>跨网络</b>：让房主配一条内网穿透（樱花 frp 等任意 TCP 隧道，本地端口 24500），邀请串里填穿透地址。隧道里每秒只有几 KB 信令，<b>音频不走隧道</b>（各人直接从音乐平台拉流），免费额度够用。</li>
+          <li><b>要知道的</b>：房主退出游戏服务器<b>房间不会断</b>（引擎在房主电脑里）；房主关房所有人断开；只装客户端也能当房主。</li>
+        </ul>
 
         <h3>网易云官方一起听</h3>
         <p>创建房间生成分享链接 / 邀请码；可通过链接、邀请码或「房间号#邀请人ID」加入；
@@ -639,9 +678,16 @@
         <p class="lead-in">主 Mod 是纯客户端的，服务器不需要装。只有要用「服务器一起听房间」时，服主才需要装配套的 <b>mpsync</b> 组件。</p>
         <h3>要装什么</h3>
         <ul>
-          <li>服务端安装 <b>mpsync 1.3.0 以上</b>（提供 1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3 × Fabric / Forge / NeoForge / Paper 共 20 个模块）</li>
-          <li>全平台 core 纯 Java 平台无关，跨版本同房；Fabric / Paper / Forge / NeoForge 协议逐字节一致</li>
-          <li>换歌自动清空切歌投票，断线封禁持久踢出，时钟静默窗按交叠长度开启</li>
+          <li>服务端安装 <b>mpsync 1.3.0 以上</b>：五个 MC 版本 × Fabric / Forge / NeoForge / Paper 共 20 个模块，<b>挑与你服务器完全对应的那一个</b>放进 <code>mods/</code>（Paper 放 <code>plugins/</code>）。</li>
+          <li>不同 MC 版本的服务器也能同房（跨版本互通）；玩家客户端版本可以和服务器不同。</li>
+          <li>玩家侧什么都不用多装——客户端 Mod 本体就有完整房间功能。</li>
+        </ul>
+
+        <h3>开服要检查什么</h3>
+        <ul>
+          <li>装好后开服日志里确认 mpsync 加载成功、版本号正确。</li>
+          <li>玩家进房走邀请码 / 公开房间 / 服务器频道（<code>/mp channel</code>）。</li>
+          <li>不装 mpsync 也不影响玩家用播放器本体——只是「服务器房间」这个功能整体空转，玩家还可以用<b>直连房间</b>自行开房。</li>
         </ul>
         <h3>会员曲怎么解决</h3>
         <ul>
@@ -723,79 +769,176 @@
       <!-- FAQ -->
       <article class="doc-page" id="faq">
         <h2>常见问题</h2>
+        <p class="lead-in">按症状找。找不到答案就带<b>版本号 + 日志</b>来 <a href="about.html#community">交流群</a>，定位最快。</p>
+
+        <h3>安装与启动</h3>
         <div class="faq">
           <details open>
             <summary>装了没反应 / 游戏启动就崩</summary>
-            <div class="ans">先确认 Kotlin 前置装了 —— Fabric 侧要 <b>Fabric Language Kotlin</b>，
-              Forge / NeoForge 侧要 <b>Kotlin for Forge</b>，版本不低于下载页清单的要求。
-              Kotlin 不再随 Mod 打包，这是最常见的原因。Fabric 侧还需要 Fabric API。</div>
+            <div class="ans">九成是<b>前置没装齐</b>：Fabric 侧要 <b>Fabric API + Fabric Language Kotlin</b>，
+              Forge / NeoForge 侧要 <b>Kotlin for Forge</b>，版本不低于<a href="download.html">下载页</a>清单的要求 ——
+              Kotlin 前置不再随 Mod 打包，缺任意一项游戏直接启动失败。逐项核对后还不行，检查 jar 是不是
+              放进了 <code>.minecraft/mods/</code>、文件名里的 MC 版本与加载器是否与你实际环境一致
+              （1.21.1 和 1.21.11 只差一个字符）。</div>
           </details>
           <details>
             <summary>游戏能进，但按右 Shift 什么都不出来</summary>
-            <div class="ans">当前发布包只带 Windows x64 的图形原生库。Linux 与安卓（含安卓启动器）首次启动会自动补装对应原生库，
-              而且日志里不一定有异常 —— 此时按提示等它自动下载装好即可（进度就显示在缺库提示上），下载失败它会告诉你去哪手动补。也顺手确认一下 jar 文件名里的 MC 版本与加载器和你的实际环境一致。</div>
+            <div class="ans">Windows 之外的系统（Linux / 安卓启动器）第一次启动要自动补装图形库：
+              等一会儿，进度就显示在缺库提示上，装好约 20 秒内自动生效，不用重启；下载失败它会告诉你去哪手动补。
+              Windows 上则检查：是否被其他界面挡住（聊天框、背包）、键位是否被占用、
+              jar 是否装错版本（对照文件名里的 MC 版本与加载器）。</div>
           </details>
+          <details>
+            <summary>安卓启动器上能用吗？</summary>
+            <div class="ans">能。FCL 系启动器把触屏映射成鼠标左键，拖动滚动、松手触发、长按排序都是原生跟手的。
+              注意两点：渲染器选 <b>MobileGlues 并关闭 ANGLE</b>；首次启动等它自动补装原生库。
+              触屏操作不顺手的话看<a href="#hud">HUD 设置</a>的灵敏度相关项。</div>
+          </details>
+          <details>
+            <summary>Linux / macOS 上界面出不来或发黑</summary>
+            <div class="ans">缺对应平台的图形原生库。首次启动会自动下载安装（进度在缺库提示上），
+              失败时按提示手动补包即可，包名与目录都会给全。</div>
+          </details>
+          <details>
+            <summary>右 Shift / H 键按了没反应，或被别的功能占了</summary>
+            <div class="ans">键位全部可改：游戏「选项 → 控制」→ <b>MuoniumPlayer</b> 分组。
+              右 Shift 只在没打开其他界面时响应；H 打开 HUD 编辑器。笔记本没有小键盘的话，
+              音量与暂停直接在播放器界面里点。</div>
+          </details>
+        </div>
+
+        <h3>界面与 HUD</h3>
+        <div class="faq">
           <details>
             <summary>HUD 设置里调了发光没变化 / 找不到某个设置</summary>
             <div class="ans">发光只有「强度 + 扩散」两个滑块，调的是「当前行发光」；其它行默认很淡（0.14）不是坏了。
-              全屏歌词的专属参数在全屏歌词页的样式面板里，不在 HUD 编辑器。
+              全屏歌词的专属参数在<b>全屏歌词页的样式面板</b>里，不在 HUD 编辑器。
               完整对照表见 <a href="#hud">HUD 设置（玩家手册）</a>。</div>
           </details>
           <details>
-            <summary>某首歌放不出来</summary>
-            <div class="ans">可能是会员曲、地区限制、平台风控，或者是 YouTube / 哔哩哔哩上被版权方限制的内容。
-              开着「灰色歌曲处理」可以多一层兜底。服务器房间里还可以走服务端 Token 或贡献会员解析。</div>
+            <summary>HUD 设置太乱，想全部重来</summary>
+            <div class="ans">HUD 设置面板右上角「<b>恢复默认</b>」一键回到出厂值；
+              或者关闭游戏后删掉 <code>config/muonium/hud.json</code>，下次启动自动重建。
+              注意恢复默认不会动你已经登录的账号和歌单。</div>
           </details>
           <details>
-                    <summary>游戏里弹的「公告」是什么？会不会一直弹？</summary>
-                    <div class="ans">那是 1.6.1 新增的<b>公告中心</b>，与更新提示读同一份远端清单。三个入口：主菜单的实体按钮、
-                      播放器侧栏的图标（带未读红点）、HUD 设置里的「公告」一行。有没读过的公告时每次启动弹一次，
-                      <b>窗口一关就算整批读过</b>，从入口点进去看完同样算读过，不会追着弹。它<b>没有关闭开关</b> ——
-                      要紧的事只说一次。拉不到清单时一条都不弹，也不报网络错。详见<a href="#announcements">公告中心</a>。</div>
-                    </details>
-                    <details>
-                    <summary>YouTube 的歌只响一小会儿 / 干脆播不了</summary>
-                    <div class="ans">这是上游策略，不是本地故障：<code>googlevideo</code> 对匿名客户端链接按
-                      「出口 IP × 视频」<b>只放行 1 MiB 字节窗口</b>，重新解析一条新链接也不会续。取不满一整首时
-                      半成品会被删掉，所以现象是这首播不了，而不是播半首就断。住宅网络与登录态下会不会放宽还没验证过，
-                      登录入口在<a href="#yt-login">音乐来源的 YouTube 卡片</a>上。其他平台不受这条影响。</div>
-                    </details>
-                    <details>
-                    <summary>汽水的二维码出不来</summary>
-                    <div class="ans">汽水的扫码要由一个<b>独立分发的外部取码工具</b>签风控参数：把它的 exe 放进
-                      <code>config/muonium/bin/</code> 之后页面才会出码；工具不在时页面不摆二维码，只写明放哪儿，
-                      并保留 <b>Cookie 导入</b>这条路。详见<a href="#qishui-login">汽水的两条登录路</a>。
-                      要吃到 1.6.1 的常驻复用就得配 <b>0.3.1 及以后</b>的工具。</div>
-                    </details>
+            <summary>灵动岛不显示 / 弹通知太频繁</summary>
+            <div class="ans">先到 HUD 设置 →「灵动岛」确认没关；常驻信息（帧率、延迟、时间）在「常驻内容」分组里逐项开关。
+              通知的弹出节奏在「时序与动画」里调；报错类通知永远优先弹出，这是设计如此（要紧的事不能被挤掉）。</div>
+          </details>
+          <details>
+            <summary>歌词颜色 / 字体想换</summary>
+            <div class="ans">HUD 设置 →「歌词样式」管游戏画面上的歌词（颜色、发光、字号、行距）；
+              播放器界面整体配色走侧栏的「主题」；界面字体在侧栏「字体」，支持系统任意字体与自备 TTF / OTF。</div>
+          </details>
+          <details>
+            <summary>窗口太小 / 字太小</summary>
+            <div class="ans">播放器窗口缩放 70%~100%（5% 步进），也能直接拉伸边缘；
+              窄窗口下界面会自动收紧。HUD 歌词字号在 HUD 设置 →「歌词样式」里调缩放。</div>
+          </details>
+        </div>
+
+        <h3>音源与播放</h3>
+        <div class="faq">
+          <details>
+            <summary>某首歌放不出来 / 一片灰色</summary>
+            <div class="ans">常见原因按顺序排查：会员曲（登录对应平台账号）、地区限制、平台风控。
+              开着「灰色歌曲处理」可自动换源兜底；服务器房间里会走贡献解析与跨平台救援（见<a href="#listen-together">一起听</a>）。
+              换过源的歌会标「已换源 · 平台名」。</div>
+          </details>
+          <details>
+            <summary>YouTube 的歌只响一小会儿 / 干脆播不了</summary>
+            <div class="ans">这是上游限制，不是本地故障：匿名链接按「出口 IP × 视频」只放行一小段字节窗口，
+              取不满会被整首丢弃，表现为这首播不了而不是播半首断。登录可能放宽（入口在音乐来源的 YouTube 卡片），
+              其他平台不受影响。需要 YouTube 曲库时也可搭配 Melodify 客户端。</div>
+          </details>
+          <details>
+            <summary>账号怎么登录？扫码出不来</summary>
+            <div class="ans">音乐来源页每个平台一张卡片，各自独立登录：网易云扫码 / QQ 音乐 / 酷狗 / 汽水 / Spotify（自备 Client ID）。
+              汽水的扫码需要把配套的取码工具放进 <code>config/muonium/bin/</code>，页面会提示；也可以直接粘贴 Cookie 登录。
+              凭据只存在你自己的电脑上，永不上传。</div>
+          </details>
+          <details>
+            <summary>音质能选多高？为什么有的歌只有试听</summary>
+            <div class="ans">音质跟随你的账号权益：无损 / Hi-Res 需要对应平台会员。界面的音质标签会如实报
+              「所选 → 实得」，试听的歌会明确标出。缓存命中的歌也按当前权益校验，不会拿旧缓存绕过。</div>
+          </details>
+          <details>
+            <summary>无缝切歌（Automix）怎么开</summary>
+            <div class="ans">HUD 设置 →「无缝切换」→「进阶模式」默认关，打开后自动挑切点、不好切就不硬切；
+              下一次交接从哪里切直接画在进度条上。手动切歌也走同一条无缝路径（2.1.0 起 FM 下一曲同样不再掐断）。</div>
+          </details>
           <details>
             <summary>封面不会动 / 某个格式放不了</summary>
-            <div class="ans">装 FFmpeg，放系统 PATH 或 <code>.minecraft/config/muonium/bin/</code>。</div>
+            <div class="ans">装 FFmpeg：放系统 PATH 或 <code>.minecraft/config/muonium/bin/</code>。
+              Windows 上有缺库一键安装提示，点确认就行；不装只影响动态封面与部分特殊格式，普通播放不受影响。</div>
+          </details>
+          <details>
+            <summary>歌词不对 / 想换一份歌词</summary>
+            <div class="ans">播放列表里中键点歌，或全屏歌词页的快捷面板，能打开歌词候选页：
+              四个来源、逐字预览，「保存」即钉住这份歌词不再自动匹配，右键取消钉住。
+              QQ 歌词的译文与罗马音 2.1.0 起不再丢失。</div>
+          </details>
+        </div>
+
+        <h3>一起听</h3>
+        <div class="faq">
+          <details>
+            <summary>朋友的服务器没装 mpsync，还能一起听吗</summary>
+            <div class="ans">能，用<b>直连房间</b>：你的电脑当房间引擎，朋友凭邀请串直连，
+              服主什么都不用装。开法与内网穿透配置见 <a href="#direct-room">局域网 / 直连房间</a>。</div>
           </details>
           <details>
             <summary>一起听里进度来回跳</summary>
-            <div class="ans">先确认服务端 mpsync 是 1.3.0 以上（同步阈值是服务端统一下发的），
-              新版对齐了换歌时钟静默窗与个人暂停权威位，基本杜绝进度抖动。</div>
-          </details>
-          <details>
-            <summary>我在成员列表里显示成 <code>??</code></summary>
-            <div class="ans">用的是不上报身份的老版本客户端。功能不受影响。</div>
-          </details>
-          <details>
-          <summary>我以前用的是 1.8.9 那一版，还能更新吗？</summary>
-          <div class="ans"><b>Minecraft 1.8.9（Forge / Java 8）这一条线已经停止更新。</b>最后版本是 <code>1.4.0</code>（2026-08-26 发布），此后不再更新功能、不再修 bug；那一份 jar 见<a href="download.html#legacy-189" style="color:var(--brand-2)">下载页 · Minecraft 1.8.9 存档</a>，能装能用。本站与 mcmod 页面描述的都是新的多版本线：<b>1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3</b>（Fabric + Forge / NeoForge），本下载页列出的 10 个 jar 都不支持 1.8.9。</div>
-          </details>
-          <details>
-          <summary>1.8.9 换到新版本，配置能直接搬过去吗？</summary>
-          <div class="ans">当「换 Minecraft 版本」处理，不要当覆盖升级：要换的是 Minecraft 本体与加载器。1.8.9 除了 <code>config/muonium/</code> 之下那几个文件，还把 <code>muoniumplayer_config.json</code> / <code>muoniumplayer_hud.json</code> / <code>muoniumplayer_theme.json</code> 放在<b>游戏根目录</b>，而这边从 1.4.8 起全部收进 <code>config/muonium/</code>，字段结构也已经不同 —— 不保证互相读得懂，换过去请按首次运行重新设一遍、账号重新登录一次。<b>两条线的版本号各自独立编号</b>（1.8.9 那边也发过 <code>1.4.0</code>，与本站更新日志里的 1.4.x 不是同一个东西），认 Minecraft 版本，不要拿版本号比新旧。</div>
+            <div class="ans">确认服务端 mpsync 与客户端都是最新版：新版对齐了换歌时钟静默窗与个人暂停权威位，
+              基本杜绝进度抖动。跨版本同房没问题（老客户端能听能点歌，只是看不到新界面）。</div>
           </details>
           <details>
             <summary>点了「下一首」没切歌</summary>
-            <div class="ans">你在服务器频道里且不是服务器管理员，这会触发投票 —— 需要超过 50% 同意，30 秒出结果。</div>
+            <div class="ans">你在服务器频道里且不是管理员——这会发起投票，需要超过 50% 同意、30 秒出结果。
+              普通房间里房主和管理员是直接切的。</div>
           </details>
           <details>
-            <summary>能装在服务器上吗？</summary>
-            <div class="ans">主 Mod 是纯客户端的，服务器不需要装。只有要用「服务器一起听房间」时，
-              服主才需要装 mpsync 服务端组件。</div>
+            <summary>我在成员列表里显示成 <code>??</code></summary>
+            <div class="ans">你用的是不上报身份的老版本客户端。功能完全不受影响，想显示代号就升级客户端。</div>
+          </details>
+          <details>
+            <summary>能和用 Melodify 的朋友进同一个房间吗</summary>
+            <div class="ans">能。两种客户端共用同一套房间协议，同房间混用，成员列表里
+              <code>Mu</code> 是 MuoniumPlayer、<code>MP</code> 是 Melodify。</div>
+          </details>
+        </div>
+
+        <h3>升级与账号</h3>
+        <div class="faq">
+          <details>
+            <summary>升级新版本要重装 / 重设吗</summary>
+            <div class="ans">换 jar 就行：下载新版本替换 <code>mods/</code> 里的旧 jar。
+              主题、HUD、账号、歌单都存在 <code>config/muonium/</code>，升级不丢；
+              设置分类怎么重组也不影响（存的是字段名不是页码）。升级前游戏会提前提示，检查不可关闭但可以「先不更新」。</div>
+          </details>
+          <details>
+            <summary>我以前用的是 1.8.9 那一版，还能更新吗？</summary>
+            <div class="ans"><b>1.8.9 线已停止更新</b>：最后版本 <code>1.4.0</code>（2026-08-26），仍可装用，
+              见<a href="download.html#legacy-189">下载页 · 1.8.9 存档</a>。本站描述的都是新多版本线
+              （1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3）。两条线版本号各自独立，认 Minecraft 版本，别比数字大小。</div>
+          </details>
+          <details>
+            <summary>1.8.9 换到新版本，配置能直接搬过去吗</summary>
+            <div class="ans">当「换 Minecraft 版本」处理：1.8.9 把配置放在游戏根目录，新版本全部收进
+              <code>config/muonium/</code> 且字段结构不同 —— 互相读不懂。换过来请重新设一遍、账号重新登录。</div>
+          </details>
+          <details>
+            <summary>我的账号安全吗？</summary>
+            <div class="ans">凭据只存在你自己的电脑上（<code>config/muonium/</code>），界面不显示 Cookie 明文，
+              不上传任何第三方；多人房间里贡献解析只上传带签名的临时直链，Cookie 永不离开本机；
+              客户端永远不会自动下载或替换 jar 本体。逐条承诺见<a href="about.html#privacy">关于 · 隐私</a>。</div>
+          </details>
+          <details>
+            <summary>游戏里弹的「公告」是什么？会不会一直弹？</summary>
+            <div class="ans">公告中心与更新提示读同一份清单：有未读公告时每次启动弹一次，
+              <b>窗口一关就算整批读过</b>，不会追着弹。没有关闭开关——要紧的事只说一次。
+              拉不到清单时一条都不弹。</div>
           </details>
         </div>
       </article>
