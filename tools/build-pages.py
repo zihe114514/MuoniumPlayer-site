@@ -33,11 +33,11 @@ def nav(cur):
       <img src="assets/img/logo.svg" alt="">
       <span class="bt"><b>MuoniumPlayer</b><em>v2.1.0 · Apache-2.0</em></span>
     </a>
-    <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
+    <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
 {chr(10).join(items)}
     </nav>
-    <a class="nav-cta" href="download.html">获取 <span aria-hidden="true">→</span></a>
+    <a class="nav-cta" href="download.html">获取 <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg></a>
   </div>
 </header>'''
 
@@ -52,8 +52,8 @@ def footer():
         </a>
         <p>给 Minecraft 玩家一个完整的音乐客户端。开源、社区维护、纯客户端。</p>
         <div class="foot-social">
-          <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener" aria-label="MC 百科" title="MC 百科">百</a>
-          <a href="https://qm.qq.com/q/uNHkCoTusU" target="_blank" rel="noopener" aria-label="QQ 交流群" title="QQ 交流群">Q</a>
+          <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener" aria-label="MC 百科" title="MC 百科"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#book"></use></svg></a>
+          <a href="https://qm.qq.com/q/uNHkCoTusU" target="_blank" rel="noopener" aria-label="QQ 交流群" title="QQ 交流群"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#message"></use></svg></a>
         </div>
       </div>
       <div>
@@ -82,7 +82,7 @@ def footer():
           <li><a href="developers.html">开发者</a></li>
           <li><a href="sponsor.html">赞助与感谢榜</a></li>
           <li><a href="about.html#license">授权与致谢</a></li>
-          <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科<span class="ext">↗</span></a></li>
+          <li><a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">MC 百科<svg class="ext ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a></li>
         </ul>
       </div>
     </div>
@@ -116,12 +116,12 @@ def head(title, desc, og_url, og_type='website', extra=''):
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 {extra}<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>'''
 
 def scripts(extra=''):
     return f'''<script src="assets/js/data.js"></script>{extra}
-<script src="assets/js/site.js"></script>'''
+<script src="assets/js/site.js?v=2"></script>'''
 
 def page(title, desc, og_url, cur, body, og_type='website', extra_head='', extra_scripts=''):
     return f'''<!DOCTYPE html>
@@ -184,14 +184,14 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
             <div class="sel sel-wrap" id="selMc">
               <span class="sel-lab">Minecraft 版本</span>
               <button class="sel-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span class="sel-val">1.21.1</span><span class="ico" aria-hidden="true">▾</span>
+                <span class="sel-val">1.21.1</span><span class="ico" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#chevron-down"></use></svg></span>
               </button>
               <div class="sel-menu" role="listbox"></div>
             </div>
             <div class="sel sel-wrap" id="selLoader">
               <span class="sel-lab">加载器</span>
               <button class="sel-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span class="sel-val">Fabric</span><span class="ico" aria-hidden="true">▾</span>
+                <span class="sel-val">Fabric</span><span class="ico" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#chevron-down"></use></svg></span>
               </button>
               <div class="sel-menu" role="listbox"></div>
             </div>
@@ -200,20 +200,20 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
           <!-- 官方高速下载 -->
           <div class="dl-vip" data-reveal>
             <div class="dl-vip-main">
-              <span class="dl-vip-ic" aria-hidden="true">⚡</span>
+              <span class="dl-vip-ic" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#bolt"></use></svg></span>
               <div class="dl-vip-tx">
                 <span class="dl-vip-label">官方服务器 · 赞助解锁</span>
                 <h3>官方高速下载</h3>
                 <p>通过官方服务器分发。前往资源站单次赞助满 2 元后，按站内指引解锁高速下载。</p>
               </div>
             </div>
-            <a class="btn btn-primary btn-sm" href="https://filevip.melodifymc.cc.cd/" target="_blank" rel="noopener noreferrer">前往高速下载站 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary btn-sm" href="https://filevip.melodifymc.cc.cd/" target="_blank" rel="noopener noreferrer">前往高速下载站 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg></a>
             <p class="dl-vip-note">资源站独立选择资源，请核对版本和加载器；不赞助也可使用下方免费渠道。</p>
           </div>
 
           <!-- 网盘渠道 -->
           <div class="dl-net">
-            <span class="dl-net-ic" aria-hidden="true">☁</span>
+            <span class="dl-net-ic" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#cloud"></use></svg></span>
             <div class="dl-net-tx">
               <b>网盘下载</b>
               <span>国内用户推荐，下载更稳定 · 与 MC 百科同一份 jar</span>
@@ -222,11 +222,11 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
               <a class="net-btn" href="https://pan.baidu.com/s/5sHxOzLDNkoFuY-Brygkd_g" target="_blank" rel="noopener" referrerpolicy="no-referrer"><img src="assets/img/brands/baidu-pan.png" alt="" width="16" height="16">百度网盘</a>
               <a class="net-btn" href="https://pan.quark.cn/s/8b69a95da26c" target="_blank" rel="noopener" referrerpolicy="no-referrer"><img src="assets/img/brands/quark.png" alt="" width="16" height="16">夸克网盘</a>
               <a class="net-btn" href="https://pan.xunlei.com/s/VP0Cn_N7KwlvOXqeCY-Td3G5A1?pwd=mfhp#" target="_blank" rel="noopener" referrerpolicy="no-referrer"><img src="assets/img/brands/xunlei.png" alt="" width="16" height="16">迅雷网盘</a>
-              <button class="net-btn" type="button" data-copy="" data-copy-text="mfhp">迅雷码 mfhp</button>
+              <button class="net-btn" type="button" data-copy="" data-copy-text="mfhp"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#copy"></use></svg> 迅雷码 mfhp</button>
             </div>
           </div>
 
-          <div class="dl-filelist-lab"><span aria-hidden="true">↓</span> 下载文件列表</div>
+          <div class="dl-filelist-lab"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg> 下载文件列表</div>
           <div class="dl-filelist" id="dlFiles"></div>
 
           <div class="dl-hint" style="margin-top:20px">
@@ -243,7 +243,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
 
       <!-- 右：发布说明 -->
       <aside class="dl-notes" data-reveal id="dlNotes">
-        <div class="dl-notes-head"><i aria-hidden="true">ⓘ</i> 版本发布说明</div>
+        <div class="dl-notes-head"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#info"></use></svg> 版本发布说明</div>
         <div id="dlNotesBody"></div>
       </aside>
     </div>
@@ -269,8 +269,8 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
         </div>
         <p>Java 8 请装最新版；已内置 InputFix，与其他中文输入类 Mod 二选一；不支持 OptiFine「快速渲染」，开着会花屏。</p>
         <div class="cta">
-          <a class="btn btn-primary btn-sm" href="https://github.com/zihe114514/MuoniumPlayer/releases/download/v1.4.0/MuoniumPlayer-1.4.0.jar" target="_blank" rel="noopener">下载 v1.4.0 jar <span class="ar" aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost btn-sm" href="https://github.com/zihe114514/MuoniumPlayer" target="_blank" rel="noopener">更早的版本 <span class="ar" aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary btn-sm" href="https://github.com/zihe114514/MuoniumPlayer/releases/download/v1.4.0/MuoniumPlayer-1.4.0.jar" target="_blank" rel="noopener">下载 v1.4.0 jar <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg></a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/zihe114514/MuoniumPlayer" target="_blank" rel="noopener">更早的版本 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="dcard" data-reveal id="melodify-dl">
@@ -282,7 +282,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
         </div>
         <p>它不维护 26.2 / 26.3。共 4 个包，单个约 60 MB，跟这边共用同一份 Kotlin 前置。</p>
         <div class="cta">
-          <a class="btn btn-primary btn-sm" href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener">进 MC 百科取包 <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary btn-sm" href="https://www.mcmod.cn/class/29602.html" target="_blank" rel="noopener">进 MC 百科取包 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg></a>
           <a class="btn btn-ghost btn-sm" href="melodify.html">看 Melodify 文档</a>
         </div>
       </div>
@@ -295,7 +295,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
 </section>'''
 
 DOWNLOAD_JS = '''
-<script src="assets/js/dl-center.js"></script>'''
+<script src="assets/js/dl-center.js?v=2"></script>'''
 
 # ---------------- 输出 ----------------
 

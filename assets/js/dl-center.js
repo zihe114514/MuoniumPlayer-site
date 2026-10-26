@@ -96,13 +96,13 @@
     ];
     box.innerHTML = items.map(function (f) {
       return '<div class="dl-file">' +
-        '<span class="dl-file-ic" aria-hidden="true">⤓</span>' +
+        '<span class="dl-file-ic" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg></span>' +
         '<div class="dl-file-meta"><b>' + f.name + '</b><span>' + f.size + ' · ' + f.tag + '</span></div>' +
-        '<a class="btn btn-primary btn-sm" href="' + f.href + '" target="_blank" rel="noopener" referrerpolicy="no-referrer">立即下载 <span aria-hidden="true">↗</span></a>' +
+        '<a class="btn btn-primary btn-sm" href="' + f.href + '" target="_blank" rel="noopener" referrerpolicy="no-referrer">立即下载 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg></a>' +
         '</div>';
     }).join("") +
     '<div style="margin-top:14px" class="dl-hint">必备前置：' + req + '</div>' +
-    '<div style="margin-top:8px"><button class="btn btn-ghost btn-sm" type="button" data-copy="#dlFileNameCopy">复制文件名</button>' +
+    '<div style="margin-top:8px"><button class="btn btn-ghost btn-sm" type="button" data-copy="#dlFileNameCopy"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#copy"></use></svg> 复制文件名</button>' +
     '<code id="dlFileNameCopy" style="position:absolute;left:-9999px">' + b.file + '</code></div>';
   }
 
@@ -147,7 +147,7 @@
   tabs.forEach(function (t) {
     t.addEventListener("click", function () {
       if (t.getAttribute("data-tab") === "melodify") {
-        location.href = "melodify.html#build";
+        (window.MPNavigate || function (href) { location.href = href; })("melodify.html#build");
         return;
       }
       tabs.forEach(function (x) {

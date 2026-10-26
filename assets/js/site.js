@@ -7,6 +7,37 @@
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- 页面切换 ---------- */
+  var leaving = false;
+  if (!reduce) document.body.classList.add("page-enter");
+  window.addEventListener("pageshow", function (e) {
+    leaving = false;
+    document.body.classList.remove("page-leaving");
+    if (e.persisted && !reduce) {
+      document.body.classList.remove("page-enter");
+      requestAnimationFrame(function () { document.body.classList.add("page-enter"); });
+    }
+  });
+  function navigate(href) {
+    if (reduce) { window.location.assign(href); return; }
+    if (leaving) return;
+    leaving = true;
+    document.body.classList.remove("page-enter");
+    document.body.classList.add("page-leaving");
+    window.setTimeout(function () { window.location.assign(href); }, 165);
+  }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest && e.target.closest("a[href]");
+    if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+    var url = new URL(link.href, window.location.href);
+    if (!/^https?:$/.test(url.protocol) || url.origin !== window.location.origin || (url.pathname === window.location.pathname && url.search === window.location.search)) return;
+    e.preventDefault();
+    navigate(url.href);
+  });
+  window.MPNavigate = navigate;
+  window.addEventListener("pagehide", function () { document.body.classList.remove("page-leaving"); });
+
   /* ---------- 导航滚动阴影 ---------- */
   var nav = document.querySelector(".nav");
   if (nav) {
@@ -24,7 +55,10 @@
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
     links.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") links.classList.remove("open");
+      if (e.target.closest("a")) {
+        links.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
     });
   }
 
@@ -63,9 +97,9 @@
   function copy(text, btn) {
     var done = function () {
       if (!btn) return;
-      var old = btn.textContent;
+      var old = btn.innerHTML;
       btn.textContent = "已复制";
-      setTimeout(function () { btn.textContent = old; }, 1400);
+      setTimeout(function () { btn.innerHTML = old; }, 1400);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { fb(text, done); });
@@ -213,7 +247,7 @@
           '<div class="dock-row"><div class="dock-lab">文件名</div>' +
             '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
             '<code class="dock-file">' + b.file + '</code>' +
-            '<button class="btn btn-ghost btn-sm" type="button" data-copy="#dlFileName">复制文件名</button>' +
+            '<button class="btn btn-ghost btn-sm" type="button" data-copy="#dlFileName"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#copy"></use></svg> 复制文件名</button>' +
             '</div></div>';
         var code = card.querySelector("code.dock-file");
         if (code) code.id = "dlFileName";
