@@ -25,6 +25,7 @@ def nav(cur):
         a('docs.html', '文档', 'docs'),
         a('changelog.html', '更新日志', 'changelog'),
         a('about.html', '关于', 'about'),
+        a('sponsor.html', '赞助', 'sponsor'),
     ]
     return f'''<header class="nav">
   <div class="nav-in">

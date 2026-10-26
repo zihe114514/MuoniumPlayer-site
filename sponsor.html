@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>赞助与感谢榜 · MuoniumPlayer</title>
-<meta name="description" content="MuoniumPlayer 是四个人的个人项目。这一页说清楚钱花在哪儿、赞赏不绑定任何权益，以及公开感谢榜怎么上榜、怎么撤回。">
+<meta name="description" content="支持 MuoniumPlayer 的开发与社区维护。赞赏完全自愿，不绑定权益；感谢名单仅在本人同意后公开。">
 <meta name="keywords" content="MuoniumPlayer 赞助,MuoniumPlayer 感谢榜,Melodify 赞助,Minecraft mod 用爱发电">
-<meta property="og:title" content="赞助与感谢榜 · MuoniumPlayer">
-<meta property="og:description" content="赞赏不绑定任何权益。赞助过的朋友，我们在这儿公开谢一声。">
+<meta property="og:title" content="赞助与感谢 · MuoniumPlayer">
+<meta property="og:description" content="赞赏是一份自愿支持，不绑定任何权益。每一份帮助都值得感谢。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://melodifymc.cc.cd/sponsor.html">
 <meta property="og:site_name" content="MuoniumPlayer">
@@ -40,6 +40,7 @@
       <a href="docs.html">文档</a>
       <a href="changelog.html">更新日志</a>
       <a href="about.html">关于</a>
+      <a href="sponsor.html" class="is-cur" aria-current="page">赞助</a>
     </nav>
     <a class="nav-cta" href="download.html">获取 <span aria-hidden="true">→</span></a>
   </div>
@@ -49,117 +50,79 @@
 
 
 
-<!-- ============ 副 Hero ============ -->
-<section class="page-head">
+<!-- ============ 赞助页标题 ============ -->
+<section class="page-head sponsor-head">
   <div class="wrap">
     <div class="eyebrow" data-reveal>Support · 赞助</div>
-    <h1 data-reveal>赞助与感谢榜</h1>
-    <p class="lead" data-reveal>四个人的个人项目，没有要养的服务器 —— 音频由各平台 CDN 直发。赞赏不是服务费，就是给写代码这四个人的一份支持；不赞助，功能一个也不会少。</p>
+    <h1 data-reveal>让热爱继续发生</h1>
+    <p class="lead" data-reveal>MuoniumPlayer 由四位开发者共同维护。赞赏是一份自愿支持，不购买权益，也不会影响任何功能。</p>
   </div>
 </section>
 
-<!-- ============ 赞赏 ============ -->
-<section id="support">
+<section class="sponsor-main" id="support">
   <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="eyebrow">How</div>
-      <h2 class="sec-title">想支持一下</h2>
-      <p class="sec-desc">目前只开了一张赞赏码（心事抱抱 收）。扫之前请先把下面三条看完 —— 它们比收钱重要。</p>
-    </div>
+    <div class="sponsor-support">
+      <div class="sponsor-copy" data-reveal>
+        <div class="sponsor-index">01 <span>支持项目</span></div>
+        <h2>谢谢你，愿意支持我们</h2>
+        <p>项目保持开源，音频由各音乐平台 CDN 直发。每一份赞赏都会直接支持写代码的开发者。</p>
+        <ul class="sponsor-principles">
+          <li>赞赏不附带专属权益</li>
+          <li>不赞助，功能也不会少</li>
+          <li>问题反馈请走社区渠道</li>
+        </ul>
+        <div class="sponsor-links">
+          <a href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">项目主页 <span aria-hidden="true">↗</span></a>
+          <a href="about.html#license">开源授权 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
 
-    <div class="spon">
       <figure class="spon-qr" data-reveal>
-        <img src="assets/img/sponsor-qr.jpg" alt="心事抱抱 的赞赏码" width="1213" height="1213" loading="lazy" decoding="async"
-             data-zoom onerror="this.closest('.spon-qr').classList.add('is-empty')">
-        <div class="spon-empty">
-          <span class="spon-empty-mark" aria-hidden="true">♫</span>
-          <span>赞赏码还没放上来</span>
-          <span class="muted small">稍后会出现在这里</span>
+        <div class="spon-qr-image">
+          <img src="assets/img/sponsor-qr.jpg" alt="心事抱抱 的赞赏码" width="1213" height="1213" loading="lazy" decoding="async"
+               data-zoom onerror="this.closest('.spon-qr').classList.add('is-empty')">
+          <div class="spon-empty">
+            <span class="spon-empty-mark" aria-hidden="true">♫</span>
+            <span>赞赏码暂不可用</span>
+          </div>
         </div>
-        <figcaption class="spon-cap">心事抱抱 的赞赏码 · 点击可放大</figcaption>
+        <figcaption><span>扫码支持</span><span>心事抱抱 · 点击放大</span></figcaption>
       </figure>
-
-      <div class="spon-text" data-reveal>
-        <ul class="spon-list">
-          <li><b>赞赏不绑定任何权益。</b>没有专属音质、没有优先解灰、没有排队插队 ——
-              不赞助，功能一个都不会少。</li>
-          <li><b>我们不出售音频。</b>Mod 采用 Apache License 2.0 开源，
-              所有音频由各音乐平台的 CDN 直发给你的客户端，我们不转售任何内容。</li>
-          <li><b>遇到问题别靠赞助沟通。</b>报错、建议、功能请求请去交流群或 MC 百科留言，
-              那才是我们会处理的地方；赞赏码不是客服通道。</li>
-        </ul>
-        <div class="spon-cta">
-          <a class="btn btn-ghost btn-sm" href="https://www.mcmod.cn/class/30544.html" target="_blank" rel="noopener">到 MC 百科留言 <span class="ar">↗</span></a>
-          <a class="btn btn-ghost btn-sm" href="about.html#community">加入交流群 27635246</a>
-        </div>
-        <p class="muted small">点击赞赏码可以放大。想看清授权与二次分发的规矩，
-           见<a href="about.html#license" style="color:var(--brand-2)">关于 · 授权</a>。</p>
-      </div>
     </div>
-
-    
   </div>
 </section>
 
-<!-- ============ 公开感谢榜 ============ -->
-<section id="wall">
+<section class="sponsor-thanks" id="wall">
   <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="eyebrow">Thanks</div>
-      <h2 class="sec-title">赞助公开感谢榜</h2>
-      <p class="sec-desc">赞赏过的朋友，我们在这儿公开谢一声。榜上只放昵称、月份，和本人愿意给的那张金额截图 ——
-         我们不在文字里写数字，也不拿金额排座次，按上榜时间从前到后放。</p>
+    <div class="sponsor-thanks-head" data-reveal>
+      <div>
+        <div class="eyebrow">02 · THANKS</div>
+        <h2 class="sec-title">公开感谢</h2>
+      </div>
+      <p>经本人同意后展示昵称与月份，不按金额排序。想匿名、修改或撤下，随时在交流群告诉我们。</p>
     </div>
 
-    <div class="wall" id="wallList" data-reveal>
-      <div class="wall-empty" id="wallEmpty">
-        <span class="wall-empty-mark" aria-hidden="true">♫</span>
-        <b>榜上还没有名字</b>
-        <p>赞赏过的朋友进交流群说一声，带上你想公开的昵称和月份，愿意的话再给一张金额截图，我们看到就加上去。
-           想写「匿名」也行，想换昵称、想把截图撤掉，随时说一声就改。</p>
-        <a class="btn btn-ghost btn-sm" href="https://qm.qq.com/q/uNHkCoTusU" target="_blank" rel="noopener">进交流群说一声 <span class="ar">→</span></a>
+    <div class="sponsor-wall" id="wallList" data-reveal>
+      <div class="sponsor-wall-empty" id="wallEmpty">
+        <span class="sponsor-wall-mark" aria-hidden="true">—</span>
+        <b>感谢名单暂空</b>
+        <p>我们尊重每一份支持，也尊重不公开的选择。</p>
       </div>
     </div>
 
-    <div class="grid g2" style="margin-top:22px">
-      <div class="card" data-reveal>
-        <h3 style="font-size:17px;margin-bottom:14px">上榜的规矩</h3>
-        <ul class="factlist">
-          <li><b>自愿，不催</b><span>我们不会主动找任何人「上榜」，也不会因为谁赞助了就对他多做什么。</span></li>
-          <li><b>金额只出现在你给的截图里</b><span>页面文字不写数字。不想让金额露面的，说一声我们只放昵称和月份。</span></li>
-          <li><b>随时可改可撤</b><span>换昵称、撤截图、整个名字下榜，群里说一句就行，不用解释原因。</span></li>
-          <li><b>手动维护</b><span>我们看到就加，不保证当天上线；截图统一压过尺寸再放，避免有人放大看清备注信息。</span></li>
-        </ul>
+    <div class="sponsor-community" data-reveal>
+      <div>
+        <span class="sponsor-index">03 <span>更多支持</span></span>
+        <p>反馈问题、帮助社区里的新玩家，或把项目分享给朋友，同样珍贵。</p>
       </div>
-      <div class="card" data-reveal>
-        <h3 style="font-size:17px;margin-bottom:14px">比钱更有用的几种支持</h3>
-        <ul class="factlist">
-          <li><b>把版本号和问题日志一起发上来</b><span>这一条比任何赞赏都值钱，很多 bug 就是这么定位掉的。</span></li>
-          <li><b>音源失效了说一声</b><span>各平台接口改得很快，多一个人报，我们就早一天知道该去对哪条协议。</span></li>
-          <li><b>顺手回一句新人的问题</b><span>群里大半的安装问题是老玩家答的，这省下的是我们晚上的时间。</span></li>
-          <li><b>推荐给一起玩的人</b><span>用的人多，这个项目才值得继续往下写。</span></li>
-        </ul>
+      <div class="sponsor-community-actions">
+        <a class="btn btn-primary btn-sm" href="https://qm.qq.com/q/uNHkCoTusU" target="_blank" rel="noopener">加入交流群 <span class="ar">→</span></a>
+        <button class="btn btn-ghost btn-sm" type="button" data-copy="" data-copy-text="27635246">复制群号 27635246</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 交流群 ============ -->
-<section class="comm-strip-sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="comm-strip" data-reveal>
-      <div class="cs-qr"><img src="assets/img/qq-group-qr.png" alt="「Melodify &amp; MuoniumPlayer 的联动小屋喵」QQ 群二维码" width="560" height="560" loading="lazy" decoding="async"></div>
-      <div class="cs-text">
-        <h3>上榜、撤榜、或者只是想骂两句 bug</h3>
-        <p class="muted small">都从这儿进 · 群号 <span class="cs-no">27635246</span></p>
-      </div>
-      <div class="cs-act">
-        <a class="btn btn-primary btn-sm" href="https://qm.qq.com/q/uNHkCoTusU" target="_blank" rel="noopener">一键加群 <span class="ar">→</span></a>
-        <button class="btn btn-ghost btn-sm" type="button" data-copy="" data-copy-text="27635246">复制群号</button>
-      </div>
-    </div>
-  </div>
-</section>
 
 
 
