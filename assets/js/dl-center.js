@@ -49,9 +49,9 @@
     var b = curBuild();
     box.innerHTML =
       '<div class="dl-file">' +
-        '<span class="dl-file-ic" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#download"></use></svg></span>' +
+        '<span class="dl-file-ic" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=2#download"></use></svg></span>' +
         '<div class="dl-file-meta"><b>MC 百科 · 主发布页</b><span>全部 ' + D.builds.length + ' 个构建 · 稳定入口，不失效</span></div>' +
-        '<a class="btn btn-primary btn-sm" href="' + D.mcmodPage + '" target="_blank" rel="noopener" referrerpolicy="no-referrer">去取包 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>' +
+        '<a class="btn btn-primary btn-sm" href="' + D.mcmodPage + '" target="_blank" rel="noopener" referrerpolicy="no-referrer">去取包 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=2#arrow-up-right"></use></svg></a>' +
       '</div>' +
       '<div class="dl-hint" style="margin-top:12px">到了百科页，按上面的文件名对照表挑 <b class="mono">' + (b ? b.file : '你的版本') + '</b> 下载。</div>';
   }
