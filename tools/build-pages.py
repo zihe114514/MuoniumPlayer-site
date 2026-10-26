@@ -178,7 +178,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
             <span class="dl-ver">2.1.0</span>
             <span class="dl-date">发布于 2026-10-25</span>
           </div>
-          <p class="dl-sub">Minecraft <b>1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3</b> · 纯客户端 Mod，服务器不用装</p>
+          <p class="dl-sub">Minecraft <b>1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3</b> · 纯客户端 Mod，普通播放服务器不用装</p>
 
           <div class="dl-selects">
             <div class="sel sel-wrap" id="selMc">
