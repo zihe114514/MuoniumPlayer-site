@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 </head>
 <body>
 
@@ -208,6 +208,26 @@
         拿到昵称才写入本地会话。工具不在时页面不摆二维码，只写明该把 exe 放到哪，Cookie 这条路照旧在。</p>
         <p class="muted small">取码工具常驻复用：一次扫码结束只转入空闲，下次直接出码；空闲超过 5 分钟自己退出。
         请使用 0.3.1 及以后的工具版本。</p>
+
+        <h3>音源支持情况一览</h3>
+        <p class="muted small">按当前版本实测情况如实标注 —— 没有的能力不写「支持」。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>音源</th><th>登录</th><th>搜索 / 播放</th><th>歌单能力</th><th>逐字歌词</th><th>音质</th><th>已知限制</th></tr></thead>
+            <tbody>
+              <tr><td><strong>网易云</strong></td><td>扫码 / Cookie（多账号）</td><td>✅ 搜索、播放、热搜、排行榜、私人 FM</td><td>账号歌单、收藏、云盘识别、听歌历史同步（可选）</td><td>YRC 逐字</td><td>8 档按权益</td><td>会员曲需本人权益；灰色歌可走解灰</td></tr>
+              <tr><td><strong>QQ 音乐</strong></td><td>扫码（QQ / 微信）</td><td>✅ 搜索、播放</td><td>账号歌单</td><td>QRC 逐字</td><td>8 档按权益</td><td>—</td></tr>
+              <tr><td><strong>酷狗</strong></td><td>扫码（标准 / 概念版）</td><td>✅ 搜索、播放、榜单、公开歌单搜索、私人 FM</td><td>账号歌单、收藏与写入、歌单删曲</td><td>KRC 逐字</td><td>8 档按权益探测</td><td>取流与上报依赖登录</td></tr>
+              <tr><td><strong>哔哩哔哩</strong></td><td>免登录 / 扫码</td><td>✅ 搜索、播放；可粘 BV 号 / 链接（含分 P）</td><td>收藏夹收听</td><td>无逐字（多来自视频）</td><td>按视频音频流</td><td>付费、地区与风控视频可能不可播；解析依赖 FFmpeg</td></tr>
+              <tr><td><strong>YouTube Music</strong></td><td>免登录；Cookie 可选</td><td>✅ 搜索、播放、电台（单曲链接导入）</td><td>歌单链接导入；登录后官方歌词与账号资料</td><td>上游暂不回词，实际走 AMLL / QRC / KRC 兜底</td><td>AAC ~130 kbps，不标无损</td><td>受出口 IP 字节余额限制（等待超 4 分钟自动跨源换轨）；HE-AAC / Opus 解不了；无排行榜与推荐流；可配独立 HTTP 代理</td></tr>
+              <tr><td><strong>汽水音乐</strong></td><td>扫码（外部取码工具）/ Cookie（多账号存号器）</td><td>✅ 搜索、播放、每日推荐、发现流私人 FM</td><td>账号歌单与收藏、云歌单建删改</td><td>逐字</td><td>音质选档</td><td>完整版权益受上游风控限制；签名后端随游戏起停、自动下载</td></tr>
+              <tr><td><strong>Spotify</strong></td><td>自备 Client ID + 浏览器 OAuth（需 Premium）</td><td>✅ 搜索；❌ 永远无直链，点播自动跨平台换源</td><td>公开歌单、本人歌单与喜欢的歌</td><td>随换源替身行</td><td>—（音频来自替身平台）</td><td>官方 API 无音频出口；不做收藏写回；永不作为换源目的地</td></tr>
+              <tr><td><strong>GD 音乐台</strong></td><td>—</td><td>✅ 聚合搜索（子页选平台）</td><td>—</td><td>—</td><td>按所选平台</td><td>显示平台状态与请求额度</td></tr>
+              <tr><td><strong>LX 自定义源</strong></td><td>—（导入 .js 脚本）</td><td>✅ 取流；可扩展搜索 / 歌词 / 封面（默认关）</td><td>—</td><td>可由脚本提供</td><td>128k / 320k / flac / flac24bit</td><td>仅 wy / tx / kg 三源结果可用；同时只启用一个；不支持 #私有字段 与 BigInt；脚本可发网络请求，只导入可信来源</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">灰色歌曲处理与跨平台自动换源（默认开）是所有内置源共用的兜底；一起听房间内不启用换源（谁点的歌用谁的账号播）。各平台账号凭据只存本机。</p>
       </article>
 
       <!-- 自定义音源 -->
@@ -973,6 +993,6 @@
 </footer>
 
 <script src="assets/js/data.js"></script>
-<script src="assets/js/site.js?v=4"></script>
+<script src="assets/js/site.js?v=5"></script>
 </body>
 </html>
