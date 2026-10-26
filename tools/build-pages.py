@@ -158,7 +158,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
   <div class="wrap">
     <div class="eyebrow" data-reveal>Download Center</div>
     <h1 data-reveal>获取 MuoniumPlayer</h1>
-    <p class="lead" data-reveal>五个 Minecraft 版本、全部加载器，同一份 jar。选好版本，从任一渠道取包。</p>
+    <p class="lead" data-reveal>五个 Minecraft 版本、全部加载器。免费渠道按所选版本取包；官方高速下载请在资源站独立选择资源。</p>
   </div>
 </section>
 
@@ -197,6 +197,20 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
             </div>
           </div>
 
+          <!-- 官方高速下载 -->
+          <div class="dl-vip" data-reveal>
+            <div class="dl-vip-main">
+              <span class="dl-vip-ic" aria-hidden="true">⚡</span>
+              <div class="dl-vip-tx">
+                <span class="dl-vip-label">官方服务器 · 赞助解锁</span>
+                <h3>官方高速下载</h3>
+                <p>通过官方服务器分发。前往资源站单次赞助满 2 元后，按站内指引解锁高速下载。</p>
+              </div>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://filevip.melodifymc.cc.cd/" target="_blank" rel="noopener noreferrer">前往高速下载站 <span class="ar" aria-hidden="true">↗</span></a>
+            <p class="dl-vip-note">资源站独立选择资源，请核对版本和加载器；不赞助也可使用下方免费渠道。</p>
+          </div>
+
           <!-- 网盘渠道 -->
           <div class="dl-net">
             <span class="dl-net-ic" aria-hidden="true">☁</span>
@@ -222,7 +236,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
         </div>
 
         <div class="warnbox" data-reveal style="margin-top:24px">
-          <b>四个渠道是同一份文件</b>，没有哪个「更新一点」。整包下完再放进
+          <b>下方四个免费渠道是同一份文件</b>，没有哪个「更新一点」。整包下完再放进
           <code class="fname">.minecraft/mods/</code> —— 边下边玩或第三方工具续传，偶发会拿到不完整的 jar。
         </div>
       </div>
@@ -288,6 +302,6 @@ DOWNLOAD_JS = '''
 if __name__ == '__main__':
     write('download.html', page(
         '下载 MuoniumPlayer 2.1.0 · Minecraft 音乐播放器 Mod',
-        '下载 MuoniumPlayer：支持 Minecraft 1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3 的 Fabric 与 Forge / NeoForge，MC 百科与三个网盘同步提供，含完整前置清单与文件名对照。',
+        '下载 MuoniumPlayer：支持 Minecraft 1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3。MC 百科与三个网盘提供免费渠道，也可前往官方资源站赞助满 2 元解锁高速下载。',
         'https://melodifymc.cc.cd/download.html', 'download', DOWNLOAD_BODY, extra_scripts=DOWNLOAD_JS))
     print('done.')
