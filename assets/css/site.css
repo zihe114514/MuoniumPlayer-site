@@ -629,6 +629,52 @@ td code{font-family:var(--mono);font-size:12px;background:var(--surface-3);paddi
 .sponsor-community-actions{display:flex;gap:10px;flex-wrap:wrap}
 
 
+/* 一起听三种开法（首页特色版块） */
+.listen-hero-sec{position:relative;overflow:hidden}
+.listen-hero-sec::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(680px 340px at 50% 0,rgba(246,179,154,.14),transparent 70%)}
+.lt-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);position:relative}
+.lt-mode{position:relative;display:flex;flex-direction:column;gap:0;border:1px solid var(--line);
+  border-radius:var(--r-lg);background:var(--surface);padding:30px 28px;
+  transition:transform var(--t),box-shadow var(--t),border-color var(--t)}
+.lt-mode:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-2)}
+.lt-mode-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.lt-mode-ic{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:var(--r);
+  background:var(--brand-soft);border:1px solid rgba(246,179,154,.24);color:var(--brand)}
+.lt-mode-ic .ui-icon{width:22px;height:22px}
+.lt-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);border:1px solid var(--line);border-radius:var(--r-full);padding:5px 11px;white-space:nowrap}
+.lt-badge-hot{color:var(--brand-ink);background:var(--brand);border-color:var(--brand);font-weight:600}
+.lt-mode h3{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.lt-mode .lt-lead{color:var(--ink-2);font-size:14px;line-height:1.72;margin:9px 0 17px}
+.lt-points{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:17px;margin-bottom:22px}
+.lt-points li{position:relative;padding-left:17px;font-size:13.5px;color:var(--ink-2);line-height:1.62}
+.lt-points li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;
+  border-radius:50%;background:var(--brand);opacity:.75}
+.lt-points li b{color:var(--ink);font-weight:500}
+.lt-more{margin-top:auto;align-self:flex-start}
+.lt-mode-hot{background:linear-gradient(180deg,var(--brand-soft),var(--surface) 58%);
+  border-color:rgba(246,179,154,.4);box-shadow:0 20px 48px -22px var(--brand-glow)}
+.lt-mode-hot::after{content:"最特色";position:absolute;top:-11px;right:22px;font-size:11.5px;
+  letter-spacing:.08em;color:var(--brand-ink);background:var(--brand);border-radius:var(--r-full);
+  padding:3px 12px;font-weight:600}
+.lt-strip{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.lt-strip-item{display:inline-flex;align-items:center;gap:9px;color:var(--ink-2);font-size:13.5px}
+.lt-strip-item .ui-icon{width:16px;height:16px;color:var(--brand)}
+.lt-note{margin:18px auto 0;text-align:center;max-width:60ch;color:var(--ink-3);font-size:12.5px}
+
+/* 为什么选择我们 */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5)}
+.why-card{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);
+  padding:26px 24px;display:flex;flex-direction:column;gap:11px;
+  transition:transform var(--t),box-shadow var(--t),border-color var(--t)}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-2)}
+.why-ic{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:var(--r-sm);
+  background:var(--brand-soft);border:1px solid rgba(246,179,154,.22);color:var(--brand)}
+.why-ic .ui-icon{width:19px;height:19px}
+.why-card h3{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.why-card p{color:var(--ink-2);font-size:13.5px;line-height:1.72}
+
 /* 下载页「其他」卡 */
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
 .dcard{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);
@@ -643,6 +689,8 @@ td code{font-family:var(--mono);font-size:12px;background:var(--surface-3);paddi
 @media(max-width:1000px){
   .hero{min-height:auto;padding:calc(var(--nav-h) + 80px) 0 var(--s9)}
   .evidence,.twins,.dgrid,.gshots,.people,.dl-selects{grid-template-columns:1fr}
+  .lt-modes{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
   .sponsor-support{grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:40px}
   .gshots.g3{grid-template-columns:1fr 1fr}
   .chain{grid-template-columns:1fr;gap:var(--s5)}
@@ -680,6 +728,27 @@ td code{font-family:var(--mono);font-size:12px;background:var(--surface-3);paddi
   .foot-grid{grid-template-columns:1fr}
   .comm-main{padding:28px 24px}
   .gshots.g3{grid-template-columns:1fr}
+  .lt-modes{gap:16px}
+  .lt-mode{padding:24px 18px 26px}
+  .lt-mode-head{margin-bottom:14px}
+  .lt-mode-ic{width:40px;height:40px}
+  .lt-mode-ic .ui-icon{width:19px;height:19px}
+  .lt-mode h3{font-size:19px}
+  .lt-mode .lt-lead{font-size:13.5px;margin:7px 0 14px}
+  .lt-points{padding-top:14px;gap:8px;margin-bottom:18px}
+  .lt-points li{font-size:13px;line-height:1.6}
+  .lt-more{align-self:stretch;justify-content:center}
+  .lt-strip{gap:8px 18px;margin-top:26px;justify-content:flex-start}
+  .lt-strip-item{font-size:12.5px}
+  .lt-mode-hot::after{top:auto;bottom:-11px;right:18px}
+  .why-grid{grid-template-columns:1fr;gap:12px}
+  .why-card{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:3px 14px;padding:18px 18px 20px}
+  .why-card .why-ic{grid-row:1;width:38px;height:38px}
+  .why-card h3{grid-column:2;margin:2px 0 0;min-width:0;font-size:15.5px;overflow-wrap:anywhere}
+  .why-card p{grid-column:2;min-width:0;margin-top:2px}
+  .why-card .why-ic{margin-top:2px}
+  .why-card h3{margin-bottom:4px;font-size:15.5px;white-space:normal}
+  .why-card h3 br{display:none}
   .dl-card,.dl-notes{padding:24px 20px}
   .dl-ver{font-size:30px}
   .dl-file{flex-wrap:wrap}
