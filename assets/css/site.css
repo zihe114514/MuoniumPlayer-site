@@ -601,6 +601,8 @@ td code{font-family:var(--mono);font-size:12px;background:var(--surface-3);paddi
 .sponsor-principles{display:grid;gap:13px;margin:28px 0 26px;padding-top:22px;border-top:1px solid var(--line)}
 .sponsor-principles li{display:flex;align-items:center;gap:12px;color:var(--ink-2);font-size:14px}
 .sponsor-principles li::before{content:"";width:5px;height:5px;flex:none;border-radius:50%;background:var(--brand)}
+.sponsor-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 22px}
+.sponsor-cta-note{color:var(--ink-3);font-size:12.5px}
 .sponsor-links{display:flex;gap:25px;flex-wrap:wrap}
 .sponsor-links a{color:var(--ink);font-size:13px;transition:color var(--t-fast)}
 .sponsor-links a:hover{color:var(--brand)}
