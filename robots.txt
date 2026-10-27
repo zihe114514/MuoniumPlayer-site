@@ -1,0 +1,37 @@
+# MuoniumPlayer — Minecraft 音乐客户端 Mod 官网
+# https://melodifymc.cc.cd/
+
+User-agent: *
+Allow: /
+
+# 无需索引的辅助资源
+Disallow: /tools/
+Disallow: /docs/superpowers/
+Disallow: /dl/libs/
+Disallow: /dl/fonts/
+Disallow: /dl/skija-companion/
+Disallow: /*.json$
+
+# 常见 AI/抓取爬虫也全部放行（默认已包含在 * 中，此处显式声明以免部分引擎只认具名规则）
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+Sitemap: https://melodifymc.cc.cd/sitemap.xml
