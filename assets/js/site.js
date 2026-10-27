@@ -324,7 +324,7 @@
           '<div class="dock-row"><div class="dock-lab">文件名</div>' +
             '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
             '<code class="dock-file">' + b.file + '</code>' +
-            '<button class="btn btn-ghost btn-sm" type="button" data-copy="#dlFileName"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=2#copy"></use></svg> 复制文件名</button>' +
+            '<button class="btn btn-ghost btn-sm" type="button" data-copy="#dlFileName"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#copy"></use></svg> 复制文件名</button>' +
             '</div></div>';
         var code = card.querySelector("code.dock-file");
         if (code) code.id = "dlFileName";
