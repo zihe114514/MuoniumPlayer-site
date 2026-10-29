@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.1.0 新增 3D 世界歌词心象词云与绘光动效、安卓触屏手势、游戏内 Ctrl+F 快捷搜索、HUD 设置精简为 7 页、全屏歌词流体背景升级、MobileGL 与 SDL 修复、FFmpeg 镜像链下载。了解每个版本玩家可感知的变化，附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.2.0 新增 Apple Music 音源全量接入、电台·播客、光影包下 3D 世界歌词（激进适配五线全覆盖）、同名不同曲正文指纹拦截、信息卡液态玻璃，及一起听单向失聪、26.2 中文输入等一批修复。了解每个版本玩家可感知的变化，附下载入口。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.1.0 与更早版本的玩家可感知变化。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.2.0 与更早版本的玩家可感知变化。">
 <meta property="og:type" content="website">
-<meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.1.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
+<meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
 <meta property="og:site_name" content="MuoniumPlayer">
 <meta property="og:image" content="https://melodifymc.cc.cd/assets/img/player-main-interface.png">
@@ -31,7 +31,7 @@
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.1.0 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.2.0 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -64,8 +64,43 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">2.1.0</span>
+            <span class="clog-ver">2.2.0</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>Apple Music 音源全量接入</b>：gamdl 伴生一键下载装好，完整播放 → 跨平台换源 → 30 秒试听三级链路，能放的绝不空手；账号管理面板新接 Apple Music——总览格、详情页、cookies 登录一应俱全；兑换全程有灵动岛准备卡与下载面板反馈，不再「点了没反应」</li>
+                <li><b>电台·播客全量接入</b>：网易云电台/播客浏览、订阅、播放；DIFM 曲风频道（电音/古典/爵士）与广播电台一站收听；电台节目默认不跨平台换源——节目就是原声</li>
+                <li><b>3D 世界歌词「更激进的适配」</b>：光影包（Iris 等）下也能显示 3D 歌词——检测到光影激活时绕开光影管线直出画面，1.20.1 至 26.3 五线全覆盖；激活光影时聊天栏提示，一键开启</li>
+                <li><b>灵动岛位置可调</b>：新增 Y 轴滑条，通知条在屏幕上下自由摆放</li>
+                <li><b>信息卡液态玻璃</b>：HUD 信息卡升级真玻璃镜面（灵动岛同款），低端环境自动回退假玻璃；新增完全透明档；桌面歌词支持封面取色配色</li>
+                <li><b>HUD 设置更好用</b>：第一页新增「常用」快捷组，高频设置不再翻页；滑条数值支持直接键入</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li><b>同名不同曲拦截</b>：第三方音源（QQ/酷狗等）匹配结果新增歌词正文指纹校验，现场版、翻唱、同名单曲不再冒充</li>
+                <li><b>播放自动让路原版音乐</b>：模组播放时原版游戏音乐自动压低，音效与环境音不受影响</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li>光影下 3D 歌词移动闪烁根治（深度状态补还 + 投影快照改抓当帧真实矩阵，步行摇晃不再错位）</li>
+                <li>一起听 1.20.1 Forge「单向失聪」根治；房间 VIP 试听误判（&gt;90 秒完整流被当试听导致全员弃权）</li>
+                <li>字生成在视野外拉不回、远距离生成在玩家左右侧、传送后 3D 歌词消失</li>
+                <li>26.2 中文无法输入（自绘界面输入法被每刻强制关闭）；打开模组界面时 3D 歌词盖住菜单</li>
+                <li>信息卡透明档封面消失、封面切歌不更新；换源后高亮跟随与平台徽标残留；概念版 VIP 取流失败</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.1.0</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -653,7 +688,7 @@
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.1.0 · Apache-2.0</span>
+        <span>v2.2.0 · Apache-2.0</span>
         <span>构建: 2026-10-25</span>
       </span>
     </div>
