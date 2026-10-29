@@ -65,16 +65,17 @@
       var t = r.name + (r.min ? " " + r.min : "");
       return '<li>' + (r.url ? '<a href="' + r.url + '" target="_blank" rel="noopener">' + t + '</a>' : t) + '</li>';
     }).join("");
+    // join("\n") 后的整串：首行总起句当导语，其余按行拆条；【标题】正文 渲染成加粗。
+    var raw = (window.MP_DATA && MP_DATA.notes) || "";
+    var lines = raw.split("\n").filter(function (s) { return s.replace(/^\s+/, "").length > 0; });
+    var lead = lines.length && !/^【/.test(lines[0]) ? lines[0] : "";
+    var items = lines.filter(function (s, i) { return !(i === 0 && lead); });
+    var notesHtml = items.map(function (s) { var m = s.match(/^【([^】]+)】([\s\S]*)$/); return m ? "<li><b>" + m[1] + "</b>" + m[2] + "</li>" : "<li>" + s + "</li>"; }).join("");
     box.innerHTML =
-      '<h5>更新：</h5>' +
-      '<ul>' +
-        '<li><b>3D 世界歌词</b>新增心象词云与绘光动效，拖尾 Skija 光栅化更亮更清晰</li>' +
-        '<li><b>触屏手势</b>全面跟手：拖动滚动、惯性甩动、长按排序</li>' +
-        '<li><b>游戏内 Ctrl+F</b> 快捷搜索，找歌不用回主页</li>' +
-        '<li>HUD 设置 <b>12 页收成 7 页</b>；账号浮层重设计</li>' +
-        '<li>修复 MobileGL 显示、26.3 SDL 输入、NeoForge 启动崩溃等一批问题</li>' +
-      '</ul>' +
-      '<h5>本构建：</h5>' +
+      (lead ? '<p class="dl-hint" style="margin:0 0 10px">' + lead + "</p>" : "") +
+      "<h5>更新：</h5>" +
+      "<ul>" + notesHtml + "</ul>" +
+      "<h5>本构建：</h5>" +
       '<ul>' +
         '<li>Minecraft <b>' + b.mc + '</b> · ' + b.loaderName + ' · Java ' + b.java + '</li>' +
         '<li>体积约 ' + (SIZE[b.loader] || "12~15 MB").replace("约 ", "") + '</li>' +
