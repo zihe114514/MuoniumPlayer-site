@@ -10,14 +10,13 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.2.0 是 2.1.0 之后的功能版本，五个 Minecraft 版本、全部加载器同步齐备：",
-    "【Apple Music 音源】按提示一键装好伴生工具，Apple Music 的歌能完整播放；放不了时自动换到能播的平台，实在不行也有 30 秒试听；账号管理里可以直接登录 Apple 账号，兑换全程有进度提示；",
-    "【电台·播客】网易云电台和播客能浏览、订阅、播放，还有曲风电台和世界各地的广播电台；电台节目保持原声，不会换成别的平台；",
-    "【光影下也能看 3D 歌词】装了光影包 3D 歌词不再消失，1.20.1 到 26.3 都支持；进游戏会提示你一键开启；",
-    "【放歌不再串台】第三方音源匹配来的歌会先核对歌词内容，同名不同曲的现场版、翻唱、翻唱合集不再冒充原曲；",
-    "【界面更漂亮】信息卡升级真玻璃质感，还有全透明档可选；桌面歌词能用封面颜色配色；灵动岛位置可上下调；HUD 设置第一页新增常用项，滑条数值能直接输入；",
-    "【听歌不打架】模组放歌时原版游戏音乐自动变小声，音效和环境音不受影响；",
-    "【修复一批】光影下移动时 3D 歌词闪烁；一起听房间听不到别人放歌（1.20.1 Forge）；会员试听被误判导致自动换源；中文打不进输入框（26.2）；传送后 3D 歌词消失；封面不刷新、换源后平台图标残留等一批问题。"
+    "2.3.0 是 2.2.0 之后的功能版本，五个 Minecraft 版本、全部加载器同步齐备：",
+    "【场景声学】水下音效、空间有回声，播放输出随游戏环境实时变化；混响实测你所在空间的大小、材质与墙面方位，回声带方向；音效调音台新增场景声学子页，可逐项微调或整体关闭；",
+    "【3D 歌词翻译行动效】翻译副行在主句下方逐字点亮，扫光、光晕、微飞径迹多种特效独立开关；辉光效果曝光与扩散可调；英文歌主行与翻译行均匀对齐；",
+    "【Spotify 设备控制】手机、电脑、游戏互通，新增设备面板互相接管播放；适配 Spotify 接口新规；",
+    "【Apple Music 纯 Java 引擎】不再依赖外部工具，装完 Mod 就能用，ffmpeg 成为可选加速组件；榜单封面与时长数据补齐；账号入口并入账号管理面板；",
+    "【Gnetum 共存兼容】与 HUD 缓存优化 Mod 同装不再闪烁，首次进世界自动适配；",
+    "【修复一批】电台直播流解码、卡片错位、分页漏歌；酷狗概念版会员每日权益自动领取、歌单解析补全；HUD 设置面板右下角缩放角标、文案全面重写；Apple 若干网络与兼容修复。"
   ].join("\n");
 
   var FLK = {
@@ -49,7 +48,7 @@ window.MP_DATA = (function () {
   var api263 = api("0.161.0+26.3", "https://modrinth.com/mod/fabric-api/versions?g=26.3");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.2.0.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.3.0.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -134,7 +133,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.2.0",
+    version: "2.3.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",

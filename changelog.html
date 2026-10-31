@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.2.0 新增 Apple Music 音源、电台·播客、光影下 3D 歌词、放歌不再串台、界面玻璃质感，及一批修复。了解每个版本玩家可感知的变化，附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.3.0 新增场景声学（水下/回声/实测混响）、3D 歌词翻译行动效与辉光、Spotify 设备控制、Apple Music 纯 Java 引擎、Gnetum 共存兼容，及电台/酷狗/HUD 一批修复。了解每个版本玩家可感知的变化，附下载入口。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.2.0 与更早版本的玩家可感知变化。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.3.0 与更早版本的玩家可感知变化。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -31,7 +31,7 @@
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.2.0 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.3.0 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -64,8 +64,41 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">2.2.0</span>
+            <span class="clog-ver">2.3.0</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>场景声学 —— 声音跟着环境变</b>：水下音效、空间有回声，播放输出随游戏环境实时变化，洞窟、水下、雨天各有各的听感；混响实测你所在空间的大小、材质与墙面方位，回声带方向；音效调音台新增「场景声学」子页，可逐项微调或整体关闭</li>
+                <li><b>3D 歌词翻译行全套动效</b>：翻译副行在主句下方逐字点亮，支持扫光、光晕、微飞径迹等多种特效（心象除外），独立开关随便配；辉光逐字点亮带真实能量感，曝光量程与扩散都可调；英文歌拉丁字母主行与翻译副行均匀对齐，翻译连续流入</li>
+                <li><b>Spotify 设备控制</b>：手机、电脑、游戏互通——播放器里新增设备面板，可以把游戏里的歌「接管」到手机上的 Spotify 继续听，反过来也行；适配 Spotify 接口新规，搜索与歌单一切照常</li>
+                <li><b>Apple Music 纯 Java 引擎</b>：不再依赖外部工具，播放改用纯 JVM 引擎（ffmpeg 成为可选加速组件）；榜单封面与歌曲时长数据补齐；账号入口并入账号管理面板</li>
+                <li><b>Gnetum 共存兼容</b>：与 Gnetum（HUD 缓存优化 Mod）同装不再 HUD 闪烁，首次进世界自动适配，无需手动配置</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li>电台：直播流解码、卡片错位、分页漏歌、换源封堵补漏</li>
+                <li>酷狗：概念版会员每日听歌权益自动领取；歌单解析补全</li>
+                <li>HUD：设置面板右下角新增缩放角标（拖拽调整窗口大小）；设置文案全面重写</li>
+                <li>Apple：若干网络与兼容修复</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">其他</span>
+              <ul>
+                <li>许可证统一为 Apache-2.0（此前 Mod 内声明与仓库不一致）</li>
+                <li>五树版本号齐步 2.3.0</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.2.0</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -689,7 +722,7 @@
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.2.0 · Apache-2.0</span>
+        <span>v2.3.0 · Apache-2.0</span>
         <span>构建: 2026-10-25</span>
       </span>
     </div>
