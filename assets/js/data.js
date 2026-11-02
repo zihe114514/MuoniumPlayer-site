@@ -10,13 +10,13 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.3.0 是 2.2.0 之后的功能版本，五个 Minecraft 版本、全部加载器同步齐备：",
-    "【场景声学】水下音效、空间有回声，播放输出随游戏环境实时变化；混响实测你所在空间的大小、材质与墙面方位，回声带方向；音效调音台新增场景声学子页，可逐项微调或整体关闭；",
-    "【3D 歌词翻译行动效】翻译副行在主句下方逐字点亮，扫光、光晕、微飞径迹多种特效独立开关；辉光效果曝光与扩散可调；英文歌主行与翻译行均匀对齐；",
-    "【Spotify 设备控制】手机、电脑、游戏互通，新增设备面板互相接管播放；适配 Spotify 接口新规；",
-    "【Apple Music 纯 Java 引擎】不再依赖外部工具，装完 Mod 就能用，ffmpeg 成为可选加速组件；榜单封面与时长数据补齐；账号入口并入账号管理面板；",
-    "【Gnetum 共存兼容】与 HUD 缓存优化 Mod 同装不再闪烁，首次进世界自动适配；",
-    "【修复一批】电台直播流解码、卡片错位、分页漏歌；酷狗概念版会员每日权益自动领取、歌单解析补全；HUD 设置面板右下角缩放角标、文案全面重写；Apple 若干网络与兼容修复。"
+    "2.3.1 是 2.3.0 之后的打磨版本，五个 Minecraft 版本、全部加载器同步齐备：",
+    "【场景声学完全体】射线声学追踪精细化——数量提升到 256 条，房间实测更细腻精准；混响「房间指纹」升级，木头屋暖、石头洞冷；听感打磨一轮（808 底鼓、DJ 轰头、人声保护、节拍侧链）；",
+    "【环境选曲 · 自动 DJ】按你所处的游戏环境自动选歌——规则树判定 14 种心情（水下/洞穴/夜晚/战斗…），心情稳定后自动搜歌起播；设置页开关、手动热键、灵动岛反馈；",
+    "【播放记忆】重启游戏后队列、当前歌、播放模式、进度全部恢复，点播放从上次位置继续；歌单页可定位当前正在播的歌；",
+    "【QQ 音乐音源升级】取流失败原因说人话（绿钻/无版权/设备数上限分级）；新增 OGG 音质阶梯、凭证静默续期；",
+    "【3D 歌词】发光质量三档，扩散可拉到 0（无晕纯墨字）；封面取色渐变上歌词，支持手动色板；原版渲染样式的行级光晕；",
+    "【修复一批】酷狗歌单分页截断；Apple 资料库分页与榜单抗抖；HUD 二级界面自适应；与 WorldEdit 等模组同装的冲突根治；场景声学一批实机修复。"
   ].join("\n");
 
   var FLK = {
@@ -48,7 +48,7 @@ window.MP_DATA = (function () {
   var api263 = api("0.161.0+26.3", "https://modrinth.com/mod/fabric-api/versions?g=26.3");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.3.0.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.3.1.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -133,7 +133,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.3.0",
+    version: "2.3.1",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
