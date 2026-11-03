@@ -10,13 +10,12 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.3.1 是 2.3.0 之后的打磨版本，五个 Minecraft 版本、全部加载器同步齐备：",
-    "【场景声学完全体】射线声学追踪精细化——数量提升到 256 条，房间实测更细腻精准；混响「房间指纹」升级，木头屋暖、石头洞冷；听感打磨一轮（808 底鼓、DJ 轰头、人声保护、节拍侧链）；",
-    "【环境选曲 · 自动 DJ】按你所处的游戏环境自动选歌——规则树判定 14 种心情（水下/洞穴/夜晚/战斗…），心情稳定后自动搜歌起播；设置页开关、手动热键、灵动岛反馈；",
-    "【播放记忆】重启游戏后队列、当前歌、播放模式、进度全部恢复，点播放从上次位置继续；歌单页可定位当前正在播的歌；",
-    "【QQ 音乐音源升级】取流失败原因说人话（绿钻/无版权/设备数上限分级）；新增 OGG 音质阶梯、凭证静默续期；",
-    "【3D 歌词】发光质量三档，扩散可拉到 0（无晕纯墨字）；封面取色渐变上歌词，支持手动色板；原版渲染样式的行级光晕；",
-    "【修复一批】酷狗歌单分页截断；Apple 资料库分页与榜单抗抖；HUD 二级界面自适应；与 WorldEdit 等模组同装的冲突根治；场景声学一批实机修复。"
+    "2.4.0 是 2.3.1 之后的功能版本，五个 Minecraft 版本、全部加载器同步齐备：",
+    "【真 3D 空间音效】HRTF + 直达距离延迟——耳机里能听出声音的方位和距离；世界声源有真实世界坐标，源→墙→耳的声学追踪全链路落地，26.3 还能摆放/切换声源探针；",
+    "【场景声学精细化】射线采样精度大档位提升，引擎采样率升到 48kHz；世界声源听感三修（湿声传播稀释、立体声宽度收敛、定位更准）；回声细节更丰富、底噪更干净；",
+    "【「通透模式」果冻特效】HUD 随音乐节拍压扁回弹——歌一放就跟着律动；暂停即停弹、换歌自动重置节拍；",
+    "【播放体验】游戏窗口失焦自动压低音乐，回来恢复不爆音；3D 歌词 Ultra 档换 HDR bloom 烘焙管线，默认档升 Ultra；",
+    "【修复一批】HUD 公告/更新/ffmpeg 提示坐标偏右放大、二级界面自适应轴混用；QQ 音乐二维码补回扫码登录恢复；场景声学音频链熔断与线框崩帧；灵动岛搜索内容树三处断裂；系统目录选择器无法弹出。"
   ].join("\n");
 
   var FLK = {
@@ -48,7 +47,7 @@ window.MP_DATA = (function () {
   var api263 = api("0.161.0+26.3", "https://modrinth.com/mod/fabric-api/versions?g=26.3");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.3.1.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.4.0.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -133,7 +132,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.3.1",
+    version: "2.4.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
