@@ -10,12 +10,14 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.4.0 是 2.3.1 之后的功能版本，五个 Minecraft 版本、全部加载器同步齐备：",
-    "【真 3D 空间音效】HRTF + 直达距离延迟——耳机里能听出声音的方位和距离；世界声源有真实世界坐标，源→墙→耳的声学追踪全链路落地，26.3 还能摆放/切换声源探针；",
-    "【场景声学精细化】射线采样精度大档位提升，引擎采样率升到 48kHz；世界声源听感三修（湿声传播稀释、立体声宽度收敛、定位更准）；回声细节更丰富、底噪更干净；",
-    "【「通透模式」果冻特效】HUD 随音乐节拍压扁回弹——歌一放就跟着律动；暂停即停弹、换歌自动重置节拍；",
-    "【播放体验】游戏窗口失焦自动压低音乐，回来恢复不爆音；3D 歌词 Ultra 档换 HDR bloom 烘焙管线，默认档升 Ultra；",
-    "【修复一批】HUD 公告/更新/ffmpeg 提示坐标偏右放大、二级界面自适应轴混用；QQ 音乐二维码补回扫码登录恢复；场景声学音频链熔断与线框崩帧；灵动岛搜索内容树三处断裂；系统目录选择器无法弹出。"
+    "2.4.2 是 2.4.0 的紧急修复版（hotfix），七个 Minecraft 版本、全部渠道同步齐备：",
+    "【切窗口音乐全哑 · 根治】2.4.0 切窗口/回主菜单音乐全哑、主菜单背景丢失的实机硬伤本次根治——开场景声学的玩家请尽快升级；",
+    "【卡点运镜】3D 世界歌词跟音乐节拍自动运镜——升格、拉远、环绕，鼓点卡在画面上，随手录视频都像拍好的大片；",
+    "【音响模式吃满场景声学】外放也有方位感和空间感，直射声用真测量耳廓滤波，跑动不掉帧；",
+    "【设置中心内置】设置 mod 不用单独装；桌面歌词/信息卡可在 HUD 编辑器拖动微调，预设互不打架；设置界面字体跟播放器联动热切换；",
+    "【HUD 设置页卡片式改版】大圆角卡片、展开箭头、小窗自适应；",
+    "【Apple Music】主页推荐歌单；修复搜索 404；",
+    "【新版本支持】新增 Minecraft 1.21.10 / 26.1.2，共 7 个版本 14 个构建。"
   ].join("\n");
 
   var FLK = {
@@ -45,9 +47,11 @@ window.MP_DATA = (function () {
   var api12111 = api("0.141.6+1.21.11", "https://modrinth.com/mod/fabric-api/versions?g=1.21.11");
   var api262 = api("0.158.0+26.2", "https://modrinth.com/mod/fabric-api/versions?g=26.2");
   var api263 = api("0.161.0+26.3", "https://modrinth.com/mod/fabric-api/versions?g=26.3");
+  var api12110 = api("0.138.4+1.21.10", "https://modrinth.com/mod/fabric-api/versions?g=1.21.10");
+  var api2612 = api("0.155.3+26.1.2", "https://modrinth.com/mod/fabric-api/versions?g=26.1.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.4.0.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.4.2.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -82,6 +86,15 @@ window.MP_DATA = (function () {
       loader("NeoForge", "21.1.0+", NEO),
       kff("5.4.0+")
     ]),
+    b("1.21.10", "fabric", "Fabric", 21, [
+      loader("Fabric Loader", "0.17.0+", FABRIC),
+      api12110,
+      FLK
+    ]),
+    b("1.21.10", "neoforge", "NeoForge", 21, [
+      loader("NeoForge", "21.10.0+", NEO),
+      kff("6.0.0+")
+    ]),
     b("1.21.11", "fabric", "Fabric", 21, [
       loader("Fabric Loader", "0.17.3+", FABRIC),
       api12111,
@@ -90,6 +103,15 @@ window.MP_DATA = (function () {
     b("1.21.11", "neoforge", "NeoForge", 21, [
       loader("NeoForge", "21.11.0+", NEO),
       kff("6.0.0+")
+    ]),
+    b("26.1.2", "fabric", "Fabric", 25, [
+      loader("Fabric Loader", "0.18.4+", FABRIC),
+      api2612,
+      FLK
+    ]),
+    b("26.1.2", "neoforge", "NeoForge", 25, [
+      loader("NeoForge", "26.1.2+", NEO),
+      kff("6.3.0+")
     ]),
     b("26.2", "fabric", "Fabric", 25, [
       loader("Fabric Loader", "0.18.4+", FABRIC),
@@ -111,7 +133,7 @@ window.MP_DATA = (function () {
     ])
   ];
 
-  var mcList = ["1.20.1", "1.21.1", "1.21.11", "26.2", "26.3"];
+  var mcList = ["1.20.1", "1.21.1", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3"];
   var map = {};
   builds.forEach(function (x) { map[x.key] = x; });
 
@@ -132,7 +154,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.4.0",
+    version: "2.4.2",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",

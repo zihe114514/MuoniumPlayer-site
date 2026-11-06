@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.4.0 新增真 3D 空间音效（HRTF + 世界声源）、场景声学精细化、「通透模式」果冻特效、窗口失焦自动压低音乐、3D 歌词 HDR bloom，及一批修复。了解每个版本玩家可感知的变化，附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.4.2 紧急修复切窗口/回主菜单音乐全哑、主菜单背景丢失（2.4.0 场景声学实机硬伤），新增卡点运镜、音响模式声学、设置中心内置、HUD 卡片式改版，Apple Music 补全。了解每个版本玩家可感知的变化，附下载入口。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.4.0 与更早版本的玩家可感知变化。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.4.2 与更早版本的玩家可感知变化。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -31,7 +31,7 @@
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.4.0 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.4.2 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -64,8 +64,41 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">2.4.0</span>
+            <span class="clog-ver">2.4.2</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>卡点运镜（电影化自动运镜）</b>：3D 世界歌词跟音乐节拍自动运镜——升格、拉远、环绕，鼓点卡在画面上，随手录视频都像拍好的大片；设置页一键开启，1.20.1 到 26.3 全支持</li>
+                <li><b>场景声学：音响模式也吃满</b>：外放（扬声器）也有方位感和空间感，不再只有耳机玩家独享；直射声用真测量数据的耳廓滤波，外放听感自然不出戏；跑动不掉帧——采样自适应降密，边跑边听不卡顿</li>
+                <li><b>设置中心内置</b>：设置 mod 不用单独装，随播放器自带开箱即用；桌面歌词、歌曲信息卡支持在 HUD 编辑器里拖动微调，位置按存档档位各自记忆，切预设互不打架；设置界面字体跟播放器联动，换字体立即生效不用重启</li>
+                <li><b>Apple Music 补全</b>：主页推荐歌单，打开就有可听的歌单，不用自己翻</li>
+                <li><b>HUD 设置页改版</b>：设置项改成独立卡片式——大圆角、标题加说明、右侧主控件，跟主题配色走；更多选项的条目右上角展开箭头，点开才出完整轨道；窗口尺寸自适应，小窗不再挤爆</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>切窗口/回主菜单音乐全哑、主菜单背景丢失</b>——2.4.0 场景声学的实机硬伤，本次根治（hotfix 重点，请尽快升级）</li>
+                <li>HUD：通透模式注入点三修（1.21.11 描述符崩溃、1.20.1/1.21.1 开关不对称崩帧）</li>
+                <li>Apple Music：搜索 404（榜单、资料库恢复正常）</li>
+                <li>3D 歌词：1.20.1 阴影层序致整字发灰；1.21.10/1.21.11/26.1.2 晕格不画发光</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">其他</span>
+              <ul>
+                <li><b>新增 Minecraft 1.21.10 / 26.1.2 支持</b>：版本覆盖扩到 7 个版本、14 个构建（Fabric 7 + NeoForge 6 + Forge 1），新旧玩家全覆盖</li>
+                <li>全部版本号齐步 2.4.2</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.4.0</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -787,7 +820,7 @@
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.4.0 · Apache-2.0</span>
+        <span>v2.4.2 · Apache-2.0</span>
         <span>构建: 2026-10-25</span>
       </span>
     </div>
