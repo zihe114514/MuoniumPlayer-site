@@ -10,14 +10,14 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.4.2 是 2.4.0 的紧急修复版（hotfix），七个 Minecraft 版本、全部渠道同步齐备：",
-    "【切窗口音乐全哑 · 根治】2.4.0 切窗口/回主菜单音乐全哑、主菜单背景丢失的实机硬伤本次根治——开场景声学的玩家请尽快升级；",
-    "【卡点运镜】3D 世界歌词跟音乐节拍自动运镜——升格、拉远、环绕，鼓点卡在画面上，随手录视频都像拍好的大片；",
-    "【音响模式吃满场景声学】外放也有方位感和空间感，直射声用真测量耳廓滤波，跑动不掉帧；",
-    "【设置中心内置】设置 mod 不用单独装；桌面歌词/信息卡可在 HUD 编辑器拖动微调，预设互不打架；设置界面字体跟播放器联动热切换；",
-    "【HUD 设置页卡片式改版】大圆角卡片、展开箭头、小窗自适应；",
-    "【Apple Music】主页推荐歌单；修复搜索 404；",
-    "【新版本支持】新增 Minecraft 1.21.10 / 26.1.2，共 7 个版本 14 个构建。"
+    "2.5.0 大版本更新——场景声学、预设系统、设置界面全面升级：",
+    "【声音绕过墙角】场景声学新增绕射：隔墙不再突然变小，能听出声音从哪个缺口绕进来；换场景感知延迟从 2 秒压到 0.6 秒，混响来路更真实；",
+    "【模板预设与分享码】HUD、主题、声学、运镜、陀螺……整套配置一键存成模板预设；每个分面单独生成分享码，发给朋友一条编码导入即同款；",
+    "【陀螺模式】角色跟节拍转起来：鼓点踩点步进、弹簧回弹；头部乱晃/低头/360° 转头三档；「谁能看到」独立可选；",
+    "【语音广播】把正在听的歌注入语音聊天，服务器里其他玩家直接听到——当 DJ 开电台；",
+    "【Windows 系统媒体集成】任务栏浮窗与锁屏显示封面、进度；媒体键直接控歌；支持镜像外部播放器；",
+    "【设置中心自动下载】随播放器自动安装更新，全版本树完整接线，歌词卡/信息卡拖动摆放、实时缩放显隐；",
+    "【修复】3D 歌词 1.21.1 发灰重影与卡点运镜崩溃、1.21.10 晕格；下载断流自动续传；设置中心首开完整。"
   ].join("\n");
 
   var FLK = {
@@ -51,7 +51,7 @@ window.MP_DATA = (function () {
   var api2612 = api("0.155.3+26.1.2", "https://modrinth.com/mod/fabric-api/versions?g=26.1.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.4.2.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.5.0.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -154,7 +154,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.4.2",
+    version: "2.5.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",

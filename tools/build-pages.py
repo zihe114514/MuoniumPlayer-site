@@ -31,7 +31,7 @@ def nav(cur):
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.4.2 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.5.0 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -89,7 +89,7 @@ def footer():
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.4.2 · Apache-2.0</span>
+        <span>v2.5.0 · Apache-2.0</span>
         <span>构建: 2026-10-25</span>
       </span>
     </div>
@@ -166,7 +166,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
   <div class="wrap">
 
     <div class="dl-tabs" data-reveal role="tablist" aria-label="客户端版本">
-      <button class="dl-tab on" type="button" role="tab" aria-selected="true" data-tab="muonium">MuoniumPlayer <span style="opacity:.6">2.4.2</span></button>
+      <button class="dl-tab on" type="button" role="tab" aria-selected="true" data-tab="muonium">MuoniumPlayer <span style="opacity:.6">2.5.0</span></button>
       <button class="dl-tab" type="button" role="tab" aria-selected="false" data-tab="melodify">Melodify <span style="opacity:.6">2.2</span></button>
     </div>
 
@@ -175,7 +175,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
       <div>
         <div class="dl-card" data-reveal>
           <div class="dl-ver-row">
-            <span class="dl-ver">2.4.2</span>
+            <span class="dl-ver">2.5.0</span>
             <span class="dl-date">发布于 2026-11-03</span>
           </div>
           <p class="dl-sub">Minecraft <b>1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3</b> · 纯客户端 Mod，普通播放服务器不用装</p>
@@ -292,7 +292,7 @@ DOWNLOAD_JS = '''
 
 if __name__ == '__main__':
     write('download.html', page(
-        '下载 MuoniumPlayer 2.4.2 · Minecraft 音乐播放器 Mod',
+        '下载 MuoniumPlayer 2.5.0 · Minecraft 音乐播放器 Mod',
         '下载 MuoniumPlayer：支持 Minecraft 1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3。MC 百科与三个网盘提供免费渠道，也可前往官方资源站赞助满 2 元解锁高速下载。',
         'https://melodifymc.cc.cd/download.html', 'download', DOWNLOAD_BODY, extra_scripts=DOWNLOAD_JS))
     print('done.')
