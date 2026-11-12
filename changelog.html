@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.5.0 场景声学新增绕射（声音绕过墙角）与更快收敛、模板预设与分享码、陀螺模式、语音广播、Windows 系统媒体集成、设置中心自动下载与全版本树接线。了解每个版本玩家可感知的变化，附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.5.2 全新 HUD 配置界面（内置自动下载）、模板预设与分享码、场景声学绕射、卡点运镜、陀螺模式、语音广播、SMTC 系统媒体集成、GPU 拖尾全平台，及一批修复与性能优化。附下载入口。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.5.0 与更早版本的玩家可感知变化。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.5.2 与更早版本的玩家可感知变化。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -31,7 +31,7 @@
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.5.0 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.5.2 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -64,8 +64,56 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">2.5.0</span>
+            <span class="clog-ver">2.5.2</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>全新 HUD 配置界面</b>：设置中心随播放器内置并自动下载自更新——不用单独装 mod；全版本树完整可用，歌词卡、信息卡在编辑器里拖动摆放、实时缩放、实时显隐，位置按存档各自记忆；卡片式改版，窗口自适应小窗不挤爆；播放器按键绑定暴露进设置中心</li>
+                <li><b>预设系统：模板预设与分享码</b>：HUD、主题、场景声学、卡点运镜、字体、通透、陀螺、ViPER、Folia 背景整套一键存成模板预设；每个分面单独生成分享码，一条编码发给朋友导入即同款；按分面白名单导入不覆盖其他设置</li>
+                <li><b>场景声学完全体</b>：声音会绕过墙角（绕射）——隔墙不再突然变小，能听出声音从哪个缺口绕进来；音响外放也吃满声学，直射声用真实耳廓滤波；换场景感知延迟从约 2 秒压到约 0.6 秒；跑动不掉帧</li>
+                <li><b>卡点运镜（电影化自动运镜）</b>：3D 世界歌词跟音乐节拍自动运镜——升格、拉远、环绕，鼓点卡在画面上，录视频自带大片感；全版本支持</li>
+                <li><b>陀螺模式（节拍角色动画）</b>：角色跟节拍转起来——鼓点踩点步进、弹簧回弹；头部乱晃/低头/360° 转头三档；「谁能看到」独立可选：仅自己 / 他人可见视角不动 / 视角一起转</li>
+                <li><b>语音广播（Simple Voice Chat 联动）</b>：把正在听的歌注入语音聊天——服务器里其他玩家直接听到，当 DJ 开电台；进服自动接上</li>
+                <li><b>Windows 系统媒体集成（SMTC）</b>：任务栏浮窗与锁屏显示封面、进度；媒体键直接控歌；支持镜像外部播放器；时间轴稳定器两个滑条自己校准；LRCLIB 歌词兜底——逐字歌词覆盖面更广</li>
+                <li><b>3D 歌词画质与效果</b>：GPU 拖尾全平台（含手机端真机验证）；字形阴影与发光形态两档；光晕更丝滑</li>
+                <li><b>QQ 音乐 OGG 音质</b>：新增 OGG Vorbis 解码，双路转码保底，转码进度不再重复弹卡</li>
+                <li><b>下载与 Folia 背景模型</b>：Folia 模型接入竞速下载引擎，支持断点续传</li>
+                <li><b>Apple Music</b>：主页推荐歌单；自定义音源随包携带，全新存档自动装配</li>
+                <li><b>新增 Minecraft 1.21.10 / 26.1.2</b>：版本覆盖扩到 7 个版本、14 个构建</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>切窗口/回主菜单音乐全哑、主菜单背景丢失</b>——2.4.0 场景声学实机硬伤，根治</li>
+                <li>一起听：B 站分 P 曲目无法进房间（P2 起）</li>
+                <li>音频：多声道 FLAC/WAV 播放失败（自动降混立体声）；安卓 Skija 自动下载误杀与启动崩溃</li>
+                <li>3D 歌词：1.20.1 Forge 整体不显示；字身发灰与已唱段重影；末字幽灵字形；容量重建闪黑紫方块</li>
+                <li>卡点运镜：部分版本相机不生效；偶发方块全黑/画面抽搐</li>
+                <li>陀螺：发包模式下远端玩家瞬移/倒甩</li>
+                <li>SMTC：拖进度失灵、浮窗「未知应用」、重复会话、镜像到自己</li>
+                <li>HUD：通透模式多版本崩溃/崩帧；按键分组标题显示成翻译键</li>
+                <li>Apple Music 搜索 404；下载断流自动续传；字体中文覆盖判定修正</li>
+                <li>设置中心：首次打开显示不全；1.20.1 界面闪退（前置 Kotlin for Forge 升 4.12.0）</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li>3D 歌词换句掉帧大幅缓解：晕格管线复用、字形图集延迟释放、逐字渲染零分配、Ultra 光场按字形复用</li>
+                <li>播放链路：切歌取消不再等解码器；播放恢复快照异步落盘</li>
+                <li>界面：灵动岛展开转场不挤占动画帧；首开图标懒加载、列表滚动不再全量遍历</li>
+                <li>主线程任务泵加时间预算，卡顿尖峰不再放大</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.5.0</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -854,7 +902,7 @@
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.5.0 · Apache-2.0</span>
+        <span>v2.5.2 · Apache-2.0</span>
         <span>构建: 2026-10-25</span>
       </span>
     </div>
