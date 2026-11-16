@@ -96,13 +96,16 @@ def footer():
   </div>
 </footer>'''
 
-def head(title, desc, og_url, og_type='website', extra=''):
+def head(title, desc, og_url, og_type='website', extra='', canonical='', keywords='', jsonld=''):
+    can = f'<link rel="canonical" href="{canonical}">\n' if canonical else ''
+    kw = f'<meta name="keywords" content="{keywords}">\n' if keywords else ''
+    ld = f'<script type="application/ld+json">\n{jsonld}\n</script>\n' if jsonld else ''
     return f'''<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta property="og:title" content="{title}">
+{kw}<meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{og_url}">
@@ -113,20 +116,21 @@ def head(title, desc, og_url, og_type='website', extra=''):
 <meta property="og:image:alt" content="MuoniumPlayer 播放器主界面">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
-{extra}<link rel="stylesheet" href="assets/css/fonts.css">
+{can}<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+{extra}{ld}<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css?v=6">
+<link rel="stylesheet" href="assets/css/site.css?v=7">
 </head>'''
 
 def scripts(extra=''):
-    return f'''<script src="assets/js/data.js?v=6"></script>{extra}
-<script src="assets/js/site.js?v=6"></script>'''
+    return f'''<script src="assets/js/data.js?v=7"></script>{extra}
+<script src="assets/js/site.js?v=7"></script>'''
 
-def page(title, desc, og_url, cur, body, og_type='website', extra_head='', extra_scripts=''):
+def page(title, desc, og_url, cur, body, og_type='website', extra_head='', extra_scripts='',
+         canonical='', keywords='', jsonld=''):
     return f'''<!DOCTYPE html>
 <html lang="zh-CN">
-{head(title, desc, og_url, og_type, extra_head)}
+{head(title, desc, og_url, og_type, extra_head, canonical, keywords, jsonld)}
 <body>
 
 <a class="skip" href="#main">跳到主内容</a>
@@ -146,10 +150,35 @@ def page(title, desc, og_url, cur, body, og_type='website', extra_head='', extra
 </html>
 '''
 
-def write(name, content):
+def write(name, content, force=False):
+    """写盘前先确认不会冲掉手写内容。
+
+    download.html 已经手写过 SEO(head canonical/keywords/JSON-LD)与整段 noscript
+    支持矩阵，这些本模板并不生成 —— 直接写回会把它们删掉。所以默认只在
+    产物与生成结果一致时静默通过；不一致就中止并列出丢失的片段。
+    确实要重新生成，加 --force 并先把手写部分搬进模板。
+    """
     p = os.path.join(ROOT, name)
+    if os.path.exists(p) and not force:
+        old = io.open(p, encoding='utf-8', newline='').read()
+        if old != content:
+            lost = []
+            for marker, label in (
+                ('rel="canonical"', 'canonical'),
+                ('name="keywords"', 'keywords'),
+                ('application/ld+json', 'JSON-LD'),
+                ('<noscript>', 'noscript 支持矩阵'),
+            ):
+                if marker in old and marker not in content:
+                    lost.append(label)
+            print('SKIP %s —— 生成结果与现有文件不一致' % name)
+            if lost:
+                print('     会被冲掉的手写区块: ' + '、'.join(lost))
+            print('     请把对应内容补进模板，或加 --force 强制覆盖。')
+            return False
     io.open(p, 'w', encoding='utf-8', newline='\n').write(content)
     print('written', name, len(content), 'bytes')
+    return True
 
 # ---------------- 下载页 ----------------
 
@@ -158,7 +187,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
   <div class="wrap">
     <div class="eyebrow" data-reveal>Download Center</div>
     <h1 data-reveal>获取 MuoniumPlayer</h1>
-    <p class="lead" data-reveal>五个 Minecraft 版本、全部加载器。免费渠道按所选版本取包；官方高速下载请在资源站独立选择资源。</p>
+    <p class="lead" data-reveal>七个 Minecraft 版本、全部加载器。免费渠道按所选版本取包；高速下载已迁到 QQ 内测群，点下方按钮看流程。</p>
   </div>
 </section>
 
@@ -176,24 +205,23 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
         <div class="dl-card" data-reveal>
           <div class="dl-ver-row">
             <span class="dl-ver">2.5.2</span>
-            <span class="dl-date">发布于 2026-11-03</span>
+            <span class="dl-date">发布于 2026-11-12</span>
           </div>
-          <p class="dl-sub">Minecraft <b>1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3</b> · 纯客户端 Mod，普通播放服务器不用装</p>
+          <p class="dl-sub">Minecraft <b>1.20.1 / 1.21.1 / 1.21.10 / 1.21.11 / 26.1.2 / 26.2 / 26.3</b> · 纯客户端 Mod，普通播放服务器不用装</p>
+          <p class="dl-honesty">本站不直接存放 jar。所有取包入口都在下面 —— 十四个构建是同一份代码按版本 × 加载器编译的产物，进任一渠道后挑与你环境对应的那一个文件名。</p>
 
-          <p class="dl-honesty">本站不直接存放 jar。所有取包入口都在下面 —— 十个构建是同一份代码按版本 × 加载器编译的产物，进任一渠道后挑与你环境对应的那一个文件名。</p>
-
-          <!-- 官方高速下载 -->
+          <!-- 高速下载（已迁移到 QQ 内测群） -->
           <div class="dl-vip" data-reveal>
             <div class="dl-vip-main">
               <span class="dl-vip-ic" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#bolt"></use></svg></span>
               <div class="dl-vip-tx">
-                <span class="dl-vip-label">官方服务器 · 赞助解锁</span>
-                <h3>官方高速下载</h3>
-                <p>通过官方服务器分发。前往资源站单次赞助满 2 元后，按站内指引解锁高速下载。</p>
+                <span class="dl-vip-label">原资源站已停用 · 改由 QQ 内测群分发</span>
+                <h3>高速下载</h3>
+                <p>原来的高速下载站已经停止使用，<b>不会再恢复</b>。现在高速包只发在 QQ 内测群里：先赞助支持项目，再加群在群文件取包。</p>
               </div>
             </div>
-            <a class="btn btn-primary btn-sm" href="https://filevip.melodifymc.cc.cd/" target="_blank" rel="noopener noreferrer">前往高速下载站 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#download"></use></svg></a>
-            <p class="dl-vip-note">资源站独立选择资源，请核对版本和加载器；不赞助也可使用下方免费渠道。</p>
+            <button class="btn btn-primary btn-sm" type="button" data-hs-open>获取高速下载 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#download"></use></svg></button>
+            <p class="dl-vip-note">点按钮看完整流程：爱发电 / 微信赞助 → 加入 QQ 内测群 1132205464 → 按文件名取包。不赞助也可使用下方免费渠道，内容完全一样。</p>
           </div>
 
           <!-- 网盘渠道 -->
@@ -216,7 +244,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
 
           <div class="dl-hint" style="margin-top:20px">
             Kotlin 前置不再随 Mod 打包 —— 缺任意一项的表现是游戏直接启动失败。
-            十个构建各自的前置清单见下面的支持矩阵。
+            十四个构建各自的前置清单见下面的支持矩阵。
           </div>
         </div>
 
@@ -229,6 +257,39 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
           <h3 style="font-size:19px;margin-bottom:6px">版本 × 加载器 · 支持矩阵</h3>
           <p class="dl-hint" style="margin-bottom:6px">认准文件名里的 MC 版本与加载器 —— <b>1.21.1 和 1.21.11 只差一个字符</b>，装错不工作。</p>
           <div id="dlMatrix"></div>
+          <noscript>
+            <table>
+              <caption>MuoniumPlayer 2.5.2 十四个构建：Minecraft 版本 × 加载器 × Java 要求 × 前置 Mod</caption>
+              <thead><tr><th>Minecraft</th><th>加载器</th><th>文件名</th><th>Java</th><th>前置</th></tr></thead>
+              <tbody>
+                <tr><td>1.20.1</td><td>Fabric</td><td>MuoniumPlayer-1.20.1-fabric-2.5.2.jar</td><td>17</td><td>Fabric Loader 0.18.2+ · Fabric API 0.92.11+1.20.1 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>1.20.1</td><td>Forge</td><td>MuoniumPlayer-1.20.1-forge-2.5.2.jar</td><td>17</td><td>Forge 1.20.1-47.0.0+ · Kotlin for Forge 4.3.0+</td></tr>
+                <tr><td>1.21.1</td><td>Fabric</td><td>MuoniumPlayer-1.21.1-fabric-2.5.2.jar</td><td>21</td><td>Fabric Loader 0.15.11+ · Fabric API 0.116.15+1.21.1 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>1.21.1</td><td>NeoForge</td><td>MuoniumPlayer-1.21.1-neoforge-2.5.2.jar</td><td>21</td><td>NeoForge 21.1.0+ · Kotlin for Forge 5.4.0+</td></tr>
+                <tr><td>1.21.10</td><td>Fabric</td><td>MuoniumPlayer-1.21.10-fabric-2.5.2.jar</td><td>21</td><td>Fabric Loader 0.17.0+ · Fabric API 0.138.4+1.21.10 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>1.21.10</td><td>NeoForge</td><td>MuoniumPlayer-1.21.10-neoforge-2.5.2.jar</td><td>21</td><td>NeoForge 21.10.0+ · Kotlin for Forge 6.0.0+</td></tr>
+                <tr><td>1.21.11</td><td>Fabric</td><td>MuoniumPlayer-1.21.11-fabric-2.5.2.jar</td><td>21</td><td>Fabric Loader 0.17.3+ · Fabric API 0.141.6+1.21.11 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>1.21.11</td><td>NeoForge</td><td>MuoniumPlayer-1.21.11-neoforge-2.5.2.jar</td><td>21</td><td>NeoForge 21.11.0+ · Kotlin for Forge 6.0.0+</td></tr>
+                <tr><td>26.1.2</td><td>Fabric</td><td>MuoniumPlayer-26.1.2-fabric-2.5.2.jar</td><td>25</td><td>Fabric Loader 0.18.4+ · Fabric API 0.155.3+26.1.2 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>26.1.2</td><td>NeoForge</td><td>MuoniumPlayer-26.1.2-neoforge-2.5.2.jar</td><td>25</td><td>NeoForge 26.1.2+ · Kotlin for Forge 6.3.0+</td></tr>
+                <tr><td>26.2</td><td>Fabric</td><td>MuoniumPlayer-26.2-fabric-2.5.2.jar</td><td>25</td><td>Fabric Loader 0.18.4+ · Fabric API 0.158.0+26.2 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>26.2</td><td>NeoForge</td><td>MuoniumPlayer-26.2-neoforge-2.5.2.jar</td><td>25</td><td>NeoForge 26.2.0+ · Kotlin for Forge 6.3.0+</td></tr>
+                <tr><td>26.3</td><td>Fabric</td><td>MuoniumPlayer-26.3-fabric-2.5.2.jar</td><td>25</td><td>Fabric Loader 0.19.3+ · Fabric API 0.161.0+26.3 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>26.3</td><td>NeoForge</td><td>MuoniumPlayer-26.3-neoforge-2.5.2.jar</td><td>25</td><td>NeoForge 26.3.0.0-beta+ · Kotlin for Forge 6.3.0+</td></tr>
+              </tbody>
+            </table>
+          </noscript>
+          <div style="margin-top:14px" class="sr-only">
+            <p>MuoniumPlayer 2.5.2 提供 14 个下载构建，覆盖 Minecraft 1.20.1、1.21.1、1.21.10、1.21.11、26.1.2、26.2、26.3 七个版本与 Fabric、Forge、NeoForge 三种加载器：
+            MuoniumPlayer-1.20.1-fabric-2.5.2.jar（Java 17）、MuoniumPlayer-1.20.1-forge-2.5.2.jar（Java 17）、
+            MuoniumPlayer-1.21.1-fabric-2.5.2.jar（Java 21）、MuoniumPlayer-1.21.1-neoforge-2.5.2.jar（Java 21）、
+            MuoniumPlayer-1.21.10-fabric-2.5.2.jar（Java 21）、MuoniumPlayer-1.21.10-neoforge-2.5.2.jar（Java 21）、
+            MuoniumPlayer-1.21.11-fabric-2.5.2.jar（Java 21）、MuoniumPlayer-1.21.11-neoforge-2.5.2.jar（Java 21）、
+            MuoniumPlayer-26.1.2-fabric-2.5.2.jar（Java 25）、MuoniumPlayer-26.1.2-neoforge-2.5.2.jar（Java 25）、
+            MuoniumPlayer-26.2-fabric-2.5.2.jar（Java 25）、MuoniumPlayer-26.2-neoforge-2.5.2.jar（Java 25）、
+            MuoniumPlayer-26.3-fabric-2.5.2.jar（Java 25）、MuoniumPlayer-26.3-neoforge-2.5.2.jar（Java 25）。
+            Fabric 构建前置 Fabric API 与 Fabric Language Kotlin，Forge 构建前置 Kotlin for Forge，NeoForge 构建前置 Kotlin for Forge。</p>
+          </div>
         </div>
       </div>
 
@@ -286,13 +347,39 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
 </section>'''
 
 DOWNLOAD_JS = '''
-<script src="assets/js/dl-center.js?v=6"></script>'''
+<script src="assets/js/dl-center.js?v=7"></script>'''
+
+DOWNLOAD_KEYWORDS = 'MuoniumPlayer 下载,MuoniumPlayer 下载最新版,MuoniumPlayer jar下载,我的世界音乐mod下载,Minecraft 音乐mod下载,MC音乐mod下载,我的世界音乐播放器下载,MC音乐mod免费下载,我的世界mod下载,Minecraft mod下载,音乐mod下载 1.21.1,音乐mod下载 1.20.1,Minecraft 1.21.11 mod下载,我的世界26.2 mod,Minecraft 26.3 mod下载,Fabric 音乐mod,Forge 音乐mod,NeoForge 音乐mod,MC mod Fabric下载,我的世界Fabric mod,MuoniumPlayer 1.8.9,MuoniumPlayer 旧版本,MC音乐mod百度网盘,MuoniumPlayer 夸克网盘,MuoniumPlayer 迅雷,mcmod MuoniumPlayer,Melodify 下载,modernMP 下载,MC音乐mod安卓下载,我的世界手机版音乐mod,MC音乐mod安装教程,mod前置下载,Fabric API下载,Kotlin for Forge下载,Fabric Language Kotlin下载,MuoniumPlayer 前置要求,MuoniumPlayer Java版本,我的世界听歌mod下载,Minecraft 歌词mod下载,一起听mod下载'
+
+DOWNLOAD_JSONLD = '''{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MuoniumPlayer",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows, Linux, macOS, Android",
+  "softwareVersion": "2.5.2",
+  "datePublished": "2026-11-12",
+  "description": "Minecraft 音乐客户端 Mod 下载：支持 MC 1.20.1 / 1.21.1 / 1.21.10 / 1.21.11 / 26.1.2 / 26.2 / 26.3，Fabric / Forge / NeoForge 共 14 个构建，免费。",
+  "url": "https://melodifymc.cc.cd/download.html",
+  "downloadUrl": "https://melodifymc.cc.cd/download.html",
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/Apache-2.0",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+  "author": { "@type": "Organization", "name": "MuoniumPlayer Team", "url": "https://melodifymc.cc.cd/developers.html" },
+  "inLanguage": "zh-CN"
+}'''
 
 # ---------------- 输出 ----------------
 
 if __name__ == '__main__':
-    write('download.html', page(
-        '下载 MuoniumPlayer 2.5.2 · Minecraft 音乐播放器 Mod',
-        '下载 MuoniumPlayer：支持 Minecraft 1.20.1 / 1.21.1 / 1.21.11 / 26.2 / 26.3。MC 百科与三个网盘提供免费渠道，也可前往官方资源站赞助满 2 元解锁高速下载。',
-        'https://melodifymc.cc.cd/download.html', 'download', DOWNLOAD_BODY, extra_scripts=DOWNLOAD_JS))
-    print('done.')
+    force = '--force' in sys.argv
+    ok = write('download.html', page(
+        '下载 MuoniumPlayer 2.5.2 · Minecraft 音乐 Mod 我的世界音乐播放器',
+        '免费下载 MuoniumPlayer 2.5.2：支持 Minecraft 1.20.1 / 1.21.1 / 1.21.10 / 1.21.11 / 26.1.2 / 26.2 / 26.3，Fabric / Forge / NeoForge 共 14 个构建。MC 百科、百度网盘、夸克网盘、迅雷网盘免费取包；高速下载已迁至 QQ 内测群（爱发电 / 微信赞助支持项目后进群取包）。附版本 × 加载器支持矩阵与 Kotlin 前置清单（Fabric API、Fabric Language Kotlin、Kotlin for Forge）。',
+        'https://melodifymc.cc.cd/download.html', 'download', DOWNLOAD_BODY,
+        extra_scripts=DOWNLOAD_JS,
+        canonical='https://melodifymc.cc.cd/download.html',
+        keywords=DOWNLOAD_KEYWORDS,
+        jsonld=DOWNLOAD_JSONLD),
+        force=force)
+    print('done.' if ok else 'aborted: download.html 未改动。')

@@ -197,6 +197,145 @@
     copy(src ? src.textContent.trim() : btn.getAttribute("data-copy-text") || "", btn);
   });
 
+  /* ---------- 高速下载弹窗 ----------
+     原高速下载资源站已停用；统一改成「赞助支持 → 进 QQ 内测群 → 群文件取包」。
+     任何带 data-hs-open 的按钮都能唤起，全站只注入一份 DOM。 */
+  (function () {
+    var HS = {
+      group: "1132205464",
+      // 加群分享码（qm.qq.com/q/xxx）。拿到后填进来即可恢复「一键加群」按钮；留空则只展示群号 + 复制。
+      groupUrl: "",
+      groupName: "MuoniumPlayer 内测群",
+      afdian: "https://afdian.com/a/xinshibaobao",
+      free: "https://www.mcmod.cn/class/30544.html"
+    };
+    var trigger = null, modal = null, box = null, lastFocus = null;
+
+    function build() {
+      var wrap = document.createElement("div");
+      wrap.className = "hs-modal";
+      wrap.setAttribute("role", "dialog");
+      wrap.setAttribute("aria-modal", "true");
+      wrap.setAttribute("aria-labelledby", "hsTitle");
+      wrap.innerHTML =
+        '<div class="hs-sheet" role="document">' +
+          '<button class="hs-close" type="button" aria-label="关闭" data-hs-close>' +
+            '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+          '</button>' +
+          '<div class="hs-head">' +
+            '<span class="hs-kicker">High-speed download</span>' +
+            '<h2 id="hsTitle">高速下载已迁移</h2>' +
+            '<p class="hs-lead">原来的高速下载资源站已经<b>停止使用</b>。现在改由 <b>QQ 内测群</b> 分发，' +
+              '同时保留免费渠道 —— 两条路都能拿到同一份 jar。</p>' +
+          '</div>' +
+          '<ol class="hs-steps">' +
+            '<li class="hs-step">' +
+              '<span class="hs-num" aria-hidden="true">1</span>' +
+              '<div class="hs-step-body">' +
+                '<h3>赞助支持项目 <span class="hs-tag">自愿</span></h3>' +
+                '<p>爱发电为主渠道，也可以直接微信扫码；不赞助也能继续往下走。</p>' +
+                '<div class="hs-acts">' +
+                  '<a class="btn btn-primary btn-sm" href="' + HS.afdian + '" target="_blank" rel="noopener noreferrer">到爱发电赞助' +
+                    '<svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#arrow-up-right"></use></svg></a>' +
+                  '<button class="btn btn-ghost btn-sm" type="button" data-hs-qr aria-expanded="false">微信扫码赞助</button>' +
+                '</div>' +
+                '<figure class="hs-qr" hidden>' +
+                  '<img src="assets/img/sponsor-qr.jpg" alt="心事抱抱 的微信赞赏码" width="230" height="230" decoding="async" data-zoom>' +
+                  '<figcaption>微信赞赏码 · 点击图片放大</figcaption>' +
+                '</figure>' +
+              '</div>' +
+            '</li>' +
+            '<li class="hs-step">' +
+              '<span class="hs-num" aria-hidden="true">2</span>' +
+              '<div class="hs-step-body">' +
+                '<h3>加入 QQ 内测群</h3>' +
+                '<p>' + HS.groupName + ' —— 高速包与新版本、热修都先在群里发。' +
+                  '在 QQ 里搜群号，申请加群后按群公告下载。</p>' +
+                '<div class="hs-group">' +
+                  '<span class="hs-group-no">' + HS.group + '</span>' +
+                  '<span class="hs-group-lab">群号</span>' +
+                '</div>' +
+                '<div class="hs-acts">' +
+                  (HS.groupUrl
+                    ? '<a class="btn btn-primary btn-sm" href="' + HS.groupUrl + '" target="_blank" rel="noopener noreferrer">一键加群' +
+                        '<svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#arrow-right"></use></svg></a>'
+                    : '') +
+                  '<button class="btn ' + (HS.groupUrl ? 'btn-ghost' : 'btn-primary') + ' btn-sm" type="button" data-copy="" data-copy-text="' + HS.group + '">' +
+                    '<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#copy"></use></svg> 复制群号</button>' +
+                '</div>' +
+              '</div>' +
+            '</li>' +
+            '<li class="hs-step">' +
+              '<span class="hs-num" aria-hidden="true">3</span>' +
+              '<div class="hs-step-body">' +
+                '<h3>在群文件里取包</h3>' +
+                '<p>进群后打开群文件，按你环境对应的文件名下载 —— ' +
+                  '认准文件名里的 <b class="mono">MC 版本</b> 与 <b class="mono">加载器</b>，' +
+                  '下载页的支持矩阵可以对照。</p>' +
+                '<p class="hs-tip">整包下完再放进 <code class="fname">.minecraft/mods/</code>；Kotlin 前置缺一项就是启动失败。</p>' +
+              '</div>' +
+            '</li>' +
+          '</ol>' +
+          '<div class="hs-foot">' +
+            '<p>不想赞助？<a href="' + HS.free + '" target="_blank" rel="noopener noreferrer">MC 百科</a>与下方三个网盘是同一份文件，永久免费。</p>' +
+            '<button class="btn btn-ghost btn-sm" type="button" data-hs-close>知道了</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(wrap);
+      return wrap;
+    }
+
+    function focusables(root) {
+      return Array.prototype.filter.call(
+        root.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])'),
+        function (el) { return el.offsetParent !== null || el === document.activeElement; }
+      );
+    }
+
+    function open(triggerEl) {
+      if (!modal) modal = build();
+      box = modal.querySelector(".hs-sheet");
+      lastFocus = triggerEl || document.activeElement;
+      modal.classList.add("open");
+      document.body.classList.add("hs-lock");
+      var first = modal.querySelector(".hs-close");
+      if (first) first.focus();
+    }
+
+    function close() {
+      if (!modal || !modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      document.body.classList.remove("hs-lock");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-hs-open]");
+      if (t) { e.preventDefault(); open(t); return; }
+      if (!modal) return;
+      if (e.target.closest("[data-hs-close]")) { close(); return; }
+      if (e.target === modal) { close(); return; }
+      var qrBtn = e.target.closest("[data-hs-qr]");
+      if (qrBtn) {
+        var fig = box.querySelector(".hs-qr");
+        var show = fig.hasAttribute("hidden");
+        if (show) fig.removeAttribute("hidden"); else fig.setAttribute("hidden", "");
+        qrBtn.setAttribute("aria-expanded", show ? "true" : "false");
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!modal || !modal.classList.contains("open")) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      var list = focusables(box);
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  })();
+
   /* ---------- 灯箱 ---------- */
   var lb = document.querySelector(".lightbox");
   if (!lb) {
