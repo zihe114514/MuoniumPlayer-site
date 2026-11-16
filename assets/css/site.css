@@ -345,6 +345,17 @@ body.hs-lock{overflow:hidden}
 .hs-tip{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px}
 .hs-acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
 
+/* 赞助档位（弹窗与赞助页共用） */
+.tier-list{display:grid;gap:8px;margin:13px 0 0;padding:0;list-style:none}
+.tier-list li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:13px;
+  padding:10px 14px;border-radius:var(--r-xs);background:var(--surface-3);border:1px solid var(--line)}
+.tier-amt{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--brand);white-space:nowrap}
+.tier-desc{font-size:13px;color:var(--ink-2);line-height:1.62}
+.tier-list li.tier-top{border-color:rgba(246,179,154,.34);background:var(--brand-soft)}
+.tier-list li.tier-top .tier-desc{color:var(--ink)}
+.tier-note{margin-top:10px;font-size:12.5px;color:var(--ink-3);line-height:1.65}
+.tier-note b{color:var(--ink-2);font-weight:500}
+
 .hs-group{display:inline-flex;align-items:baseline;gap:9px;margin-top:11px;
   padding:8px 14px;border-radius:var(--r-sm);background:var(--surface-3);
   border:1px solid var(--line-2)}

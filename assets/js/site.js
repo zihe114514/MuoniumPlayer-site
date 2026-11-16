@@ -233,7 +233,13 @@
               '<span class="hs-num" aria-hidden="true">1</span>' +
               '<div class="hs-step-body">' +
                 '<h3>赞助支持项目 <span class="hs-tag">自愿</span></h3>' +
-                '<p>爱发电为主渠道，也可以直接微信扫码；不赞助也能继续往下走。</p>' +
+                '<p>爱发电为主渠道，也可以直接微信扫码；不赞助也能继续往下走。不同档位对应不同的群内权益：</p>' +
+                '<ul class="tier-list">' +
+                  '<li><span class="tier-amt">满 5 元</span><span class="tier-desc">可以进群，使用群内高速下载</span></li>' +
+                  '<li><span class="tier-amt">满 15 元</span><span class="tier-desc">加入内测，抢先体验新版本 30 天</span></li>' +
+                  '<li class="tier-top"><span class="tier-amt">满 30 元</span><span class="tier-desc">内测资格永久有效</span></li>' +
+                '</ul>' +
+                '<p class="tier-note">按<b>单次</b>赞助金额计，申请时<b>须带上订单号</b>，来群里找管理核对。</p>' +
                 '<div class="hs-acts">' +
                   '<a class="btn btn-primary btn-sm" href="' + HS.afdian + '" target="_blank" rel="noopener noreferrer">到爱发电赞助' +
                     '<svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#arrow-up-right"></use></svg></a>' +
@@ -250,7 +256,7 @@
               '<div class="hs-step-body">' +
                 '<h3>加入 QQ 内测群</h3>' +
                 '<p>' + HS.groupName + ' —— 高速包与新版本、热修都先在群里发。' +
-                  '在 QQ 里搜群号，申请加群后按群公告下载。</p>' +
+                  '在 QQ 里搜群号，<b>申请时带上赞助订单号</b>，管理核对后放行。</p>' +
                 '<div class="hs-group">' +
                   '<span class="hs-group-no">' + HS.group + '</span>' +
                   '<span class="hs-group-lab">群号</span>' +
