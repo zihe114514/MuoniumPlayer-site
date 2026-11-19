@@ -31,7 +31,7 @@ def nav(cur):
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.5.2 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.6.0 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -89,7 +89,7 @@ def footer():
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.5.2 · Apache-2.0</span>
+        <span>v2.6.0 · Apache-2.0</span>
         <span>构建: 2026-10-25</span>
       </span>
     </div>
@@ -197,7 +197,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
   <div class="wrap">
 
     <div class="dl-tabs" data-reveal role="tablist" aria-label="客户端版本">
-      <button class="dl-tab on" type="button" role="tab" aria-selected="true" data-tab="muonium">MuoniumPlayer <span style="opacity:.6">2.5.2</span></button>
+      <button class="dl-tab on" type="button" role="tab" aria-selected="true" data-tab="muonium">MuoniumPlayer <span style="opacity:.6">2.6.0</span></button>
       <button class="dl-tab" type="button" role="tab" aria-selected="false" data-tab="melodify">Melodify <span style="opacity:.6">2.2</span></button>
     </div>
 
@@ -206,7 +206,7 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
       <div>
         <div class="dl-card" data-reveal>
           <div class="dl-ver-row">
-            <span class="dl-ver">2.5.2</span>
+            <span class="dl-ver">2.6.0</span>
             <span class="dl-date">发布于 2026-11-12</span>
           </div>
           <p class="dl-sub">Minecraft <b>1.20.1 / 1.21.1 / 1.21.10 / 1.21.11 / 26.1.2 / 26.2 / 26.3</b> · 纯客户端 Mod，普通播放服务器不用装</p>
@@ -267,35 +267,35 @@ DOWNLOAD_BODY = '''<!-- ============ 下载中心 ============ -->
           <div id="dlMatrix"></div>
           <noscript>
             <table>
-              <caption>MuoniumPlayer 2.5.2 十四个构建：Minecraft 版本 × 加载器 × Java 要求 × 前置 Mod</caption>
+              <caption>MuoniumPlayer 2.6.0 十四个构建：Minecraft 版本 × 加载器 × Java 要求 × 前置 Mod</caption>
               <thead><tr><th>Minecraft</th><th>加载器</th><th>文件名</th><th>Java</th><th>前置</th></tr></thead>
               <tbody>
-                <tr><td>1.20.1</td><td>Fabric</td><td>MuoniumPlayer-1.20.1-fabric-2.5.2.jar</td><td>17</td><td>Fabric Loader 0.18.2+ · Fabric API 0.92.11+1.20.1 · Fabric Language Kotlin 1.13.12+</td></tr>
-                <tr><td>1.20.1</td><td>Forge</td><td>MuoniumPlayer-1.20.1-forge-2.5.2.jar</td><td>17</td><td>Forge 1.20.1-47.0.0+ · Kotlin for Forge 4.3.0+</td></tr>
-                <tr><td>1.21.1</td><td>Fabric</td><td>MuoniumPlayer-1.21.1-fabric-2.5.2.jar</td><td>21</td><td>Fabric Loader 0.15.11+ · Fabric API 0.116.15+1.21.1 · Fabric Language Kotlin 1.13.12+</td></tr>
-                <tr><td>1.21.1</td><td>NeoForge</td><td>MuoniumPlayer-1.21.1-neoforge-2.5.2.jar</td><td>21</td><td>NeoForge 21.1.0+ · Kotlin for Forge 5.4.0+</td></tr>
-                <tr><td>1.21.10</td><td>Fabric</td><td>MuoniumPlayer-1.21.10-fabric-2.5.2.jar</td><td>21</td><td>Fabric Loader 0.17.0+ · Fabric API 0.138.4+1.21.10 · Fabric Language Kotlin 1.13.12+</td></tr>
-                <tr><td>1.21.10</td><td>NeoForge</td><td>MuoniumPlayer-1.21.10-neoforge-2.5.2.jar</td><td>21</td><td>NeoForge 21.10.0+ · Kotlin for Forge 6.0.0+</td></tr>
-                <tr><td>1.21.11</td><td>Fabric</td><td>MuoniumPlayer-1.21.11-fabric-2.5.2.jar</td><td>21</td><td>Fabric Loader 0.17.3+ · Fabric API 0.141.6+1.21.11 · Fabric Language Kotlin 1.13.12+</td></tr>
-                <tr><td>1.21.11</td><td>NeoForge</td><td>MuoniumPlayer-1.21.11-neoforge-2.5.2.jar</td><td>21</td><td>NeoForge 21.11.0+ · Kotlin for Forge 6.0.0+</td></tr>
-                <tr><td>26.1.2</td><td>Fabric</td><td>MuoniumPlayer-26.1.2-fabric-2.5.2.jar</td><td>25</td><td>Fabric Loader 0.18.4+ · Fabric API 0.155.3+26.1.2 · Fabric Language Kotlin 1.13.12+</td></tr>
-                <tr><td>26.1.2</td><td>NeoForge</td><td>MuoniumPlayer-26.1.2-neoforge-2.5.2.jar</td><td>25</td><td>NeoForge 26.1.2+ · Kotlin for Forge 6.3.0+</td></tr>
-                <tr><td>26.2</td><td>Fabric</td><td>MuoniumPlayer-26.2-fabric-2.5.2.jar</td><td>25</td><td>Fabric Loader 0.18.4+ · Fabric API 0.158.0+26.2 · Fabric Language Kotlin 1.13.12+</td></tr>
-                <tr><td>26.2</td><td>NeoForge</td><td>MuoniumPlayer-26.2-neoforge-2.5.2.jar</td><td>25</td><td>NeoForge 26.2.0+ · Kotlin for Forge 6.3.0+</td></tr>
-                <tr><td>26.3</td><td>Fabric</td><td>MuoniumPlayer-26.3-fabric-2.5.2.jar</td><td>25</td><td>Fabric Loader 0.19.3+ · Fabric API 0.161.0+26.3 · Fabric Language Kotlin 1.13.12+</td></tr>
-                <tr><td>26.3</td><td>NeoForge</td><td>MuoniumPlayer-26.3-neoforge-2.5.2.jar</td><td>25</td><td>NeoForge 26.3.0.0-beta+ · Kotlin for Forge 6.3.0+</td></tr>
+                <tr><td>1.20.1</td><td>Fabric</td><td>MuoniumPlayer-1.20.1-fabric-2.6.0.jar</td><td>17</td><td>Fabric Loader 0.18.2+ · Fabric API 0.92.11+1.20.1 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>1.20.1</td><td>Forge</td><td>MuoniumPlayer-1.20.1-forge-2.6.0.jar</td><td>17</td><td>Forge 1.20.1-47.0.0+ · Kotlin for Forge 4.3.0+</td></tr>
+                <tr><td>1.21.1</td><td>Fabric</td><td>MuoniumPlayer-1.21.1-fabric-2.6.0.jar</td><td>21</td><td>Fabric Loader 0.15.11+ · Fabric API 0.116.15+1.21.1 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>1.21.1</td><td>NeoForge</td><td>MuoniumPlayer-1.21.1-neoforge-2.6.0.jar</td><td>21</td><td>NeoForge 21.1.0+ · Kotlin for Forge 5.4.0+</td></tr>
+                <tr><td>1.21.10</td><td>Fabric</td><td>MuoniumPlayer-1.21.10-fabric-2.6.0.jar</td><td>21</td><td>Fabric Loader 0.17.0+ · Fabric API 0.138.4+1.21.10 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>1.21.10</td><td>NeoForge</td><td>MuoniumPlayer-1.21.10-neoforge-2.6.0.jar</td><td>21</td><td>NeoForge 21.10.0+ · Kotlin for Forge 6.0.0+</td></tr>
+                <tr><td>1.21.11</td><td>Fabric</td><td>MuoniumPlayer-1.21.11-fabric-2.6.0.jar</td><td>21</td><td>Fabric Loader 0.17.3+ · Fabric API 0.141.6+1.21.11 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>1.21.11</td><td>NeoForge</td><td>MuoniumPlayer-1.21.11-neoforge-2.6.0.jar</td><td>21</td><td>NeoForge 21.11.0+ · Kotlin for Forge 6.0.0+</td></tr>
+                <tr><td>26.1.2</td><td>Fabric</td><td>MuoniumPlayer-26.1.2-fabric-2.6.0.jar</td><td>25</td><td>Fabric Loader 0.18.4+ · Fabric API 0.155.3+26.1.2 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>26.1.2</td><td>NeoForge</td><td>MuoniumPlayer-26.1.2-neoforge-2.6.0.jar</td><td>25</td><td>NeoForge 26.1.2+ · Kotlin for Forge 6.3.0+</td></tr>
+                <tr><td>26.2</td><td>Fabric</td><td>MuoniumPlayer-26.2-fabric-2.6.0.jar</td><td>25</td><td>Fabric Loader 0.18.4+ · Fabric API 0.158.0+26.2 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>26.2</td><td>NeoForge</td><td>MuoniumPlayer-26.2-neoforge-2.6.0.jar</td><td>25</td><td>NeoForge 26.2.0+ · Kotlin for Forge 6.3.0+</td></tr>
+                <tr><td>26.3</td><td>Fabric</td><td>MuoniumPlayer-26.3-fabric-2.6.0.jar</td><td>25</td><td>Fabric Loader 0.19.3+ · Fabric API 0.161.0+26.3 · Fabric Language Kotlin 1.13.12+</td></tr>
+                <tr><td>26.3</td><td>NeoForge</td><td>MuoniumPlayer-26.3-neoforge-2.6.0.jar</td><td>25</td><td>NeoForge 26.3.0.0-beta+ · Kotlin for Forge 6.3.0+</td></tr>
               </tbody>
             </table>
           </noscript>
           <div style="margin-top:14px" class="sr-only">
-            <p>MuoniumPlayer 2.5.2 提供 14 个下载构建，覆盖 Minecraft 1.20.1、1.21.1、1.21.10、1.21.11、26.1.2、26.2、26.3 七个版本与 Fabric、Forge、NeoForge 三种加载器：
-            MuoniumPlayer-1.20.1-fabric-2.5.2.jar（Java 17）、MuoniumPlayer-1.20.1-forge-2.5.2.jar（Java 17）、
-            MuoniumPlayer-1.21.1-fabric-2.5.2.jar（Java 21）、MuoniumPlayer-1.21.1-neoforge-2.5.2.jar（Java 21）、
-            MuoniumPlayer-1.21.10-fabric-2.5.2.jar（Java 21）、MuoniumPlayer-1.21.10-neoforge-2.5.2.jar（Java 21）、
-            MuoniumPlayer-1.21.11-fabric-2.5.2.jar（Java 21）、MuoniumPlayer-1.21.11-neoforge-2.5.2.jar（Java 21）、
-            MuoniumPlayer-26.1.2-fabric-2.5.2.jar（Java 25）、MuoniumPlayer-26.1.2-neoforge-2.5.2.jar（Java 25）、
-            MuoniumPlayer-26.2-fabric-2.5.2.jar（Java 25）、MuoniumPlayer-26.2-neoforge-2.5.2.jar（Java 25）、
-            MuoniumPlayer-26.3-fabric-2.5.2.jar（Java 25）、MuoniumPlayer-26.3-neoforge-2.5.2.jar（Java 25）。
+            <p>MuoniumPlayer 2.6.0 提供 14 个下载构建，覆盖 Minecraft 1.20.1、1.21.1、1.21.10、1.21.11、26.1.2、26.2、26.3 七个版本与 Fabric、Forge、NeoForge 三种加载器：
+            MuoniumPlayer-1.20.1-fabric-2.6.0.jar（Java 17）、MuoniumPlayer-1.20.1-forge-2.6.0.jar（Java 17）、
+            MuoniumPlayer-1.21.1-fabric-2.6.0.jar（Java 21）、MuoniumPlayer-1.21.1-neoforge-2.6.0.jar（Java 21）、
+            MuoniumPlayer-1.21.10-fabric-2.6.0.jar（Java 21）、MuoniumPlayer-1.21.10-neoforge-2.6.0.jar（Java 21）、
+            MuoniumPlayer-1.21.11-fabric-2.6.0.jar（Java 21）、MuoniumPlayer-1.21.11-neoforge-2.6.0.jar（Java 21）、
+            MuoniumPlayer-26.1.2-fabric-2.6.0.jar（Java 25）、MuoniumPlayer-26.1.2-neoforge-2.6.0.jar（Java 25）、
+            MuoniumPlayer-26.2-fabric-2.6.0.jar（Java 25）、MuoniumPlayer-26.2-neoforge-2.6.0.jar（Java 25）、
+            MuoniumPlayer-26.3-fabric-2.6.0.jar（Java 25）、MuoniumPlayer-26.3-neoforge-2.6.0.jar（Java 25）。
             Fabric 构建前置 Fabric API 与 Fabric Language Kotlin，Forge 构建前置 Kotlin for Forge，NeoForge 构建前置 Kotlin for Forge。</p>
           </div>
         </div>
@@ -365,7 +365,7 @@ DOWNLOAD_JSONLD = '''{
   "name": "MuoniumPlayer",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Windows, Linux, macOS, Android",
-  "softwareVersion": "2.5.2",
+  "softwareVersion": "2.6.0",
   "datePublished": "2026-11-12",
   "description": "Minecraft 音乐客户端 Mod 下载：支持 MC 1.20.1 / 1.21.1 / 1.21.10 / 1.21.11 / 26.1.2 / 26.2 / 26.3，Fabric / Forge / NeoForge 共 14 个构建，免费。",
   "url": "https://melodifymc.cc.cd/download.html",
@@ -382,8 +382,8 @@ DOWNLOAD_JSONLD = '''{
 if __name__ == '__main__':
     force = '--force' in sys.argv
     ok = write('download.html', page(
-        '下载 MuoniumPlayer 2.5.2 · Minecraft 音乐 Mod 我的世界音乐播放器',
-        '免费下载 MuoniumPlayer 2.5.2：支持 Minecraft 1.20.1 / 1.21.1 / 1.21.10 / 1.21.11 / 26.1.2 / 26.2 / 26.3，Fabric / Forge / NeoForge 共 14 个构建。MC 百科、百度网盘、夸克网盘、迅雷网盘免费取包；高速下载已迁至 QQ 内测群（爱发电 / 微信赞助支持项目后进群取包）。附版本 × 加载器支持矩阵与 Kotlin 前置清单（Fabric API、Fabric Language Kotlin、Kotlin for Forge）。',
+        '下载 MuoniumPlayer 2.6.0 · Minecraft 音乐 Mod 我的世界音乐播放器',
+        '免费下载 MuoniumPlayer 2.6.0：支持 Minecraft 1.20.1 / 1.21.1 / 1.21.10 / 1.21.11 / 26.1.2 / 26.2 / 26.3，Fabric / Forge / NeoForge 共 14 个构建。MC 百科、百度网盘、夸克网盘、迅雷网盘免费取包；高速下载已迁至 QQ 内测群（爱发电 / 微信赞助支持项目后进群取包）。附版本 × 加载器支持矩阵与 Kotlin 前置清单（Fabric API、Fabric Language Kotlin、Kotlin for Forge）。',
         'https://melodifymc.cc.cd/download.html', 'download', DOWNLOAD_BODY,
         extra_scripts=DOWNLOAD_JS,
         canonical='https://melodifymc.cc.cd/download.html',
