@@ -10,17 +10,13 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.6.0 大版本更新——M3 Expressive 界面换新、可交互灵动岛、跟唱歌词、SMTC 防冻结：",
-    "【M3 Expressive】界面全面换新：弹性动效贯穿播放器与全部弹层；播放器场景新增七项表达性提示；加歌单、确认、模型安装、导入、更新提示等弹层统一换用新对话框样式（自适应缩放、成功勾线、弹性入场）；",
-    "【灵动岛】切歌、切页、展开收起全程丝滑，开合与换页改由物理弹簧动效驱动；歌词跟唱揭示——唱到哪显示到哪；胶囊宽度可调（160~720），短句自然伸展、长句才滚动；模型推理进度实时展示，完成后气泡提示「下一首就绪」；",
-    "【主菜单播放器】主菜单直接按播放器键进播放器，关闭后回到打开前的界面；",
-    "【卡点运镜】Hermite 平滑运镜——节拍间镜头过渡带速度样条插值，不在节拍点急停急起；镜头库扩展与环境镜头比例预设；拍点自动取整；",
-    "【桌面歌词】新增对齐设置（贴左/居中/贴右，缩放锚点跟随）；歌词排版整体更新（社区贡献者 LPFVG）；",
-    "【SMTC】发布管道全链路防冻结：音乐发布到系统浮窗的链路重做，彻底消除远程镜像时画面卡死、音乐照放的事故形态；",
-    "【场景声学】站定与移动双姿态差异化采样，混响拟合与双耳空间定位更稳；持续闷音的硬伤根治；",
-    "【AUTOMIX】智能动态均衡接入：按低/中/高频冲突动态压低进场曲，默认开启；配对选点链路默认启用；智能混音持续掉帧修复；切曲判定按实际时长精确换算；",
-    "【修复】OneConfig 冲突与 ImBlocker 输入法失效（社区贡献者 WJiangzhi）；B 站分 P 时长校准；config 首次加载落盘；",
-    "【下载与体验】运行时组件统一下载管理：字体、FFmpeg、人声分离模型、Skija 伴生等集中成清单，状态一目了然、逐项可操作；设置中心升级到 1.9.0；字体选择工作台重构，选中即生效；赞助提示与公告中心。"
+    "2.6.1 更新——QQ / 波点音源上线，Spotify、YouTube、Apple Music 与网易云入口全面完善：",
+    "【音源】新增波点音乐；QQ 音乐补齐推荐、猜你喜欢、每日歌曲、私人 FM、电台分组和账号歌单操作；网易云增加已购专辑与音乐云盘；",
+    "【海外音源】Apple Music 增加推荐内容；YouTube Music 增加浏览器登录与登录状态恢复；Spotify 增加 OAuth 登录、推荐、最近播放、喜欢列表、账号歌单和歌单写回；",
+    "【场景声学】重构射线声场、直达声、早期反射、晚期混响和逐频带能量衰减，开放空间、房间、洞穴和遮挡环境的听感区分更稳定；",
+    "【音频】新增可选响度均衡；自然快混支持无完整分析计划时的安全短重叠；切歌预填、流式缓存和音频线程收尾统一优化；",
+    "【卡点运镜】追焦过渡更平滑，扩展场景运镜轨迹；默认等待十秒，同时保留玩家输入的即时响应；",
+    "【修复】音乐胶囊恢复显示、1.21.1 世界歌词提交缓冲、旧版公告滚轮、音频缓存、Token、Cookie 与歌单操作等问题。"
   ].join("\n");
 
   var FLK = {
@@ -54,14 +50,14 @@ window.MP_DATA = (function () {
   var api2612 = api("0.155.3+26.1.2", "https://modrinth.com/mod/fabric-api/versions?g=26.1.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.6.0.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.6.1.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
       loader: loaderId,
       loaderName: loaderName,
       file: file,
-      size: "约 12~15 MB",
+      size: "约 14~18 MB",
       java: java,
       requires: requires,
       page: RELEASES,
@@ -157,7 +153,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.6.0",
+    version: "2.6.1",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",

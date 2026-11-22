@@ -78,7 +78,7 @@
       "<h5>本构建：</h5>" +
       '<ul>' +
         '<li>Minecraft <b>' + b.mc + '</b> · ' + b.loaderName + ' · Java ' + b.java + '</li>' +
-        '<li>体积约 ' + (SIZE[b.loader] || "12~15 MB").replace("约 ", "") + '</li>' +
+        '<li>体积约 ' + (SIZE[b.loader] || "14~18 MB").replace("约 ", "") + '</li>' +
       '</ul>' +
       '<h5>必须的前置：</h5>' +
       '<ul>' + reqs + '</ul>' +
