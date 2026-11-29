@@ -10,13 +10,13 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.6.1 更新——QQ / 波点音源上线，Spotify、YouTube、Apple Music 与网易云入口全面完善：",
-    "【音源】新增波点音乐；QQ 音乐补齐推荐、猜你喜欢、每日歌曲、私人 FM、电台分组和账号歌单操作；网易云增加已购专辑与音乐云盘；",
-    "【海外音源】Apple Music 增加推荐内容；YouTube Music 增加浏览器登录与登录状态恢复；Spotify 增加 OAuth 登录、推荐、最近播放、喜欢列表、账号歌单和歌单写回；",
-    "【场景声学】重构射线声场、直达声、早期反射、晚期混响和逐频带能量衰减，开放空间、房间、洞穴和遮挡环境的听感区分更稳定；",
-    "【音频】新增可选响度均衡；自然快混支持无完整分析计划时的安全短重叠；切歌预填、流式缓存和音频线程收尾统一优化；",
-    "【卡点运镜】追焦过渡更平滑，扩展场景运镜轨迹；默认等待十秒，同时保留玩家输入的即时响应；",
-    "【修复】音乐胶囊恢复显示、1.21.1 世界歌词提交缓冲、旧版公告滚轮、音频缓存、Token、Cookie 与歌单操作等问题。"
+    "2.7.0 更新——全新界面 Muonium Next，设置内置，音质与音源一起升级：",
+    "【全新界面】默认进入新界面 Muonium Next，主页、搜索、歌单、收藏、播放历史、统计页都是新的样子；用不惯可以在设置里切回经典；歌曲右键就是操作菜单；支持调节播放速度。",
+    "【全新设置】设置直接做进了播放器，从顶栏打开「全局设置」，不用再装单独的设置 MOD；设置项太多可以直接搜，拼音也行；全屏 HUD 编辑器，歌词卡、信息卡想摆哪就拖到哪；新增备份与重置。",
+    "【搜索】搜索历史和热搜分开看，滚到底自动加载，网易云、QQ、酷狗都能搜；切换音源会留在当前页自动重搜；Ctrl+F 随时唤起搜索。",
+    "【音源】自定义音源开箱即用，内置「野草」「野花」两个源；酷狗概念版会员能正常听会员音质，非会员也有免费试听。",
+    "【听感】拔耳机、切默认设备后不会没声音了，输出会自动跟过去，也可以手动「重载音频输出」；不用再装 FFmpeg，Windows 解压就能用；AUTOMIX 更省资源；世界歌词新增七种装饰动效。",
+    "【修复】QQ 音乐搜不到歌、酷狗搜歌手点专辑没结果、网易云歌手主页和专辑打不开、会员的歌被换成第三方音源、部分 FLAC 播到一半残缺、混响和电子管音色不对、卷积混响跑调。"
   ].join("\n");
 
   var FLK = {
@@ -50,7 +50,7 @@ window.MP_DATA = (function () {
   var api2612 = api("0.155.3+26.1.2", "https://modrinth.com/mod/fabric-api/versions?g=26.1.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.6.1.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.7.0.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -153,7 +153,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.6.1",
+    version: "2.7.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
