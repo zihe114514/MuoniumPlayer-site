@@ -10,29 +10,15 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.7.0 更新——全新界面 Muonium Next，设置内置，音质与音源一起升级：",
-    "【全新界面】默认进入新界面 Muonium Next，主页、搜索、歌单、收藏、播放历史、统计页都是新的样子；用不惯可以在设置里切回经典；歌曲右键就是操作菜单；支持调节播放速度。",
-    "【全新设置】设置直接做进了播放器，从顶栏打开「全局设置」，不用再装单独的设置 MOD；设置项太多可以直接搜，拼音也行；全屏 HUD 编辑器，歌词卡、信息卡想摆哪就拖到哪；新增备份与重置。",
-    "【搜索】搜索历史和热搜分开看，滚到底自动加载，网易云、QQ、酷狗都能搜；切换音源会留在当前页自动重搜；Ctrl+F 随时唤起搜索。",
-    "【音源】自定义音源开箱即用，内置「野草」「野花」两个源；酷狗概念版会员能正常听会员音质，非会员也有免费试听。",
-    "【听感】拔耳机、切默认设备后不会没声音了，输出会自动跟过去，也可以手动「重载音频输出」；不用再装 FFmpeg，Windows 解压就能用；AUTOMIX 更省资源；世界歌词新增七种装饰动效。",
-    "【修复】QQ 音乐搜不到歌、酷狗搜歌手点专辑没结果、网易云歌手主页和专辑打不开、会员的歌被换成第三方音源、部分 FLAC 播到一半残缺、混响和电子管音色不对、卷积混响跑调。"
+    "2.7.1 更新——灵动岛、酷狗与世界歌词专项修复：",
+    "【灵动岛】打开播放器时不再叠显音乐胶囊、下载进度和完成提示；回到游戏界面后继续显示。",
+    "【酷狗】主线路失败时自动尝试备用线路或标准音质，减少没声音和播放失败，提示也更清楚。",
+    "【世界歌词】修复部分版本的显示异常、特效回退和卡顿，七个版本表现保持一致。",
+    "【安装】不再需要额外安装 Kotlin 前置。"
   ].join("\n");
 
-  var FLK = {
-    name: "Fabric Language Kotlin",
-    min: "1.13.12+kotlin.2.4.0",
-    url: "https://modrinth.com/mod/fabric-language-kotlin"
-  };
   function api(v, url) {
     return { name: "Fabric API", min: v, url: url };
-  }
-  function kff(v) {
-    return {
-      name: "Kotlin for Forge",
-      min: v,
-      url: "https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge"
-    };
   }
   function loader(name, min, url) {
     return { name: name, min: min, url: url };
@@ -50,14 +36,14 @@ window.MP_DATA = (function () {
   var api2612 = api("0.155.3+26.1.2", "https://modrinth.com/mod/fabric-api/versions?g=26.1.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.7.0.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.7.1.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
       loader: loaderId,
       loaderName: loaderName,
       file: file,
-      size: "约 14~18 MB",
+      size: "约 19~23 MB",
       java: java,
       requires: requires,
       page: RELEASES,
@@ -69,66 +55,52 @@ window.MP_DATA = (function () {
   var builds = [
     b("1.20.1", "fabric", "Fabric", 17, [
       loader("Fabric Loader", "0.18.2+", FABRIC),
-      api1201,
-      FLK
+      api1201
     ]),
     b("1.20.1", "forge", "Forge", 17, [
-      loader("Forge", "1.20.1-47.0.0+", FORGE),
-      kff("4.3.0+")
+      loader("Forge", "1.20.1-47.0.0+", FORGE)
     ]),
     b("1.21.1", "fabric", "Fabric", 21, [
       loader("Fabric Loader", "0.15.11+", FABRIC),
-      api1211,
-      FLK
+      api1211
     ]),
     b("1.21.1", "neoforge", "NeoForge", 21, [
-      loader("NeoForge", "21.1.0+", NEO),
-      kff("5.4.0+")
+      loader("NeoForge", "21.1.0+", NEO)
     ]),
     b("1.21.10", "fabric", "Fabric", 21, [
       loader("Fabric Loader", "0.17.0+", FABRIC),
-      api12110,
-      FLK
+      api12110
     ]),
     b("1.21.10", "neoforge", "NeoForge", 21, [
-      loader("NeoForge", "21.10.0+", NEO),
-      kff("6.0.0+")
+      loader("NeoForge", "21.10.0+", NEO)
     ]),
     b("1.21.11", "fabric", "Fabric", 21, [
       loader("Fabric Loader", "0.17.3+", FABRIC),
-      api12111,
-      FLK
+      api12111
     ]),
     b("1.21.11", "neoforge", "NeoForge", 21, [
-      loader("NeoForge", "21.11.0+", NEO),
-      kff("6.0.0+")
+      loader("NeoForge", "21.11.0+", NEO)
     ]),
     b("26.1.2", "fabric", "Fabric", 25, [
       loader("Fabric Loader", "0.18.4+", FABRIC),
-      api2612,
-      FLK
+      api2612
     ]),
     b("26.1.2", "neoforge", "NeoForge", 25, [
-      loader("NeoForge", "26.1.2+", NEO),
-      kff("6.3.0+")
+      loader("NeoForge", "26.1.2+", NEO)
     ]),
     b("26.2", "fabric", "Fabric", 25, [
       loader("Fabric Loader", "0.18.4+", FABRIC),
-      api262,
-      FLK
+      api262
     ]),
     b("26.2", "neoforge", "NeoForge", 25, [
-      loader("NeoForge", "26.2.0+", NEO),
-      kff("6.3.0+")
+      loader("NeoForge", "26.2.0+", NEO)
     ]),
     b("26.3", "fabric", "Fabric", 25, [
       loader("Fabric Loader", "0.19.3+", FABRIC),
-      api263,
-      FLK
+      api263
     ]),
     b("26.3", "neoforge", "NeoForge", 25, [
-      loader("NeoForge", "26.3.0.0-beta+", NEO),
-      kff("6.3.0+")
+      loader("NeoForge", "26.3.0.0-beta+", NEO)
     ])
   ];
 
@@ -153,7 +125,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.7.0",
+    version: "2.7.1",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",

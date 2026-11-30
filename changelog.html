@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.7.0 全新界面 Muonium Next、设置内置、音质与音源升级，并修复多项搜索与音频问题。附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.7.1 修复灵动岛遮挡、酷狗播放、世界歌词显示与界面切换问题。附下载入口。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.7.0 全新界面 Muonium Next、设置内置、音质与音源升级。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.7.1 修复灵动岛遮挡、酷狗播放、世界歌词显示与界面切换问题。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -31,7 +31,7 @@
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.7.0 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.7.1 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -64,8 +64,32 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">2.7.0</span>
+            <span class="clog-ver">2.7.1</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>播放器打开时不再被灵动岛遮挡</b>：音乐胶囊、下载进度和完成提示不会盖住播放器；回到游戏界面后，未看完的提示会继续显示</li>
+                <li><b>酷狗部分歌曲无法播放</b>：主线路失败时会自动尝试备用线路或标准音质，减少没声音、播放失败的情况，失败原因也会说清楚</li>
+                <li><b>世界歌词和商籁特效更稳定</b>：修复部分版本歌词显示异常、特效回退和卡顿，七个版本的表现保持一致</li>
+                <li><b>界面切换后的显示异常</b>：修复打开播放器、使用玻璃界面或观看世界歌词时，偶发画面闪烁、错位的问题</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li>不再需要额外安装 Kotlin 前置，Fabric、Forge、NeoForge 安装更省事</li>
+                <li>七个 Minecraft 版本同步到 2.7.1，共提供 14 个构建</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.7.0</span>
+            <span class="clog-flag">上一版</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -112,7 +136,7 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">2.6.1</span>
-            <span class="clog-flag">上一版</span>
+            <span class="clog-flag">更早</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -1044,7 +1068,7 @@
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.7.0 · Apache-2.0</span>
+        <span>v2.7.1 · Apache-2.0</span>
         <span>构建: 2026-10-25</span>
       </span>
     </div>

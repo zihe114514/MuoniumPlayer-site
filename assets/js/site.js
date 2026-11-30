@@ -278,7 +278,7 @@
                 '<p>进群后打开群文件，按你环境对应的文件名下载 —— ' +
                   '认准文件名里的 <b class="mono">MC 版本</b> 与 <b class="mono">加载器</b>，' +
                   '下载页的支持矩阵可以对照。</p>' +
-                '<p class="hs-tip">整包下完再放进 <code class="fname">.minecraft/mods/</code>；Kotlin 前置缺一项就是启动失败。</p>' +
+                '<p class="hs-tip">整包下完再放进 <code class="fname">.minecraft/mods/</code>；Fabric 侧装好 Fabric API，Forge / NeoForge 无需额外前置。</p>' +
               '</div>' +
             '</li>' +
           '</ol>' +

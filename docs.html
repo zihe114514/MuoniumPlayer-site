@@ -27,7 +27,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "MuoniumPlayer 装了没反应 / 游戏启动就崩怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "先确认三件事：jar 放进了 .minecraft/mods/；按 MC 版本与加载器选对了构建；Kotlin 前置装齐（Fabric 侧要 Fabric API + Fabric Language Kotlin，Forge / NeoForge 侧要 Kotlin for Forge）。缺前置的表现就是启动直接失败。" } },
+    { "@type": "Question", "name": "MuoniumPlayer 装了没反应 / 游戏启动就崩怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "先确认三件事：jar 放进了 .minecraft/mods/；按 MC 版本与加载器选对了构建；Fabric 侧安装了 Fabric API，Forge / NeoForge 侧不需要额外前置。" } },
     { "@type": "Question", "name": "游戏能进，但按右 Shift 什么都不出来？", "acceptedAnswer": { "@type": "Answer", "text": "播放器默认用右 Shift 打开。若按键被其他 Mod 占用，在 Minecraft 控制（按键设置）里改绑 MuoniumPlayer 的开关键即可。" } },
     { "@type": "Question", "name": "安卓启动器上能用 MuoniumPlayer 吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。支持 FCL 系等安卓启动器，触屏手势原生适配（拖动滚动、惯性甩动、长按排序），Automix 推理纯 Java 完成，安卓真机实测可玩。" } },
     { "@type": "Question", "name": "Linux / macOS 上界面出不来或发黑？", "acceptedAnswer": { "@type": "Answer", "text": "属渲染环境问题：Linux 首次启动会自动补库；macOS 建议使用对应平台的最新构建。详见文档「安装与启动」章节的排查步骤。" } },
@@ -51,7 +51,7 @@
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.7.0 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.7.1 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -75,7 +75,7 @@
   <div class="wrap">
     <div class="eyebrow">Documentation</div>
     <h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:10px">使用文档</h1>
-    <p class="muted">一份就够：从安装到排错。所有内容对照 v2.7.0。</p>
+    <p class="muted">一份就够：从安装到排错。所有内容对照 v2.7.1。</p>
   </div>
 </section>
 
@@ -124,7 +124,7 @@
         <p class="lead-in">四步装好，第一次启动会进设置向导。</p>
         <ol class="step" style="padding:0">
           <li>装好对应版本的 <b>Fabric / Forge / NeoForge</b>。注意 1.20.1 用的是 <b>Forge</b> 而不是 NeoForge。</li>
-          <li>装前置 —— Fabric 侧是 <b>Fabric API + Fabric Language Kotlin</b>，Forge / NeoForge 侧是 <b>Kotlin for Forge</b>。不同版本的下限不同，见<a href="download.html">下载页</a>的清单。</li>
+          <li>装前置 —— Fabric 侧安装 <b>Fabric API</b>，Forge / NeoForge 侧无需额外前置。不同版本的要求见<a href="download.html">下载页</a>。</li>
           <li>把对应的 jar 丢进 <code>.minecraft/mods/</code>。</li>
           <li>启动游戏 → 首次启动进设置向导（选默认音源、登录账号、调界面外观）→ 进游戏按 <kbd>右 Shift</kbd> 打开播放器。</li>
         </ol>
@@ -776,9 +776,8 @@
         <div class="faq">
           <details open>
             <summary>装了没反应 / 游戏启动就崩</summary>
-            <div class="ans">九成是<b>前置没装齐</b>：Fabric 侧要 <b>Fabric API + Fabric Language Kotlin</b>，
-              Forge / NeoForge 侧要 <b>Kotlin for Forge</b>，版本不低于<a href="download.html">下载页</a>清单的要求 ——
-              Kotlin 前置不再随 Mod 打包，缺任意一项游戏直接启动失败。逐项核对后还不行，检查 jar 是不是
+            <div class="ans">先检查 <b>Fabric API</b> 是否安装且版本不低于<a href="download.html">下载页</a>要求；
+              Forge / NeoForge 侧不需要额外前置。逐项核对后还不行，检查 jar 是不是
               放进了 <code>.minecraft/mods/</code>、文件名里的 MC 版本与加载器是否与你实际环境一致
               （1.21.1 和 1.21.11 只差一个字符）。</div>
           </details>
@@ -1017,7 +1016,7 @@
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.7.0 · Apache-2.0</span>
+        <span>v2.7.1 · Apache-2.0</span>
         <span>构建: 2026-10-25</span>
       </span>
     </div>
