@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.7.1 修复灵动岛遮挡、酷狗播放、世界歌词显示与界面切换问题。附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.7.2 新增全屏歌词点按跳转与 3D 歌词随机距离，修复运镜黑边、QQ 无损播放与 WaterMedia 同装启动问题。附下载入口。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.7.1 修复灵动岛遮挡、酷狗播放、世界歌词显示与界面切换问题。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.7.2 新增全屏歌词点按跳转与 3D 歌词随机距离，修复运镜黑边、QQ 无损播放与 WaterMedia 同装启动问题。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -31,7 +31,7 @@
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.7.1 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.7.2 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -64,8 +64,42 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">2.7.1</span>
+            <span class="clog-ver">2.7.2</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>全屏歌词点按跳转</b>：苹果与逐行滚动两种样式都可以直接点歌词跳转；按下时锁定实际绘制的行，松手只结算一次，拖动、滚轮、浮层与切歌都会取消</li>
+                <li><b>未唱行渐进失焦 + 封面律动</b>：当前句之后的行按播放顺序逐渐虚化；模糊封面背景加入播放律动，静态档保留封面取色（社区贡献者 dishanhai，PR #39）</li>
+                <li><b>3D 世界歌词随机距离</b>：新增「随机距离」开关与「最近 / 最远距离」滑条（3–48 格），并可用「距离步长」限制相邻句变化，避免忽远忽近</li>
+                <li><b>3D 歌词出现位置</b>：支持中心 / 四角 / 随机；商籁角档跟随出现位置重算留白</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>光影 / 宽 FOV 下 3D 歌词飞出画面</b>：角档与随机档改按这一帧真实投影反解的有效 FOV 计算</li>
+                <li><b>1.20.1 / 1.21.1 运镜黑边与转场不显示</b>：补上独立帧末合成槽，并统一七树黑边坐标</li>
+                <li><b>顶栏设置齿轮点不动</b>：点击换算与绘制矩阵同源；触屏拖动阈值按 GUI 像素换算</li>
+                <li><b>封面取色缺失或沿用上一首</b>：取色统一到唯一发布口，缺色板时补取一次</li>
+                <li><b>QQ 无损播放失败</b>：补齐 vkey 的 comm / guid 要求，并裁掉 FLAC 尾部标签导致的解码错误</li>
+                <li><b>与 WaterMedia 同装启动失败</b>：FFmpeg 运行时移入独立 JAR，用私有类加载器加载</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li>七个 Minecraft 版本同步到 2.7.2，共提供 14 个构建</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.7.1</span>
+            <span class="clog-flag">上一版</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -89,7 +123,7 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">2.7.0</span>
-            <span class="clog-flag">上一版</span>
+            <span class="clog-flag">更早</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -1068,8 +1102,8 @@
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.7.1 · Apache-2.0</span>
-        <span>构建: 2026-10-25</span>
+        <span>v2.7.2 · Apache-2.0</span>
+        <span>构建: 2026-12-03</span>
       </span>
     </div>
   </div>
