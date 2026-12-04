@@ -10,10 +10,10 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.7.2 更新——全屏歌词交互、3D 歌词随机距离与无损修复：",
-    "【全屏歌词】苹果与逐行滚动两种样式都支持点歌词跳转；未唱行按播放顺序渐进失焦；模糊封面背景加入播放律动（社区贡献者 dishanhai）。",
-    "【3D 世界歌词】新增随机距离区间与「单次最大步长」；支持中心/四角/随机出现位置；角档与随机档改按真实投影 FOV 计算，光影和宽视野下不再飞出画面。",
-    "【修复】1.20.1/1.21.1 运镜黑边与转场恢复显示；顶栏设置菜单在特定缩放下点不动；封面取色缺失或沿用上一首；QQ 无损播放与 WaterMedia 同装启动问题。"
+    "2.7.3 更新——修复与 WaterMedia / videomod 同装时的 FFmpeg 播放失败：",
+    "【修复】装了携带 bytedeco 的模组时，FFmpeg 运行时可能被对方的 avutil 抢占，或 JavaCPP 找不到原生库，播放时报 Missing embedded FFmpeg native manifest / no jniavutil。现在运行时严格 child-first，并始终把 Windows 原生库解出到独立目录后加载。",
+    "【兼容】门面、DTO 与配置仍委派主 MOD；父层放 stock bytedeco 与真实 WaterMedia 3.0.3 均验证通过。",
+    "七个 Minecraft 版本同步到 2.7.3，共提供 14 个构建。"
   ].join("\n");
 
   function api(v, url) {
@@ -35,7 +35,7 @@ window.MP_DATA = (function () {
   var api2612 = api("0.155.3+26.1.2", "https://modrinth.com/mod/fabric-api/versions?g=26.1.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.7.2.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.7.3.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -124,7 +124,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.7.2",
+    version: "2.7.3",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",

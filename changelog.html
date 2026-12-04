@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.7.2 新增全屏歌词点按跳转与 3D 歌词随机距离，修复运镜黑边、QQ 无损播放与 WaterMedia 同装启动问题。附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.7.3 修复与 WaterMedia / videomod 同装时的 FFmpeg 播放失败。附下载入口。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.7.2 新增全屏歌词点按跳转与 3D 歌词随机距离，修复运镜黑边、QQ 无损播放与 WaterMedia 同装启动问题。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.7.3 修复与 WaterMedia / videomod 同装时的 FFmpeg 播放失败。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -31,7 +31,7 @@
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.7.2 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.7.3 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -64,8 +64,28 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">2.7.2</span>
+            <span class="clog-ver">2.7.3</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>与 WaterMedia / videomod 同装时播放失败</b>：携带 bytedeco 的模组会抢占 FFmpeg 运行时的 avutil，或 JavaCPP 找不到原生库，播放时报 Missing embedded FFmpeg native manifest / no jniavutil。现在运行时严格 child-first，并始终把 Windows 原生库解出到独立目录后加载</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li>七个 Minecraft 版本同步到 2.7.3，共提供 14 个构建</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.7.2</span>
+            <span class="clog-flag">上一版</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -99,7 +119,7 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">2.7.1</span>
-            <span class="clog-flag">上一版</span>
+            <span class="clog-flag">更早</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -1102,8 +1122,8 @@
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.7.2 · Apache-2.0</span>
-        <span>构建: 2026-12-03</span>
+        <span>v2.7.3 · Apache-2.0</span>
+        <span>构建: 2026-12-05</span>
       </span>
     </div>
   </div>
