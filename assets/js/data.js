@@ -10,7 +10,7 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.7.3 更新——修复与 WaterMedia / videomod 同装时的 FFmpeg 播放失败：",
+    "2.7.3 紧急更新——修复与 WaterMedia / videomod 同装时的 FFmpeg 播放失败：",
     "【修复】装了携带 bytedeco 的模组时，FFmpeg 运行时可能被对方的 avutil 抢占，或 JavaCPP 找不到原生库，播放时报 Missing embedded FFmpeg native manifest / no jniavutil。现在运行时严格 child-first，并始终把 Windows 原生库解出到独立目录后加载。",
     "【兼容】门面、DTO 与配置仍委派主 MOD；父层放 stock bytedeco 与真实 WaterMedia 3.0.3 均验证通过。",
     "七个 Minecraft 版本同步到 2.7.3，共提供 14 个构建。"

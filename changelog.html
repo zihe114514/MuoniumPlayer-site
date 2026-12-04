@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.7.3 修复与 WaterMedia / videomod 同装时的 FFmpeg 播放失败。附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.7.3 紧急修复与 WaterMedia / videomod 同装时的 FFmpeg 播放失败。附下载入口。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.7.3 修复与 WaterMedia / videomod 同装时的 FFmpeg 播放失败。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.7.3 紧急修复与 WaterMedia / videomod 同装时的 FFmpeg 播放失败。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -65,13 +65,13 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">2.7.3</span>
-            <span class="clog-flag">当前版本</span>
+            <span class="clog-flag">当前版本 · 紧急</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
               <span class="clog-tag fix">修复</span>
               <ul>
-                <li><b>与 WaterMedia / videomod 同装时播放失败</b>：携带 bytedeco 的模组会抢占 FFmpeg 运行时的 avutil，或 JavaCPP 找不到原生库，播放时报 Missing embedded FFmpeg native manifest / no jniavutil。现在运行时严格 child-first，并始终把 Windows 原生库解出到独立目录后加载</li>
+                <li><b>紧急修复：与 WaterMedia / videomod 同装时播放失败</b>：携带 bytedeco 的模组会抢占 FFmpeg 运行时的 avutil，或 JavaCPP 找不到原生库，播放时报 Missing embedded FFmpeg native manifest / no jniavutil。现在运行时严格 child-first，并始终把 Windows 原生库解出到独立目录后加载</li>
               </ul>
             </div>
             <div class="clog-grp">
