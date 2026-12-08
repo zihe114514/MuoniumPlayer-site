@@ -10,10 +10,11 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.7.3 紧急更新——修复部分整合包放歌失败/没声音：",
-    "【修复】装了 WaterMedia 等视频模组的整合包，可能出现放歌失败、没声音；2.7.3 已修复，播放恢复正常。",
-    "【同时包含】全屏歌词点按跳转与未唱行失焦、封面律动；3D 歌词随机距离与出现位置；运镜黑边、顶栏菜单、封面取色、QQ 无损等修复。",
-    "七个 Minecraft 版本同步到 2.7.3，共提供 14 个构建。"
+    "2.7.4 更新——安装包更小、安卓开箱即用：",
+    "【更小】图标字体合并、正文改用系统自带字体，单个包减少约 4.3 MB。",
+    "【安卓】音频组件随模组一起打包，不用再单独下载。",
+    "【修复】一起听房间和底栏进度条不再因残留按压误跳到别的位置；首次引导不再出现环境选曲卡；1.20.1 / 1.21.1 / 1.21.10 / 1.21.11 开光影时也会提示一次。",
+    "七个 Minecraft 版本同步到 2.7.4，共提供 14 个构建。"
   ].join("\n");
 
   function api(v, url) {
@@ -35,7 +36,7 @@ window.MP_DATA = (function () {
   var api2612 = api("0.155.3+26.1.2", "https://modrinth.com/mod/fabric-api/versions?g=26.1.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.7.3.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.7.4.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -124,7 +125,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.7.3",
+    version: "2.7.4",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
