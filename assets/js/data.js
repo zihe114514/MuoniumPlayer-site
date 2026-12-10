@@ -10,11 +10,12 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.7.4 更新——安装包更小、安卓开箱即用：",
-    "【更小】图标字体合并、正文改用系统自带字体，单个包减少约 4.3 MB。",
-    "【安卓】音频组件随模组一起打包，不用再单独下载。",
-    "【修复】一起听房间和底栏进度条不再因残留按压误跳到别的位置；首次引导不再出现环境选曲卡；1.20.1 / 1.21.1 / 1.21.10 / 1.21.11 开光影时也会提示一次。",
-    "七个 Minecraft 版本同步到 2.7.4，共提供 14 个构建。"
+    "2.7.5 更新——在线歌曲边下边播，歌词匹配更准：",
+    "【更快开播】在线歌曲不再等整首下完，缓冲约 0.6 秒就能出声，剩下的边听边下。",
+    "【歌词更准】自动匹配会先分辨现场版、翻唱、Remix、变速、伴奏等版本，并核对歌词正文与时间轴，同名不同版本不再串。",
+    "【更流畅】商籁发光不再每帧重算，Ultra 档绘制耗时减半；3D 歌词新字出现时的卡顿明显减少。",
+    "【修复】与自带 FFmpeg 的视频模组共存时放歌失败；安卓正文看不见；关闭无缝切换时曲尾被截掉 1.2 秒；一起听房间预热兼容老服务端。",
+    "七个 Minecraft 版本同步到 2.7.5，共提供 14 个构建。"
   ].join("\n");
 
   function api(v, url) {
@@ -36,7 +37,7 @@ window.MP_DATA = (function () {
   var api2612 = api("0.155.3+26.1.2", "https://modrinth.com/mod/fabric-api/versions?g=26.1.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.7.4.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.7.5.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -125,7 +126,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.7.4",
+    version: "2.7.5",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",

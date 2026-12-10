@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.7.4 安装包更小、安卓开箱即用，修复一起听房间进度条误切歌。附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.7.5 在线歌曲边下边播，歌词匹配更准，商籁与 3D 歌词更流畅。附下载入口。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.7.4 安装包更小、安卓开箱即用，修复一起听房间进度条误切歌。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.7.5 在线歌曲边下边播，歌词匹配更准，商籁与 3D 歌词更流畅。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -64,8 +64,45 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
-            <span class="clog-ver">2.7.4</span>
+            <span class="clog-ver">2.7.5</span>
             <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-grp">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>边下边播</b>：在线歌曲不再等整首下载完，缓冲约 0.6 秒就能出声，剩下的边听边下；网易云、QQ、酷狗、GD 音乐台都支持</li>
+                <li><b>歌词匹配重做</b>：自动匹配会先分辨现场版、翻唱、Remix、变速、伴奏、重录等版本，再按标题、歌手、专辑、时长择优，并核对歌词正文与时间轴，同名不同版本不再串</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li><b>商籁发光更快</b>：不再每帧重算，Ultra 档绘制耗时减半，画面与原来一致</li>
+                <li><b>3D 歌词新字更顺</b>：字库图集先探空位、空闲帧提前预热下一句，冷启动卡顿明显减少</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>与自带 FFmpeg 的视频模组共存</b>：此前会报「找不到指定的程序」导致放歌失败，现在不再冲突</li>
+                <li><b>安卓正文看不见</b>：2.7.4 改用系统字体后安卓上正文显示不出来，已恢复</li>
+                <li><b>关闭无缝切换时曲尾被截断</b>：下一首仍提前准备，但不再切掉当前这首结尾的 1.2 秒</li>
+                <li><b>一起听房间预热</b>：服务端预告的下一首会提前缓存，老服务端也能生效</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li>七个 Minecraft 版本同步到 2.7.5，共提供 14 个构建</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.7.4</span>
+            <span class="clog-flag">上一版</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -95,7 +132,7 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">2.7.3</span>
-            <span class="clog-flag">上一版</span>
+            <span class="clog-flag">更早</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -1153,7 +1190,7 @@
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
         <span>v2.7.3 · Apache-2.0</span>
-        <span>构建: 2026-12-08</span>
+        <span>构建: 2026-12-10</span>
       </span>
     </div>
   </div>
