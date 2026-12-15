@@ -10,12 +10,14 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.7.5 更新——在线歌曲边下边播，歌词匹配更准：",
-    "【更快开播】在线歌曲不再等整首下完，缓冲约 0.6 秒就能出声，剩下的边听边下。",
-    "【歌词更准】自动匹配会先分辨现场版、翻唱、Remix、变速、伴奏等版本，并核对歌词正文与时间轴，同名不同版本不再串。",
-    "【更流畅】商籁发光不再每帧重算，Ultra 档绘制耗时减半；3D 歌词新字出现时的卡顿明显减少。",
-    "【修复】与自带 FFmpeg 的视频模组共存时放歌失败；安卓正文看不见；关闭无缝切换时曲尾被截掉 1.2 秒；一起听房间预热兼容老服务端。",
-    "七个 Minecraft 版本同步到 2.7.5，共提供 14 个构建。"
+    "2.8.0 Beta 更新——中继一起听，快捷键随处可用：",
+    "【一起听】新增中继房间：房主不用开端口、不用管公网地址，开房后把 6 位房间号念给朋友就能加入；房主下线房间即散。",
+    "【快捷键】上一首 / 下一首 / 暂停在主菜单、暂停菜单、设置页等任意界面都能用，打字和改键时不会误触发。",
+    "【播放与缓存】新增「仅内存播放」，兼容的在线歌曲边解码边出声、不留临时文件；缓存占用可按歌曲 / 封面 / 歌词 / 混音分类清理，也可自选缓存目录。",
+    "【更顺手】搜索弹窗加宽、热搜前三高亮；歌单网格与详情标题不再重叠；长歌单改为虚拟列表，滚轮与拖动滚动条更跟手。",
+    "【更快】同曲封面重叠请求合并；歌曲卡文字与 3D 歌词字形提前算好，换句不再遍历整首歌词。",
+    "【修复】播放记忆超过 1000 首时重启后续播位置错位；连续快速切歌时预解码待办不再遗留给下一首。",
+    "本版为 Beta 预览；七个 Minecraft 版本同步到 2.8.0，共提供 14 个构建。"
   ].join("\n");
 
   function api(v, url) {
@@ -37,7 +39,7 @@ window.MP_DATA = (function () {
   var api2612 = api("0.155.3+26.1.2", "https://modrinth.com/mod/fabric-api/versions?g=26.1.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.7.5.jar";
+    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.8.0.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
@@ -126,7 +128,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.7.5",
+    version: "2.8.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",
