@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.8.0 Beta 中继一起听、快捷键随处可用、缓存分类清理，以及搜索与播放性能优化。附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.8.0 Beta 预览版，整体提速将近 4 倍，中继一起听、快捷键随处可用、缓存分类清理。附下载入口。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.8.0 Beta 中继一起听、快捷键随处可用、缓存分类清理，以及搜索与播放性能优化。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.8.0 Beta 预览版，整体提速将近 4 倍，中继一起听、快捷键随处可用、缓存分类清理。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -31,7 +31,7 @@
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.7.3 · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v2.8.0 Beta · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -65,40 +65,51 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">2.8.0</span>
-            <span class="clog-flag">当前版本</span>
+            <span class="clog-flag">当前版本 · Beta 预览版</span>
           </div>
           <div class="clog-body">
-            <div class="clog-grp">
-              <span class="clog-tag new">新增</span>
+            <div class="clog-note">
+              <b>2.8.0 Beta 是预览版，不是正式版。</b>这一版最值得说的是更快了：翻歌单、切歌、滚歌词、加载封面，综合体验比上一版快了<b>将近 4 倍</b>。如遇问题请先回到 2.7.5。
+            </div>
+            <div class="clog-grp" style="margin-top:18px">
+              <span class="clog-tag opt">更快</span>
               <ul>
-                <li><b>中继一起听</b>：房主不用开端口、不用管公网地址，开房后把 6 位房间号念给朋友就能加入；服务器只做转发，房间仍在房主游戏里，房主下线即散</li>
-                <li><b>播放快捷键随处可用</b>：上一首 / 下一首 / 暂停在主菜单、暂停菜单、设置页等任意界面都能用，打字与改键时不会误触发</li>
-                <li><b>仅内存播放</b>：全局设置「模板与缓存」新增开关，兼容的在线歌曲边解码边出声，不留压缩音频与临时 PCM</li>
-                <li><b>缓存分类清理</b>：磁盘占用按歌曲与解码 / 封面 / 歌词 / 混音与响度 / 临时文件分类，可按类别或单曲清理，并可自选缓存目录</li>
+                <li><b>整体快了将近 4 倍</b>：长歌单不再越滚越卡，滚轮和拖动滚动条更跟手，一格一格滑也不拖泥带水</li>
+                <li><b>切歌与歌词更顺</b>：切歌、换歌词不再一卡一卡；3D 歌词的长句更流畅，开着光影也能正常看到 3D 歌词</li>
+                <li><b>封面来得更快</b>：同一首歌的封面在多个页面同时出现时只加载一次，封面显示、自动配色和模糊背景都更快</li>
+                <li><b>HUD 更轻</b>：歌曲卡和灵动岛的开销降低，长时间听歌、来回切界面更稳</li>
               </ul>
             </div>
             <div class="clog-grp">
-              <span class="clog-tag opt">优化</span>
+              <span class="clog-tag new">新增</span>
               <ul>
-                <li><b>搜索与设置</b>：搜索弹窗加宽、建议行加高、热搜前三高亮；设置页与 HUD 工作室统一悬停、焦点、开关与面板切换反馈</li>
-                <li><b>歌单与队列</b>：长歌单改为虚拟列表 + 行复用，控件数随视口而不是歌曲总数增长；滚轮与拖动滚动条更跟手，嵌套面板不再重复消费输入</li>
-                <li><b>封面</b>：同曲 / 同图重叠请求合并，下载、解码、取色与背景模糊不再重复计算</li>
-                <li><b>歌曲卡与歌词</b>：时间标签与 3D 主行静态度量提前算好，歌词换行不再遍历整首歌词；世界歌词编排挪到后台低优先级线程</li>
-                <li><b>3D 歌词与 HUD</b>：字形几何预计算、闲置图集回收，绘光上传只刷有效子矩形；商籁画布省去无效果的整幅合成</li>
+                <li><b>中继一起听</b>：房主不用开端口、不用管公网地址，开房后把 6 位房间号告诉朋友就能加入；房主下线房间自动解散</li>
+                <li><b>播放快捷键随处可用</b>：上一首 / 下一首 / 暂停在主菜单、暂停菜单、设置页等任意界面都能用，打字和改键时不会误触发</li>
+                <li><b>仅内存播放</b>：全局设置「模板与缓存」新增开关，在线歌曲边解码边出声，不在硬盘上留下缓存文件</li>
+                <li><b>缓存分类清理</b>：缓存占用按歌曲、封面、歌词、混音等分类显示和清理，也可以自己选缓存文件夹</li>
+                <li><b>光影下 3D 歌词默认可见</b>：「更激进的适配」改为默认开启，老配置会自动迁移；歌词被其它界面挡住时可在 全局设置 → 3D 歌词 里关掉</li>
+                <li><b>酷狗扫码更不易扫错</b>：「标准版 / 概念版」选择挪到二维码上方并高亮，先选对再扫码</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">更顺手</span>
+              <ul>
+                <li><b>搜索与设置</b>：搜索框更宽、建议行更高、热搜前三高亮；设置页与 HUD 工作室的悬停、焦点和开关反馈更统一</li>
+                <li><b>界面细节</b>：歌单卡片与详情标题不再重叠；搜索结果没封面时显示占位图标；灵动岛的闪烁和展开收起动画更稳</li>
               </ul>
             </div>
             <div class="clog-grp">
               <span class="clog-tag fix">修复</span>
               <ul>
-                <li><b>播放记忆</b>：超过 1000 首时重启后续播位置错位，改为按当前曲目附近取连续窗口</li>
-                <li><b>快速切歌</b>：失败或取消的预解码不再保留线程引用、误中断线程池中的下一件工作</li>
-                <li><b>开发期修复</b>：26.3 字形图集上传丢失格子坐标导致 3D 歌词不显示；1.21.x 歌词批次与 GL 缓冲闪烁</li>
+                <li><b>播放记忆</b>：歌单超过 1000 首时，重启游戏后续播位置错位</li>
+                <li><b>连续快速切歌</b>：下一首的准备会被上一首打断，现在不会再互相干扰</li>
               </ul>
             </div>
             <div class="clog-grp">
               <span class="clog-tag opt">说明</span>
               <ul>
-                <li>本版为 Beta 预览；七个 Minecraft 版本同步到 2.8.0，共提供 14 个构建</li>
+                <li>本版为 Beta 预览版，不是正式版；如遇问题请先用回 2.7.5</li>
+                <li>七个 Minecraft 版本同步到 2.8.0，共提供 14 个 Fabric / Forge / NeoForge 构建，文件名为 <code>MuoniumPlayer-&lt;版本&gt;-&lt;加载器&gt;-2.8.0-beta.jar</code></li>
               </ul>
             </div>
           </div>
@@ -1230,14 +1241,14 @@
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.7.3 · Apache-2.0</span>
-        <span>构建: 2026-12-10</span>
+        <span>v2.8.0 Beta · Apache-2.0</span>
+        <span>构建: 2026-12-15</span>
       </span>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=7"></script>
+<script src="assets/js/data.js?v=8"></script>
 <script src="assets/js/site.js?v=7"></script>
 </body>
 </html>
