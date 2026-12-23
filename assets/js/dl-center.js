@@ -49,10 +49,10 @@
     box.innerHTML =
       '<div class="dl-file">' +
         '<span class="dl-file-ic" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#download"></use></svg></span>' +
-        '<div class="dl-file-meta"><b>MC 百科 · 主发布页</b><span>全部 ' + D.builds.length + ' 个构建 · 稳定入口，不失效</span></div>' +
-        '<a class="btn btn-primary btn-sm" href="' + D.mcmodPage + '" target="_blank" rel="noopener" referrerpolicy="no-referrer">去取包 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#arrow-up-right"></use></svg></a>' +
+        '<div class="dl-file-meta"><b>夸克网盘 · 主下载入口</b><span>全部 ' + D.builds.length + ' 个构建 · 按版本和加载器选择</span></div>' +
+        '<a class="btn btn-primary btn-sm" href="' + D.downloadPage + '" target="_blank" rel="noopener" referrerpolicy="no-referrer">去取包 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#arrow-up-right"></use></svg></a>' +
       '</div>' +
-      '<div class="dl-hint" style="margin-top:12px">到了百科页，按上面的文件名对照表挑 <b class="mono">' + (b ? b.file : '你的版本') + '</b> 下载。</div>';
+      '<div class="dl-hint" style="margin-top:12px">打开夸克网盘后，按上面的文件名对照表挑 <b class="mono">' + (b ? b.file : '你的版本') + '</b> 下载。</div>';
   }
 
   /* ---------- 发布说明 ---------- */
@@ -81,7 +81,7 @@
       '</ul>' +
       '<h5>必须的前置：</h5>' +
       '<ul>' + reqs + '</ul>' +
-      '<p class="dl-hint">逐条改动见 <a href="changelog.html">更新日志</a>。jar 直链每次发版会失效，取包以 MC 百科页为准。</p>';
+      '<p class="dl-hint">逐条改动见 <a href="changelog.html">更新日志</a>。请在夸克网盘按文件名取包。</p>';
   }
 
   function render() {

@@ -5,9 +5,8 @@
    ============================================================ */
 
 window.MP_DATA = (function () {
-  // 下载统一走 mcmod 页面（用户指定）：jar 直链每次发版失效一次，页面链接稳定
-  var DOWNLOAD_PAGE = "https://www.mcmod.cn/class/30544.html";
-  // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
+  // 主下载入口与百科介绍页分开维护。
+  var DOWNLOAD_PAGE = "https://pan.quark.cn/s/8b69a95da26c";
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
   "本次为强制更新。可暂缓 3 次，次数用完后需更新才能继续。请先退出游戏，在 mods 文件夹中用对应版本的新 JAR 替换旧包。",
@@ -134,7 +133,7 @@ window.MP_DATA = (function () {
   ];
 
   return {
-    mcmodPage: DOWNLOAD_PAGE,
+    mcmodPage: RELEASES,
     version: "3.0.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
