@@ -16,7 +16,6 @@
     state.loader = D.loadersOf(state.mc)[0].loader;
   }
 
-  var SIZE = { fabric: "约 15 MB", forge: "约 12 MB", neoforge: "约 12 MB" };
 
   function curBuild() {
     var b = D.get(state.mc, state.loader);
@@ -78,7 +77,7 @@
       "<h5>本构建：</h5>" +
       '<ul>' +
         '<li>Minecraft <b>' + b.mc + '</b> · ' + b.loaderName + ' · Java ' + b.java + '</li>' +
-        '<li>体积约 ' + (SIZE[b.loader] || "19~22 MB").replace("约 ", "") + '</li>' +
+        '<li>体积约 ' + b.size.replace("约 ", "") + '</li>' +
       '</ul>' +
       '<h5>必须的前置：</h5>' +
       '<ul>' + reqs + '</ul>' +

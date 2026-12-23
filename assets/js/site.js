@@ -456,7 +456,7 @@
     function renderCard() {
       var b = D.get(state.mc, state.loader);
       if (!b) return;
-      if (fileEl) fileEl.innerHTML = "MuoniumPlayer-<b>" + b.mc + "</b>-<b>" + b.loader + "</b>-" + D.version + ".jar";
+      if (fileEl) fileEl.textContent = b.file;
       if (javaEl) javaEl.textContent = b.java;
       if (dlLink) dlLink.href = card ? b.url : ("download.html?v=" + b.mc + "&l=" + b.loader);
       if (card) {

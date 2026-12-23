@@ -10,15 +10,13 @@ window.MP_DATA = (function () {
   // 下载与发布说明统一走 mcmod 页面（不直链到源码仓库）
   var RELEASES = "https://www.mcmod.cn/class/30544.html";
   var NOTES = [
-    "2.8.0 Beta 预览版更新——整体提速将近 4 倍，中继一起听、快捷键随处可用：",
-    "【快将近 4 倍】翻歌单、切歌、滚动歌词、加载封面，综合体验比上一版快了将近 4 倍：长歌单不再越滚越卡，滚轮和拖动滚动条更跟手；切歌和换歌词不再一卡一卡，3D 歌词长句更顺；同一首歌的封面在多个页面同时出现时只加载一次，封面、自动配色和模糊背景都来得更快。",
-    "【一起听】新增中继房间：房主不用开端口、不用管公网地址，开房后把 6 位房间号告诉朋友就能加入；房主下线房间自动解散。",
-    "【快捷键】上一首 / 下一首 / 暂停在主菜单、暂停菜单、设置页等任意界面都能用，打字和改键时不会误触发。",
-    "【播放与缓存】新增「仅内存播放」，在线歌曲边听边播、不在硬盘留下缓存；缓存占用可按歌曲 / 封面 / 歌词 / 混音分类清理，也能自己选缓存文件夹。",
-    "【更顺手】搜索框更宽、热搜前三高亮；歌单卡片和标题不再重叠；开着光影也能正常看到 3D 歌词（「更激进的适配」默认开启，被其它界面挡住时可在 全局设置 → 3D 歌词 里关掉）；酷狗扫码时「标准版 / 概念版」挪到最上面，先选对再扫码。",
-    "【修复】播放记忆超过 1000 首时重启后续播位置错位；连续快速切歌时下一首的准备会被上一首打断。",
-    "本版为 Beta 预览版，如遇问题请先用回 2.7.5；七个 Minecraft 版本同步到 2.8.0，共提供 14 个构建。"
-  ].join("\n");
+  "本次为强制更新。可暂缓 3 次，次数用完后需更新才能继续。请先退出游戏，在 mods 文件夹中用对应版本的新 JAR 替换旧包。",
+  "【新增】新增 Minecraft 1.7.10（GTNH）专用版，需要 lwjgl3ify 和 Java 17–25。支持世界音响、3D 歌词和 Angelica 光影。新增 IRC 聊天。房主与好友登录 IRC 后，使用 6 位邀请码加入好友房间。旧邀请串不再适用。",
+  "【引导】首次进入世界时显示快捷键提示，按下后收起。默认右 Shift 打开播放器，右 Alt 打开 IRC 聊天。与这两个快捷键冲突的其他模组绑定会自动解除，可到游戏控制设置中重新分配。",
+  "【存储】同一系统用户下的整合包默认共享播放器设置。导入旧设置会覆盖同名共享设置。账号统一加密保存，移除账号隔离开关。支持迁移用户数据和媒体缓存，AUTOMIX 与六轨分离共用模型。",
+  "【优化】优化播放器响应、灵动岛动画、3D 歌词和播放列表拖动。26.3 和 26.4 的输入法候选窗可跟随光标。",
+  "【修复】修复 1.21.1 引导黑屏、HUD 重绘引发的闪烁、灵动岛切歌卡片不收起及房间投票提示异常。"
+].join("\n");
 
   function api(v, url) {
     return { name: "Fabric API", min: v, url: url };
@@ -35,18 +33,19 @@ window.MP_DATA = (function () {
   var api12111 = api("0.141.6+1.21.11", "https://modrinth.com/mod/fabric-api/versions?g=1.21.11");
   var api262 = api("0.158.0+26.2", "https://modrinth.com/mod/fabric-api/versions?g=26.2");
   var api263 = api("0.161.0+26.3", "https://modrinth.com/mod/fabric-api/versions?g=26.3");
+  var api264 = api("0.169.4+26.4", "https://modrinth.com/mod/fabric-api/versions?g=26.4");
   var api12110 = api("0.138.4+1.21.10", "https://modrinth.com/mod/fabric-api/versions?g=1.21.10");
   var api2612 = api("0.155.3+26.1.2", "https://modrinth.com/mod/fabric-api/versions?g=26.1.2");
 
   function b(mc, loaderId, loaderName, java, requires) {
-    var file = "MuoniumPlayer-" + mc + "-" + loaderId + "-2.8.0-beta.jar";
+    var file = mc === "1.7.10" ? "MuoniumPlayer-1.7.10-lwjgl3ify-3.0.0.jar" : "MuoniumPlayer-" + mc + "-" + loaderId + "-3.0.0.jar";
     return {
       key: mc + "-" + loaderId,
       mc: mc,
       loader: loaderId,
       loaderName: loaderName,
       file: file,
-      size: "约 19~23 MB",
+      size: "约 29–34 MB",
       java: java,
       requires: requires,
       page: RELEASES,
@@ -56,6 +55,7 @@ window.MP_DATA = (function () {
   }
 
   var builds = [
+    b("1.7.10", "forge-lwjgl3ify", "Forge + lwjgl3ify", "17–25", [loader("Forge", "10.13.4.1614", FORGE), loader("lwjgl3ify", "", "")]),
     b("1.20.1", "fabric", "Fabric", 17, [
       loader("Fabric Loader", "0.18.2+", FABRIC),
       api1201
@@ -104,10 +104,17 @@ window.MP_DATA = (function () {
     ]),
     b("26.3", "neoforge", "NeoForge", 25, [
       loader("NeoForge", "26.3.0.0-beta+", NEO)
+    ]),
+    b("26.4", "fabric", "Fabric", 25, [
+      loader("Fabric Loader", "0.20.0+", FABRIC),
+      api264
+    ]),
+    b("26.4", "neoforge", "NeoForge", 25, [
+      loader("NeoForge", "26.4.0.34-beta+", NEO)
     ])
   ];
 
-  var mcList = ["1.20.1", "1.21.1", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3"];
+  var mcList = ["1.7.10", "1.20.1", "1.21.1", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3", "26.4"];
   var map = {};
   builds.forEach(function (x) { map[x.key] = x; });
 
@@ -128,7 +135,7 @@ window.MP_DATA = (function () {
 
   return {
     mcmodPage: DOWNLOAD_PAGE,
-    version: "2.8.0-beta",
+    version: "3.0.0",
     releases: RELEASES,
     downloadPage: DOWNLOAD_PAGE,
     repo: "https://www.mcmod.cn/class/30544.html",

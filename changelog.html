@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v2.8.0 Beta 预览版，整体提速将近 4 倍，中继一起听、快捷键随处可用、缓存分类清理。附下载入口。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v3.0.0 强制更新，新增 GTNH 支持、IRC 聊天与快捷键引导。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v2.8.0 Beta 预览版，整体提速将近 4 倍，中继一起听、快捷键随处可用、缓存分类清理。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v3.0.0 强制更新，新增 GTNH 支持、IRC 聊天与快捷键引导。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -31,7 +31,7 @@
   <div class="nav-in">
     <a class="brand" href="index.html">
       <img src="assets/img/logo.svg" alt="">
-      <span class="bt"><b>MuoniumPlayer</b><em>v2.8.0 Beta · Apache-2.0</em></span>
+      <span class="bt"><b>MuoniumPlayer</b><em>v3.0.0 · Apache-2.0</em></span>
     </a>
     <button class="nav-toggle" aria-label="菜单" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#menu"></use></svg></button>
     <nav class="nav-links" aria-label="主导航">
@@ -64,8 +64,81 @@
         <ol class="clog">
         <li class="clog-item">
           <div class="clog-rail">
+            <span class="clog-ver">3.0.0</span>
+            <span class="clog-flag">当前版本</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-note"><b>2026-12-23 · 强制更新</b> 本次为强制更新。可暂缓 3 次，次数用完后需更新才能继续。请先退出游戏，在 mods 文件夹中用对应版本的新 JAR 替换旧包。 <a href="download.html">前往下载</a></div>
+            <div class="clog-grp"><span class="clog-tag new">新增</span><ul><li>新增 Minecraft 1.7.10（GTNH）专用版，需要 lwjgl3ify 和 Java 17–25。支持世界音响、3D 歌词和 Angelica 光影。</li><li>新增 IRC 聊天。房主与好友登录 IRC 后，使用 6 位邀请码加入好友房间。旧邀请串不再适用。</li></ul></div>
+            <div class="clog-grp"><span class="clog-tag new">引导</span><ul><li>首次进入世界时显示快捷键提示，按下后收起。默认右 Shift 打开播放器，右 Alt 打开 IRC 聊天。</li><li>与这两个快捷键冲突的其他模组绑定会自动解除，可到游戏控制设置中重新分配。</li></ul></div>
+            <div class="clog-grp"><span class="clog-tag new">存储</span><ul><li>同一系统用户下的整合包默认共享播放器设置。导入旧设置会覆盖同名共享设置。</li><li>账号统一加密保存，移除账号隔离开关。支持迁移用户数据和媒体缓存，AUTOMIX 与六轨分离共用模型。</li></ul></div>
+            <div class="clog-grp"><span class="clog-tag new">优化</span><ul><li>优化播放器响应、灵动岛动画、3D 歌词和播放列表拖动。26.3 和 26.4 的输入法候选窗可跟随光标。</li></ul></div>
+            <div class="clog-grp"><span class="clog-tag new">修复</span><ul><li>修复 1.21.1 引导黑屏、HUD 重绘引发的闪烁、灵动岛切歌卡片不收起及房间投票提示异常。</li></ul></div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
+            <span class="clog-ver">2.8.1</span>
+            <span class="clog-flag">上一版</span>
+          </div>
+          <div class="clog-body">
+            <div class="clog-note">
+              <b>2.8.1 是包含 2.7.5 以来全部更新的正式版。</b>之前装过 2.7.5 或 2.8.0 预览版，都可以直接升级。
+            </div>
+            <div class="clog-grp" style="margin-top:18px">
+              <span class="clog-tag new">新增</span>
+              <ul>
+                <li><b>全新 SPlayer 界面</b>：所有人统一使用同一套新界面，原来的主题、歌单、账号和历史记录都会保留；账号和音源合并到一个页面，主页顶部可以直接切音源、看账号；搜索框更大，热搜前三名高亮，返回上一页会回到原来的搜索词和位置；歌单可以排序、筛选、批量操作，待播队列里删掉的歌 5 秒内可以撤销</li>
+                <li><b>随身分轨</b>：在音效工作台「多音轨」页给正在听的歌分轨——人声、鼓、贝斯、伴奏，六轨模式还会拆出吉他和钢琴；每条音轨可以单独听或静音，戴上耳机会跟着你转头的方向变化；边听边分，下一首开头也会提前准备好（仅 Windows x64 桌面）</li>
+                <li><b>演唱会舞台</b>：用世界里的音响搭出四箱或六箱的演唱会舞台，四箱还能加一只补声和一只低音炮，六箱让吉他和钢琴也各自定位；每只音响可以单独调音量、延时、独听或静音，还能按你坐的位置一键校准全场；也可以自己导入分轨或多声道文件</li>
+                <li><b>好友房间（中继一起听）</b>：房主不用开端口、不用公网地址，开房后把邀请串发给朋友就能加入，房主下线房间自动解散；上次用过的服务器和房间号会记住</li>
+                <li><b>Direct3D 12 渲染</b>：Windows 10 / 11 x64 可在 全局设置 → 渲染方式 切到 Direct3D 12（实验性），还能单独限制渲染帧率，失败自动退回原来的方式</li>
+                <li><b>Vulkan 渲染</b>：Minecraft 26.2、26.3、26.4 在游戏视频设置里选 Vulkan 并重启后，播放器、灵动岛和 3D 歌词都能正常显示</li>
+                <li><b>仅内存播放</b>：在线歌曲边听边播，不在硬盘留下缓存文件（全局设置 → 模板与缓存）</li>
+                <li><b>缓存更好管</b>：缓存可以按歌曲、封面、歌词、混音等分类清理，也能自己选缓存文件夹</li>
+                <li><b>登录状态共享</b>：同一台电脑、同一个系统用户下，多个游戏实例不用重复登录</li>
+                <li><b>快捷键随处可用</b>：上一首 / 下一首 / 暂停、音量等快捷键在主菜单、设置页等任意界面都能用，打字时不会误触</li>
+                <li><b>光影下也能看到 3D 歌词</b>：「更激进的适配」现在默认开启，被其它界面挡住时可以关掉</li>
+                <li><b>酷狗扫码更不易扫错</b>：「标准版 / 概念版」挪到二维码上面</li>
+                <li><b>新增 Minecraft 26.4 支持</b></li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">优化</span>
+              <ul>
+                <li><b>长歌单</b>：不再越滚越卡，几千首歌也能顺滑滚动</li>
+                <li><b>切歌与歌词</b>：切歌、换歌词更流畅，3D 歌词的长句和发光效果更稳</li>
+                <li><b>封面与文字</b>：封面加载更快，同一首歌的封面只加载一次；界面文字绘制更快，点开页面更跟手</li>
+                <li><b>HUD 与灵动岛</b>：更省性能，长时间挂机听歌更稳</li>
+                <li><b>音效工作台</b>：卷积效果可以调干湿比例，效果选择更简洁</li>
+                <li><b>动画与编辑</b>：播放器和 HUD 工作室加了不少小动画；HUD 布局调整可以 Ctrl+Z 撤销、Ctrl+Y 重做，顶栏菜单还能回看「最近提醒」</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag fix">修复</span>
+              <ul>
+                <li><b>播放记忆</b>：歌单超过 1000 首时，重启后续播位置错位</li>
+                <li><b>连续快速切歌</b>：下一首的准备会被上一首打断</li>
+                <li><b>混响变调</b>：边走边听时混响会变调</li>
+                <li><b>ViPER 音效</b>：压缩、声像、低音和混响的听感（旧预设的音量可能和以前不同）</li>
+                <li><b>3D 歌词</b>：某些版本不显示、闪烁，切换字体时会闪一下</li>
+                <li><b>液态玻璃灵动岛</b>：出现和收起时闪烁</li>
+                <li><b>界面细节</b>：歌单长标题和详情文案溢出、搜索和歌曲行没对齐</li>
+              </ul>
+            </div>
+            <div class="clog-grp">
+              <span class="clog-tag opt">说明</span>
+              <ul>
+                <li>8 个 Minecraft 版本同步到 2.8.1，共提供 16 个 Fabric / Forge / NeoForge 构建，文件名为 <code>MuoniumPlayer-&lt;版本&gt;-&lt;加载器&gt;-2.8.1.jar</code></li>
+                <li>26.4 的 Fabric 端需要 Loader 0.20.0 或更高，NeoForge 端目前还是 beta 依赖；26.4 是本次新增支持的版本，部分渲染路径仍在继续验证中</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="clog-item">
+          <div class="clog-rail">
             <span class="clog-ver">2.8.0</span>
-            <span class="clog-flag">当前版本 · Beta 预览版</span>
+            <span class="clog-flag">Beta 预览版</span>
           </div>
           <div class="clog-body">
             <div class="clog-note">
@@ -117,7 +190,7 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">2.7.5</span>
-            <span class="clog-flag">上一版</span>
+            <span class="clog-flag">更早</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -154,7 +227,7 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">2.7.4</span>
-            <span class="clog-flag">上一版</span>
+            <span class="clog-flag">更早</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -404,7 +477,7 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">2.5.2</span>
-            <span class="clog-flag">上一版</span>
+            <span class="clog-flag">更早</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -751,7 +824,7 @@
         <li class="clog-item">
           <div class="clog-rail">
             <span class="clog-ver">1.9.1</span>
-            <span class="clog-flag">上一版</span>
+            <span class="clog-flag">更早</span>
           </div>
           <div class="clog-body">
             <div class="clog-grp">
@@ -1241,14 +1314,14 @@
     <div class="foot-bottom">
       <span>© 2026 MuoniumPlayer Team. 保留所有权利。Minecraft 是 Mojang AB 的商标，本项目与 Mojang AB 无关。</span>
       <span class="info">
-        <span>v2.8.0 Beta · Apache-2.0</span>
-        <span>构建: 2026-12-15</span>
+        <span>v3.0.0 · Apache-2.0</span>
+        <span>构建: 2026-12-23</span>
       </span>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=8"></script>
-<script src="assets/js/site.js?v=7"></script>
+<script src="assets/js/data.js?v=300"></script>
+<script src="assets/js/site.js?v=300"></script>
 </body>
 </html>
