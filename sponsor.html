@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>赞助与感谢榜 · MuoniumPlayer</title>
-<meta name="description" content="支持 MuoniumPlayer 的开发与社区维护。普通功能和免费渠道不受赞助影响；原高速下载资源站已停用，高速包改由 QQ 内测群分发，赞助支持后进群在群文件取包。">
+<meta name="description" content="通过爱发电支持 MuoniumPlayer，了解动态加载权益、使用步骤和账号登录方式。常规安装与播放功能继续免费开放。">
 <meta name="keywords" content="MuoniumPlayer 赞助,MuoniumPlayer 捐赠,MuoniumPlayer 感谢榜,MuoniumPlayer 支持,Melodify 赞助,Minecraft mod 赞助,我的世界mod作者赞助,MC mod 用爱发电,开源mod赞助,MuoniumPlayer 高速下载,MuoniumPlayer 内测群,高速下载 QQ 群,支持开发者">
 <meta property="og:title" content="赞助与感谢 · MuoniumPlayer">
-<meta property="og:description" content="普通功能和免费渠道不受赞助影响；高速下载已迁至 QQ 内测群，赞助支持后进群取包。">
+<meta property="og:description" content="赞助体验动态加载，在已启动的 Minecraft 中加载播放器，省去手动换包的步骤。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://melodifymc.cc.cd/sponsor.html">
 <meta property="og:site_name" content="MuoniumPlayer">
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/loader.css">
 </head>
 <body>
 
@@ -56,7 +57,39 @@
   <div class="wrap">
     <div class="eyebrow" data-reveal>Support · 赞助</div>
     <h1 data-reveal>让热爱继续发生</h1>
-    <p class="lead" data-reveal>MuoniumPlayer 由四位开发者共同维护。赞赏出于自愿，普通功能和免费渠道不受影响；原高速下载资源站已停用，高速包改由 QQ 内测群分发。</p>
+    <p class="lead" data-reveal>赞助支持 MuoniumPlayer 的开发与维护，体验全新的动态加载方式。常规安装和播放功能继续免费开放。</p>
+  </div>
+</section>
+
+<section class="wrap loader-feature" id="loader" aria-labelledby="loader-title">
+  <div class="loader-pitch">
+    <div>
+      <div class="eyebrow">赞助权益 · Muonium Loader</div>
+      <h2 id="loader-title">游戏已经开了？<br><em>现在就能加载播放器。</em></h2>
+      <p>选择正在运行的 Minecraft，加载器会识别版本和模组加载器，获取匹配的播放器。用「仅本次使用」体验新版本，省去手动下载和替换 JAR 的步骤。</p>
+      <div class="sponsor-cta">
+        <a class="btn btn-primary" href="https://ifdian.net/a/xinshibaobao" target="_blank" rel="noopener noreferrer">去爱发电赞助 ↗</a>
+        <a class="btn btn-ghost" href="#loader-guide">查看使用步骤</a>
+      </div>
+      <small>赞助前请确认所选方案包含动态加载权益及其有效期。图中账号和日期仅作演示。</small>
+    </div>
+    <img src="assets/img/loader-main.png" width="500" height="400" alt="加载器主界面，可选择仅本次使用或安装到 mods">
+  </div>
+  <div id="loader-guide">
+    <ol>
+      <li><b>登录 IRC 账号</b>打开加载器，用 QQ 号和 IRC 密码登录，确认账号的赞助状态。</li>
+      <li><b>选择游戏实例</b>启动支持的 Minecraft 客户端，点击「扫描游戏」，选择你要听歌的窗口。</li>
+      <li><b>加载播放器</b>选「仅本次使用」，再点「加载播放器」。想保留常规安装时，可选「安装到 mods」。</li>
+    </ol>
+    <p>如果当前实例已安装 MuoniumPlayer，请勿重复加载。切换到动态加载前，请先退出游戏，移出原播放器 JAR 后重新启动。已加载的播放器代码需要重启游戏才能更换。</p>
+    <details>
+      <summary>查看登录、注册与找回密码界面</summary>
+      <div class="loader-help">
+        <img loading="lazy" src="assets/img/loader-login.png" alt="用 QQ 号和 IRC 密码登录" width="500" height="400">
+        <img loading="lazy" src="assets/img/loader-register.png" alt="创建 IRC 账号并授权设备" width="500" height="400">
+        <img loading="lazy" src="assets/img/loader-reset.png" alt="通过绑定的 QQ 邮箱重置密码" width="500" height="400">
+      </div>
+    </details>
   </div>
 </section>
 
@@ -79,7 +112,7 @@
         </ul>
         <p class="tier-note">按<b>单次</b>赞助金额计。申请加群时须带上订单号，在群里找管理核对开通。</p>
         <div class="sponsor-cta">
-          <a class="btn btn-primary" href="https://afdian.com/a/xinshibaobao" target="_blank" rel="noopener">到爱发电赞助 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#arrow-up-right"></use></svg></a>
+          <a class="btn btn-primary" href="https://ifdian.net/a/xinshibaobao" target="_blank" rel="noopener">到爱发电赞助 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#arrow-up-right"></use></svg></a>
           <button class="btn btn-ghost" type="button" data-hs-open>高速下载怎么拿 <svg class="ar ui-icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg?v=3#download"></use></svg></button>
           <span class="sponsor-cta-note">爱发电为主要渠道 · 支持一次性与包月</span>
         </div>
@@ -200,6 +233,6 @@
 
 <script src="assets/js/data.js?v=300"></script>
 <script src="assets/js/sponsors.js"></script>
-<script src="assets/js/site.js?v=300"></script>
+<script src="assets/js/site.js?v=301"></script>
 </body>
 </html>

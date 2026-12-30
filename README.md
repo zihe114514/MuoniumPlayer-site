@@ -12,6 +12,7 @@ MuoniumPlayer 的官方介绍站点 —— 一个让 Minecraft 拥有完整音�
 | `melodify.html` | Melodify（modernMP）介绍：版本、安装、房间协议、常见问题 |
 | `download.html` | 下载页：MuoniumPlayer 与 Melodify 双入口（均指向 MC 百科） |
 | `docs.html` | 使用文档 |
+| `sponsor.html#loader` | 动态加载赞助权益、操作示例与爱发电入口 |
 | `gallery.html` | 界面展示 |
 | `developers.html` | 开发者介绍 |
 | `about.html` | 关于与开源授权说明 |

@@ -206,7 +206,7 @@
       // 加群分享码（qm.qq.com/q/xxx）。拿到后填进来即可恢复「一键加群」按钮；留空则只展示群号 + 复制。
       groupUrl: "",
       groupName: "MuoniumPlayer 内测群",
-      afdian: "https://afdian.com/a/xinshibaobao",
+      afdian: "https://ifdian.net/a/xinshibaobao",
       free: "https://www.mcmod.cn/class/30544.html"
     };
     var trigger = null, modal = null, box = null, lastFocus = null;
