@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuoniumPlayer 更新日志 · 版本历史与下载 · Minecraft 音乐 Mod</title>
-<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v3.2.3 强制更新，新增独立渲染、动态加载与国内组件下载加速。">
+<meta name="description" content="MuoniumPlayer（我的世界音乐 Mod）完整更新日志与版本历史：v3.2.8 赞助版已发布，支持独立下载器安装和自动更新。">
 <meta property="og:title" content="MuoniumPlayer 更新日志 · 版本历史与下载">
-<meta property="og:description" content="MuoniumPlayer 完整版本历史：v3.2.3 强制更新，新增独立渲染、动态加载与国内组件下载加速。">
+<meta property="og:description" content="MuoniumPlayer 完整版本历史：v3.2.8 赞助版已发布，支持独立下载器安装和自动更新。">
 <meta property="og:type" content="website">
 <meta name="keywords" content="MuoniumPlayer 更新日志,MuoniumPlayer 版本,MuoniumPlayer changelog,MuoniumPlayer 2.2.0 新功能,MuoniumPlayer 新版本,Minecraft 音乐mod更新,我的世界音乐mod版本,MC音乐mod更新日志,MuoniumPlayer 3D歌词,MuoniumPlayer 触屏,MuoniumPlayer 历史版本">
 <meta property="og:url" content="https://melodifymc.cc.cd/changelog.html">
@@ -54,7 +54,7 @@
   <div class="wrap">
     <div class="eyebrow" data-reveal>Changelog</div>
     <h1 data-reveal>更新日志</h1>
-    <p class="lead" data-reveal>只讲看得到的变化。逐条改动以 MC 百科发布说明为准。</p>
+    <p class="lead" data-reveal>赞助版与普通版分渠道发布，请按所用渠道查看更新说明。</p>
   </div>
 </section>
 
@@ -62,7 +62,21 @@
   <div class="wrap">
       <article class="doc-page" id="changelog">
         <ol class="clog">
-        <li class="clog-item" id="v3.2.3"><div class="clog-rail"><span class="clog-ver">3.2.3</span><span class="clog-flag">当前版本</span></div>
+        <li class="clog-item" id="v3.2.8" style="scroll-margin-top:96px"><div class="clog-rail"><span class="clog-ver">3.2.8</span><span class="clog-flag">赞助渠道</span></div>
+          <div class="clog-body">
+            <div class="clog-note"><b>2027-01-02 · MuoniumPlayer 赞助版已发布</b> 本次覆盖 9 个 Minecraft 版本、18 个加载器组合。普通渠道保持不变，无需强制升级到 3.2.8。</div>
+            <div class="clog-grp"><span class="clog-tag new">自动安装与更新</span><ul>
+              <li>在 Windows 10 或更高版本上，选择与 Minecraft 版本和加载器匹配的 VIP 下载器，放入游戏实例的 <code>mods</code> 文件夹。</li>
+              <li>启动游戏后用已绑定的 QQ 邮箱验证。正版玩家无需设置 IRC 密码。安装完成后，从启动器重新启动游戏。</li>
+              <li>请同时保留下载器和播放器两个 JAR。后续启动时，下载器会检查更新，备份旧版并替换播放器，歌单和设置会保留。</li>
+            </ul></div>
+            <div class="clog-grp"><span class="clog-tag new">适用版本</span><ul>
+              <li>26.4.1、26.4、26.3、26.2、26.1.2、1.21.11、1.21.10、1.21.1 支持 Fabric 和 NeoForge。</li>
+              <li>1.20.1 支持 Fabric 和 Forge。使用 Fabric 时请安装对应的 Fabric API。1.7.10 不在本次更新范围内。</li>
+            </ul></div>
+          </div>
+        </li>
+        <li class="clog-item" id="v3.2.3"><div class="clog-rail"><span class="clog-ver">3.2.3</span><span class="clog-flag">普通下载</span></div>
           <div class="clog-body"><div class="clog-note"><b>2026-12-31 · 现代版强制更新</b> 1.7.10 专用包待单独通知。 本次更新从 3.1.0 直接升级至 3.2.3，带来了动态加载、独立渲染、播放器界面全面升级、一起听重构以及国内组件下载加速。</div>
             <div class="clog-grp"><span class="clog-tag new">✨ 全新动态加载</span><ul><li>适用于 1.20.1 至 26.4 的八个现代版本。1.7.10 不支持动态加载。</li><li>无需重启 Minecraft，即可通过配套加载器打开或停用播放器。</li><li>支持自动补齐运行组件、重复加载检测和再次启用。</li><li>保留世界歌词、运镜、音效、IRC、一起听等功能。</li><li>支持 IRC 账号授权与登录联动，修复动态加载时 IRC 登录失败的问题。</li><li>普通安装与动态加载共用同一个 JAR，无需下载不同版本。</li></ul></div>
             <div class="clog-grp"><span class="clog-tag new">🚀 全新独立渲染</span><ul><li>新增 Direct3D 12 和 Vulkan 独立渲染模式。</li><li>支持游戏内热切换渲染后端、选择显卡、设置独立帧率及不限帧。</li><li>即使游戏帧率较低，播放器和 HUD 也能独立刷新。</li><li>优化实时玻璃、透明效果及双显卡兼容性。</li><li>修复切换渲染后端出现的纹理错乱、画面异常等问题。</li><li>独立渲染目前仅支持 Windows x64，其他平台继续跟随游戏渲染。</li></ul></div>
